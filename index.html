@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landed Freight dashboard</title>
+<meta name="claude:search" content="A U.S. freight news dashboard that sorts the week's logistics stories by mode: ocean, air, truckload, LTL, intermodal and rail, ports and drayage, warehousing and 3PL, and Mexico and Canada cross-border. A strip of market indicators sits across the top and a capital markets, M&A and restructuring panel runs alongside. It reads like a newspaper graphics desk, with warm newsprint, dark ink and a teal deals panel. Also known as a news aggregator, market brief or trade press roundup.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7ece6,#1c1512);--card:light-dark(#fbf5f1,#261c18);--ink:light-dark(#1a1817,#f3e9e4);--mute:light-dark(#5c534e,#b9aaa2);--rule:light-dark(#e2d0c6,#3d2e28);--teal:light-dark(#0d7680,#4fb7bf);--claret:light-dark(#990f3d,#e0638d);--claretbg:light-dark(#0d7680,#0b4a50)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}h1,h2,h3{margin:0;line-height:1.1}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{border-bottom:3px solid var(--ink);padding:22px 0 14px}
+.mast{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px}
+.mast h1{font-size:clamp(34px,6vw,52px);font-weight:800;letter-spacing:-.02em}
+.mast p{margin:0;color:var(--mute);font-size:15px}
+.proto{font-size:13px;color:var(--mute);margin-top:6px}
+</style>
+<header><div class="wrap">
+  <div class="mast"><h1>Landed Freight</h1><p>U.S. freight news by mode · Week of December 7–12, 2026</p></div>
+  <div class="proto">Prototype: hand-curated from public sources on Dec 12. Scope: U.S. domestic freight plus inbound, outbound and Mexico/Canada cross-border lanes. The production version would refresh daily from feeds.</div>
+</div></header>
+
+<style>
+.ind{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:0;border-bottom:1px solid var(--rule)}
+.ind div{padding:14px 14px 12px;border-right:1px solid var(--rule)}
+.ind div:last-child{border-right:0}
+.ind b{display:block;font-size:26px;font-weight:800;line-height:1.1;letter-spacing:-.01em}
+.ind .l{font-size:14px;font-weight:600;margin-top:2px}
+.ind .c{font-size:13px;color:var(--teal);font-weight:600}
+.ind .s{font-size:13px;color:var(--mute)}
+@media(max-width:600px){.ind{grid-template-columns:1fr 1fr}.ind div:nth-child(2n){border-right:0}.ind div{border-bottom:1px solid var(--rule)}}
+</style>
+<section class="wrap" aria-label="Market indicators"><div class="ind" id="ind"></div></section>
+
+<style>
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:32px;padding:22px 20px 40px;max-width:1240px;margin:0 auto}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.tabs{display:flex;gap:6px;padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.tabs button{flex:none;font:600 15px "Libre Franklin",sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--rule);border-radius:22px;background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.tabs i{font-style:normal;font-weight:400;opacity:.7;margin-left:4px}
+.mode h2{font-size:22px;font-weight:800;margin:22px 0 4px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.item{padding:12px 0;border-bottom:1px solid var(--rule)}
+.item h3{font-size:18px;font-weight:600;line-height:1.3}
+.item h3 a{text-decoration:none}.item h3 a:hover{text-decoration:underline;color:var(--teal)}
+.meta{font-size:13px;color:var(--mute);margin:3px 0}
+.tk{display:inline-block;font-size:12px;font-weight:600;padding:0 6px;border:1px solid currentColor;border-radius:3px;margin-right:6px;color:var(--teal)}
+.item p{margin:2px 0 0;font-size:16px}
+</style>
+<main>
+<section aria-label="News by mode">
+  <div class="tabs scroll" id="tabs" role="toolbar" aria-label="Filter by mode"></div>
+  <div id="feed"></div>
+</section>
+
+<style>
+aside{align-self:start}
+@media(min-width:901px){aside{position:sticky;top:16px}}
+.deals{background:var(--claretbg);color:#fff;padding:18px 18px 8px;border-radius:4px}
+.deals h2{font-size:24px;font-weight:800}
+.deals .sub{font-size:14px;opacity:.85;margin:4px 0 12px}
+.dstat{display:flex;gap:12px;align-items:baseline;padding:10px 0;border-top:1px solid rgba(255,255,255,.3);border-bottom:1px solid rgba(255,255,255,.3)}
+.dstat b{font-size:40px;font-weight:800;line-height:1}
+.dstat span{font-size:14px}
+.deal{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.25)}
+.deal:last-child{border-bottom:0}
+.deal .k{font-size:13px;font-weight:600;opacity:.8}
+.deal h3{font-size:17px;font-weight:600;line-height:1.3;margin:2px 0}
+.deal h3 a{text-decoration:none}.deal h3 a:hover{text-decoration:underline}
+.deal p{margin:2px 0;font-size:15px;opacity:.92}
+.deal .take{margin-top:6px;padding-left:10px;border-left:3px solid #fff;font-size:15px}
+.deal .take em{font-style:normal;font-weight:800}
+.dnote{font-size:13px;opacity:.8;padding:8px 0 10px}</style>
+<aside aria-label="Capital and deals">
+  <div class="deals">
+    <h2>Capital &amp; Deals</h2>
+    <div class="sub">M&amp;A, financings, restructurings and regulatory decisions that move value</div>
+    <div class="dstat"><b>6</b><span>transportation companies filed Chapter 11 in the first ten days of December</span></div>
+    <div id="deals"></div>
+    <div class="dnote">The "Take" lines are draft commentary for the editor to rewrite. They're inferences, not reporting.</div>
+  </div>
+</aside>
+</main>
+
+<style>
+.watch{max-width:1240px;margin:0 auto;padding:0 20px 36px}
+.watch h2,.score h2{font-size:24px;font-weight:800;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.watch .sub,.score .sub{font-size:14px;color:var(--mute);margin:6px 0 4px}
+.wrow{display:grid;grid-template-columns:minmax(0,130px) minmax(0,110px) minmax(0,1fr);gap:4px 16px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.wrow .d{font-weight:700}
+.wrow .t{font-size:13px;font-weight:600;color:var(--teal)}
+.wrow b{font-weight:600}
+.wrow p{margin:2px 0 0;font-size:15px;color:var(--mute)}
+@media(max-width:600px){.wrow{grid-template-columns:minmax(0,1fr) auto}.wrow .x{grid-column:1/-1}}
+.tracked{font-size:13px;color:var(--mute);margin-top:12px}
+.score{max-width:1240px;margin:0 auto;padding:0 20px 36px}
+.score table{width:100%;border-collapse:collapse;font-size:15px}
+.score th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:8px 8px 6px 0;border-bottom:1px solid var(--rule)}
+.score td{padding:8px 8px 8px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.beat{color:var(--teal);font-weight:700}.miss{color:#b23a2e;font-weight:700}
+</style>
+<section class="score" id="score" hidden>
+  <h2>Earnings scorecard</h2>
+  <div class="sub">Results against consensus and guidance, the operating number that matters for each mode, and what it means.</div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Company</th><th>Mode</th><th>Reported</th><th>vs. consensus</th><th>Key number</th><th>Takeaway</th></tr></thead><tbody id="scbody"></tbody></table></div>
+</section>
+<section class="watch" aria-label="What we're watching">
+  <h2>What we're watching</h2>
+  <div class="sub">Earnings, data releases, regulatory deadlines and operating events in the weeks ahead.</div>
+  <div id="watch"></div>
+  <div class="tracked" id="tracked"></div>
+</section>
+
+<style>
+footer{border-top:3px solid var(--ink);padding:16px 0 32px;font-size:14px;color:var(--mute)}
+footer p{margin:4px 0;max-width:80ch}
+</style>
+<footer><div class="wrap">
+  <p>We write every summary on this page ourselves. Follow the links for the full stories; paywalled sources are linked but never excerpted.</p>
+  <p>Indicators come from AAR, IANA, DAT, FreightWaves SONAR, IATA and port releases, each labeled with its own date. The weekly newsletter carries the editor's picks and takes.</p>
+</div></footer>
+
+<script>
+{
+const IND=[
+ {v:"$3.77",l:"Truckload spot, per mile",c:"Up 50%+ YoY as of Dec 1",s:"SONAR NTI · early Dec"},
+ {v:"$3.64",l:"Reefer spot, Nov avg",c:"Record monthly high",s:"DAT · Dec 11"},
+ {v:"$1,733",l:"Ocean freight paid, per import TEU",c:"+7.2% YoY · LA/LB $1,605",s:"Landed Freight data desk · Sept"},
+ {v:"310,209",l:"U.S. rail intermodal units",c:"+10.7% YoY",s:"AAR · week to Dec 5"},
+ {v:"104.3",l:"IANA intermodal index",c:"+1.8% YoY (Dec est.)",s:"IANA · Dec 4"},
+ {v:"897,859",l:"Long Beach TEU, Nov",c:"+9.8% YoY, record Nov",s:"Port of Long Beach · Dec 10"},
+ {v:"$96.3B",l:"U.S.–Mexico freight, Sept",c:"+34.2% YoY",s:"BTS TransBorder"},
+ {v:"82.2",l:"LMI warehousing prices",c:"Highest since summer 2022",s:"LMI · Dec 1"},
+ {v:"+3.1%",l:"Air cargo demand, 2027F",c:"Down from +5.3% in 2026",s:"IATA · Dec 8"}
+];
+const MODES=[["ocean","Ocean"],["air","Air"],["tl","Truckload"],["ltl","LTL"],["rail","Intermodal & rail"],["port","Ports & drayage"],["wh","Warehousing & 3PL"],["xb","Cross-border (MX/CA)"]];
+const N=[
+ ["ocean","Box lines face a 2027 newbuild glut after a windfall year","gCaptain / Bloomberg","Dec 9","https://gcaptain.com/container-shipping-windfall-year-set-to-give-way-to-vessel-glut/","Profits built on war disruption and port congestion look set to erode as new tonnage delivers next year."],
+ ["ocean","Transpacific softens: Shanghai–LA spot down 3% to $6,523, Shanghai–NY flat at $7,386","Drewry","Dec 10","https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/world-container-index-assessed-by-drewry","U.S. lanes are drifting lower even as Asia–Europe climbs, so carriers' rate increases are sticking on Europe, not here."],
+ ["ocean","FMC orders MSC and ZIM to explain an unfiled master agreement","gCaptain","Dec 3","https://gcaptain.com/fmc-launches-enforcement-action-against-msc-and-zim-over-undisclosed-shipping-agreement/","The FMC says a broader 2024 pact, amended twice, was never filed. The carriers have until Feb. 2 to respond, and no penalty has been set."],
+ ["ocean","Transpacific rates fall for an eighth week; new foreign importer-of-record rule lands Jan. 5","Link-Trans","Dec 2","https://us.link-trans.com/resources/freight-market-insights/weekly-update-2026-12-02","The same update flags proposed new Section 301 tariffs, which could fuel another round of front-loading."],
+ ["air","IATA sees air cargo growth slowing to 3.1% in 2027, revenue flat at $192B","Air Cargo News","Dec 8","https://www.aircargonews.net/data/2026/12/iata-air-cargo-volume-and-rate-growth-to-ease-next-year/","IATA expects AI-hardware demand to cool and some volume to drift back to ocean as that market recovers."],
+ ["air","FedEx roughly doubles its demand surcharge on Vietnam–U.S. shipments","ShipScience","Dec 1","https://www.shipscience.com/carrier-updates/","A further 25% surcharge increase on select Europe and Israel inbound services followed on Dec. 4, a sign of tight inbound capacity.","FDX"],
+ ["air","UPS sets an average 5.9% increase for 2027, effective Dec. 21","ShipScience","Dec 4","https://www.shipscience.com/carrier-updates/","It covers Ground, Air and international, plus a higher minimum billable weight for Additional Handling (50 lb, up from 40).","UPS"],
+ ["air","Dimerco expects two air peaks: before Christmas and a January tariff pull-forward","EIN Presswire","Dec 2","https://www.einpresswire.com/article/960061627/dimerco-s-december-asia-pac-freight-report-forecasts-two-air-cargo-peaks-as-global-manufacturing-pmi-eases-to-52-6","Electronics exporters are already competing for space, and Singapore is running one- to two-day backlogs."],
+ ["air","ATI signs long-term deal to fly two 767-300Fs for Sunrise Air Cargo in Miami","Air Cargo Week","Dec 4","https://aircargoweek.com/news/","More ACMI capacity is going into the Latin America gateway.","ATSG"],
+ ["tl","DAT: reefer spot rate hits a record $3.64 a mile in November","GlobeNewswire","Dec 11","https://www.globenewswire.com/news-release/2026/12/11/3420041/0/en/dat-reefer-spot-rate-hits-record-3-64-a-mile-in-november.html","Van held steady and flatbed eased with diesel. With spot paying close to contract, carriers have less reason to commit trucks."],
+ ["tl","Spot rates jump more than the usual post-Thanksgiving rise across van, reefer and flatbed","FleetOwner","Dec 10","https://www.fleetowner.com/news/rates/news/55424164/truckload-spot-rates-surge-after-thanksgiving-as-dry-van-reefer-and-flatbed-loads-increase","FTR and DAT both show year-over-year strength, and posted loads roughly doubled week over week."],
+ ["tl","Spot rates and tender rejections have split in Q4","FreightWaves","Dec 8","https://www.freightwaves.com/news/spot-rates-vs-tender-rejections-the-gap-explained","The NTI reached $3.77 while rejections lagged, a sign that shippers are going to spot first instead of working their routing guides."],
+ ["tl","FMCSA reissues its broker transparency proposal with cargo-theft provisions","Transport Topics","Dec 9","https://www.ttnews.com/articles/fmcsa-freight-broker-rules","The 110-page proposal would make brokers record the carrier and power unit on every load. Comments are due Feb. 8, and TIA opposes it."],
+ ["tl","TRAFFIX warns of a year-end capacity squeeze as drivers head home","EIN Presswire","Dec 8","https://menafn.com/1112083659/US-Freight-Market-Faces-Renewed-Capacity-Pressure-Ahead-Of-Christmas-And-New-Years-Reports-TRAFFIX","Flatbed and reefer are tightest, and the broker expects more upward pressure on rates through the holidays."],
+ ["ltl","Old Dominion's November revenue per day rises 20.6%","Supply Chain 24/7","Dec 7","https://www.supplychain247.com/article/old_dominion_freight_line_issues_november_operating_update","Tons per day rose 3.2% on heavier shipments, while shipment count slipped 0.8%.","ODFL"],
+ ["ltl","Saia: November shipments down 3.3%, tonnage up 6.8%","GlobeNewswire","Dec 4","https://www.globenewswire.com/news-release/2026/12/04/3415465/0/en/saia-provides-october-and-november-ltl-operating-data.html","Weight per shipment rose 10.4%: growth is coming from heavier freight, not more of it.","SAIA"],
+ ["ltl","XPO's November tonnage grows 8.6%; ArcBest's growth cools","FreightWaves","Dec 3–4","https://www.freightwaves.com/news/category/news/trucking/ltl","XPO says it is on track for its Q4 targets, and ArcBest reaffirmed its margin guidance despite slower growth.","XPO"],
+ ["ltl","NMFC Docket 2026-2 takes effect today","Transportation Insight","Effective Dec 12","https://transportationinsight.com/resources/transportation-industry-trends-november-30-december-4-2026/","About 33 reclassifications land across glassware, hardware, fencing and building materials."],
+ ["rail","U.S. intermodal up 10.7% in the week to Dec. 5, a 13th straight week of gains","Railway Age","Dec 9","https://www.railwayage.com/freight/class-i/u-s-rail-traffic-rises-7-7-in-week-ending-december-5/","Year-to-date intermodal is up 5.3% at 13.7M units, and carloads are up 2.7%."],
+ ["rail","IANA puts its December intermodal index at 104.3, up 1.8% year over year","Railway Age","Dec 7","https://www.railwayage.com/intermodal/iana-december-intermodal-volumes-expected-to-decline-slightly-remain-above-year-ago-levels/?RAchannel=intermodal","Growth continues but has cooled from earlier in the year, and easing fuel hasn't pulled freight back to truck."],
+ ["rail","STB accepts 54 responsive applications in the UP–NS merger","FreightWaves","Dec 11","https://www.freightwaves.com/news/union-pacific-norfolk-southern-merger-regulator-sets-timeline-for-54-condition-requests","Twenty-one parties, including Class Is and short lines, are seeking specific conditions on the deal.","UNP · NSC"],
+ ["rail","STB opens public scoping for the UP–NS environmental impact statement","Legal alert (hlc.com)","Dec 4","https://www.hlc.com/en/publications/stb-announces-public-scoping-meetings-and-comment-deadline-for-environmental-review-of-proposed","The full EIS adds a separate track, and time, to the merger review."],
+ ["port","Long Beach posts its busiest November ever: 897,859 TEU, up 9.8%","Railway Age","Dec 10","https://www.railwayage.com/intermodal/port-of-long-beach-on-track-to-exceed-10-million-teus-in-2026/?RAchannel=news","Imports rose 10.7%, exports fell 25.7% and empties climbed 21.4%. The port is on pace for its first 10M-TEU year."],
+ ["port","LA/LB: 16% of line/type combos closed to empty returns","Dray Insight","Dec 4","https://blog.drayinsight.com/the-drayage-dispatch-april-25-may-2-2025/","18.1% of empties have dwelled 13+ days, at an estimated $268 per truck per day across the system."],
+ ["wh","Warehouse space is the tightest since summer 2022: LMI capacity 41.1, prices 82.2","Logistics Managers' Index","Dec 1","https://www.the-lmi.com/november-2026-logistics-managers-index.html","Capacity has contracted in six of the last eight months while utilization keeps rising, so 3PLs and landlords hold pricing power into 2027 renewals."],
+ ["wh","Americold lifts 2026 AFFO guidance after paying down $1.15B with EQT joint-venture proceeds","The Motley Fool","Dec 11","https://fool.com/earnings/takeaways/2026/12/11/americold-3-key-takeaways-for-long-term-investors","The cold-storage REIT plans for 2027 demand to look like 2026 and is chasing nonfood customers such as pharma and aerospace.","COLD"],
+ ["wh","Industrial vacancy edges down to 6.8% as big-box space tightens","Cushman & Wakefield","Q3 report","https://assets.cushmanwakefield.com/-/media/cw/marketbeat-pdfs/2026/q3/us-reports/national/q32026usindustrialmarketbeat.pdf?rev=112a2b40c59940c98a21b71509262856","Buildings over 500,000 sq ft led the drop with rents up 4% a year; the next quarterly read lands in January."],
+ ["xb","U.S.–Mexico interim trade deal possible by mid-December, Mexico's ambassador says","ICPA USMCA tracker","Dec 6","https://www.icpainc.org/usmca-joint-review-tracker-home/","USMCA rules of origin are unchanged and no formal U.S.–Canada negotiating round has been announced."],
+ ["xb","U.S., Mexican and Canadian rail groups jointly call for a timely USMCA extension","Railway Gazette","Dec 10","https://www.railwaygazette.com/north-america/2026/12/10/north-american-railway-associations-call-for-an-extension-of-the-usmca-trade-agreement/","Without all three countries confirming, the pact sunsets July 1, 2036. Annual reviews now keep the question open every year."],
+ ["xb","U.S.–Canada tariff talks remain stalled since their August collapse","Rio Times","Dec 2","https://www.riotimesonline.com/canada-us-tariff-talks-usmca-review-2026/","No deal has been signed since talks broke down Aug. 21, leaving northern-border lanes exposed to the next tariff move."],
+ ["xb","Kuehne+Nagel adds Otay Mesa warehouse as U.S.–Mexico freight runs 34% above last year","Supply Chain Digital","Dec 10","https://supplychaindigital.com/logistics/articles/kuehne-nagel-us-mexico-border-warehousing-186000m2","BTS put September U.S.–Mexico freight at $96.3B. K+N opened a 7,100 m² site at the San Diego crossing on Dec. 3."],
+ ["xb","Proposal floats a binational customs agency to connect U.S. and Mexican systems","TruckersReport","Dec 7","https://www.thetruckersreport.com/news/binational-customs-proposal-break-u-s-mexico-freight-digital-wall/","A Laredo researcher's plan would cut duplicate inspections without replacing CBP or Mexico's customs agency."],
+ ["xb","Nuevo Laredo customs sets short hours Dec. 24 and 31, closed Dec. 25 and Jan. 1","Cargado","Late Nov","https://cargado.com/insights/us-mexico-cross-border-freight","Plan southbound and northbound tenders around the holiday closures at the busiest truck crossing."],
+ ["port","Savannah posts a record November: 503,499 TEU, up 13.6%","Georgia Ports Authority","Dec 7","https://gaports.com/press-releases/georgia-ports-posts-record-november-container-volumes/","Calendar-year volume is up 3.6%, and GPA points to its planned $2.3B, 3.5M-TEU Savannah Container Terminal, with construction starting in 2028."]
+];
+const D=[
+ ["Financing","C.H. Robinson prices $3B of senior notes to fund RXO","GuruFocus (SEC filing)","Dec 7","https://www.gurufocus.com/news/9243459/ch-robinson-chrw-raises-3-billion-in-senior-notes-to-fund-rxo-acquisition","Four investment-grade tranches, starting with 5.85% notes due 2029, with redemption terms tied to the $5.8B merger.","This locks in the deal's cost of debt early. Watch whether the 1.75–2.25x leverage target holds if a rising spot market squeezes brokerage margins.","CHRW"],
+ ["Regulatory","STB accepts 54 condition requests in UP–NS","FreightWaves","Dec 11","https://www.freightwaves.com/news/union-pacific-norfolk-southern-merger-regulator-sets-timeline-for-54-condition-requests","Class Is, short lines and others are seeking specific conditions on the transcontinental merger.","The conditions decide who captures the value. Trackage rights and gateway protections will shape intermodal competition at Chicago and Memphis.","UNP · NSC"],
+ ["Restructuring","Six carriers file Chapter 11 in December's first days","Yahoo Finance","Dec 10","https://finance.yahoo.com/small-business/articles/six-transportation-firms-file-bankruptcy-130000759.html","Together they run more than 100 trucks; the largest is NC produce distributor Foster-Caviness, with 77 power units.","Small fleets are filing even with spot rates at 2026 highs, which suggests the pressure is in working capital and insurance, not rates."],
+ ["M&A","East Coast Warehouse buys P. Judge Trucking and Port Elizabeth warehouse assets","FreightWaves","Dec 10","https://freightwaves.com/news/east-coast-warehouse-distribution-grows-to-14-locations-adds-5m-sf-after-acquiring-trucker-p-judge-port-warehouser","The cold-chain 3PL grows to 14 locations, adds 5M sq ft, and picks up trucking in New Jersey and Savannah.","It's an asset deal for a century-old family carrier, a common exit path for port truckers squeezed between chassis costs and dwell."],
+ ["Credit","S&P upgrades CPKC to A- on its Mexico–U.S. corridor","FreightWaves","Nov 25","https://www.freightwaves.com/news/sp-upgrades-cpkc-to-a-on-diversified-growth-mexico-us-corridor","S&P credits faster growth than peers since 2022 and notes about 41% of revenue crosses a border.","Cheaper debt for the only single-line USMCA railroad, just as the trade pact itself goes on annual review. The rating is effectively a bet that trade policy won't break the corridor.","CP"],
+ ["Recap","ATL Partners sells part of its Arrive Logistics stake to Mubadala","Business Wire","Nov 20","https://www.businesswire.com/news/home/20261120424060/en/ATL-Partners-Completes-Partial-Exit-of-Investment-in-Arrive-Logistics","ATL keeps a meaningful stake alongside the founders in the truckload broker.","A sovereign buyer taking a big position in a U.S. broker at a cyclical turn is a vote that truckload pricing is headed up."],
+ ["Sponsor change","BlueGrace swaps Warburg Pincus for Littlejohn","FreightWaves","Nov 20","https://www.freightwaves.com/news/bluegrace-logistics-secures-littlejohn-as-new-private-equity-partner","A middle-market sponsor takes over as the managed-logistics provider's primary backer.","Sponsor-to-sponsor trades show buyers are still paying for asset-light 3PLs late in the cycle."]
+];
+const W=[
+ ["2026-12-16","Dec. 16 (expected)","Earnings","FedEx fiscal Q2 results (FDX)","First read on peak-season parcel volumes, yields and the FedEx Freight LTL business."],
+ ["2026-12-16","Wed., Dec. 16","Data","AAR weekly rail traffic","Does U.S. intermodal's 13-week winning streak survive the holiday slowdown?"],
+ ["2026-12-17","Mid-December","Policy","Possible U.S.–Mexico interim trade deal","Sets the tone for cross-border tenders into Q1; U.S.–Canada talks remain stalled."],
+ ["2026-12-18","Mid-December (expected)","Data","Port of Los Angeles November volumes","Pairs with Long Beach's record November to show whether San Pedro Bay imports held up."],
+ ["2026-12-21","Dec. 21","Pricing","UPS 2027 rates take effect (avg. +5.9%)","Parcel pricing sets a floor for small-shipment LTL and expedited."],
+ ["2026-12-24","Dec. 24–Jan. 1","Ops","Nuevo Laredo customs short hours and closures","Cross-border truck capacity gets lumpy around the holidays."],
+ ["2027-01-05","Jan. 5","Policy","New foreign importer-of-record rule takes effect","Compliance friction for non-resident importers and their brokers."],
+ ["2027-01-12","Jan. 12","Policy","USTR comment deadline, 2027 USMCA review","The record that shapes the next annual review of the trade pact."],
+ ["2027-01-14","Jan. 14 (expected)","Earnings","J.B. Hunt Q4 results (JBHT)","Kicks off freight earnings season: intermodal volumes, truckload pricing and the 2027 bid outlook."],
+ ["2027-01-21","Jan. 21","Earnings","Prologis Q4 results (PLD)","Read on warehouse demand, rents and new supply from the largest industrial landlord."],
+ ["2027-02-02","Feb. 2","Policy","MSC and ZIM response due to FMC","Regulatory pressure on carrier alliance agreements."],
+ ["2027-02-08","Feb. 8","Policy","FMCSA broker transparency comments due","Rule would make brokers record the carrier and truck on every load."]
+];
+const SC=[];
+const TRACK=["Truckload & brokerage: KNX, WERN, SNDR, HTLD, CHRW, RXO, LSTR","LTL: ODFL, SAIA, XPO, ARCB, TFII","Intermodal & rail: JBHT, HUBG, UNP, NSC, CSX, CP, CNI","Parcel & air: FDX, UPS, ATSG","Ocean & forwarding: MATX, ZIM, EXPD","Warehousing & 3PL: GXO, PLD, COLD, LINE","Equipment: PCAR, WNC, GBX"];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("ind").innerHTML=IND.map(i=>`<div><b>${esc(i.v)}</b><div class="l">${esc(i.l)}</div><div class="c">${esc(i.c)}</div><div class="s">${esc(i.s)}</div></div>`).join("");
+document.getElementById("deals").innerHTML=D.map(d=>`<div class="deal"><div class="k">${d[7]?`<span class="tk" style="color:#fff">${esc(d[7])}</span>`:""}${esc(d[0])} · ${esc(d[2])} · ${esc(d[3])}</div><h3><a href="${esc(d[4])}" target="_blank" rel="noopener">${esc(d[1])}</a></h3><p>${esc(d[5])}</p><div class="take"><em>Take:</em> ${esc(d[6])}</div></div>`).join("");
+const today=new Date();const iso=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
+document.getElementById("watch").innerHTML=W.filter(w=>w[0]>=iso||w[1].includes("–")).sort((a,b)=>a[0]<b[0]?-1:1).map(w=>`<div class="wrow"><div class="d">${esc(w[1])}</div><div class="t">${esc(w[2])}</div><div class="x"><b>${esc(w[3])}</b><p>${esc(w[4])}</p></div></div>`).join("");
+document.getElementById("tracked").textContent="Public companies we track: "+TRACK.join(" · ");
+if(SC.length){document.getElementById("score").hidden=false;document.getElementById("scbody").innerHTML=SC.map(r=>`<tr><td><b>${esc(r[0])}</b> <span class="tk">${esc(r[1])}</span></td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td class="${r[4]==="Beat"?"beat":r[4]==="Miss"?"miss":""}">${esc(r[4])}</td><td>${esc(r[5])}</td><td>${esc(r[6])}</td></tr>`).join("")}
+const tabs=document.getElementById("tabs"),feed=document.getElementById("feed");
+const all=[["all","All modes"],...MODES];
+tabs.innerHTML=all.map(([k,l])=>`<button id="t-${k}" data-k="${k}">${esc(l)}<i>${k==="all"?N.length:N.filter(n=>n[0]===k).length}</i></button>`).join("");
+const item=n=>`<div class="item"><h3><a href="${esc(n[4])}" target="_blank" rel="noopener">${esc(n[1])}</a></h3><div class="meta">${n[6]?`<span class="tk">${esc(n[6])}</span>`:""}${esc(n[2])} · ${esc(n[3])}</div><p>${esc(n[5])}</p></div>`;
+function show(k){
+  if(!all.some(a=>a[0]===k))k="all";
+  tabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));
+  const ms=k==="all"?MODES:MODES.filter(m=>m[0]===k);
+  feed.innerHTML=ms.map(([mk,ml])=>`<section class="mode"><h2>${esc(ml)}</h2>${N.filter(n=>n[0]===mk).map(item).join("")}</section>`).join("");
+}
+tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.k;try{history.replaceState(null,"",k==="all"?location.pathname:"#"+k)}catch(_){}show(k)});
+window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
+show(location.hash.slice(1)||"all");
+}
+</script>
+</body>
+</html>
