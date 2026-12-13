@@ -41,10 +41,11 @@ header{padding:26px 0 0}
 .jump a{text-decoration:none;color:var(--mute);font-weight:600}
 .jump a:hover{color:var(--teal);text-decoration:underline}
 .jump a.cd{color:var(--teal)}
-.signup{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 28px;margin:14px 0 4px;padding:14px 18px;background:var(--card);border-left:5px solid var(--teal)}
+.signup{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 28px;margin:14px 0 4px;padding:10px 18px;background:var(--card);border-left:5px solid var(--teal)}
 .signup p{margin:0;font-size:15px;max-width:62ch}
 .signup p b{font-weight:800}
-.signup .form{flex:0 1 420px;min-height:52px}
+.signup .form{flex:0 1 420px;height:50px;overflow:hidden;position:relative}
+.signup .form iframe{position:absolute;left:0;top:50%;transform:translateY(-50%)}
 </style>
 <header><div class="wrap">
   <div class="mast">
