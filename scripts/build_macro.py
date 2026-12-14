@@ -38,7 +38,7 @@ SERIES = {
     "TSIFRGHT": ("Freight Transportation Services Index", "index", "BTS", "For-hire truck, rail, water, air and pipeline volume"),
     "CES4348400001": ("Truck transportation jobs", "jobs_k", "BLS", "All employees"),
     "CES4349300001": ("Warehousing and storage jobs", "jobs_k", "BLS", "All employees"),
-    "PCU484121484121": ("Long-distance truckload prices", "index", "BLS", "Producer price index, general freight"),
+    "PCU484121484121": ("Long distance truckload prices", "index", "BLS", "Producer price index, general freight"),
     "GASDESW": ("Diesel, on-highway", "usd_gal", "EIA", "U.S. average retail price, weekly"),
 }
 GROUPS = [
@@ -140,7 +140,7 @@ def build(out, cache=None):
     inv = econ.get("inventory") or {}
     if inv.get("months"):
         k = 60
-        charts.append(bt.chart_block("Container imports vs. retail sales, 12-month change (Top 10 port imports; Census retail sales)",
+        charts.append(bt.chart_block("Container imports vs. retail sales, 12 month change (Top 10 port imports; Census retail sales)",
                                      inv["months"][-k:], [("Container imports", inv["imports_yoy"][-k:], "--s1"),
                                                           ("Retail sales", inv["retail_sales_yoy"][-k:], "--s2")],
                                      lambda v: f"{v * 100:.0f}%", ["pct", ""], lo=min(min(x for x in inv["imports_yoy"][-k:] if x is not None),
@@ -162,7 +162,7 @@ def build(out, cache=None):
     body = f"""
 <div class="kick">Macro Tracker · Updated as data is released</div>
 <h1 class="t">The economy behind the freight</h1>
-<p class="dek">The demand, inventory, housing, freight-activity, price and tariff indicators that drive U.S. freight volumes, in one place. Public government data via FRED. Monthly series run through {bt.mlabel(latest[:7])} or a month earlier; diesel is weekly. Small charts show the last three years.</p>
+<p class="dek">Indicators of the key drivers of freight demand: retail sales and inventory, housing, and industrial activity, among others, all in one place. Public government data via FRED. Monthly series run through {bt.mlabel(latest[:7])} or a month earlier; diesel is weekly. Small charts show the last three years.</p>
 <nav class="toc" aria-label="On this page">{''.join(f'<a href="#{k}">{t}</a>' for k, t, _ in GROUPS)}<a href="#trade">Trade and tariffs</a></nav>
 {read}
 {''.join(sections)}
@@ -181,7 +181,7 @@ def build(out, cache=None):
 .spark{width:100%;height:38px;display:block;margin:6px 0 4px}
 .is{font-size:12px;color:var(--mute);line-height:1.4}
 """
-    page = bt.page("Macro Tracker", "macro", "The demand, inventory, housing, freight-activity, price and tariff indicators that drive U.S. freight, updated as data is released.", body)
+    page = bt.page("Macro Tracker", "macro", "Indicators of the key drivers of freight demand: retail sales and inventory, housing, industrial activity, and rate and tariff indicators, among others, all in one place, updated as data is released.", body)
     page = page.replace("</style></head>", extra_css + "</style></head>", 1)
     os.makedirs(os.path.join(out, "macro"), exist_ok=True)
     open(os.path.join(out, "macro", "index.html"), "w", encoding="utf-8").write(page)
