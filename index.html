@@ -27,7 +27,9 @@ a{color:inherit}h1,h2,h3{margin:0;line-height:1.1}
 <body>
 
 <style>
-header{padding:26px 0 0}
+header{padding:10px 0 0}
+.sitenav{display:flex;justify-content:flex-end;gap:18px;font-size:13px;font-weight:600;padding:0 0 10px}
+.sitenav a{text-decoration:none;color:var(--mute)}.sitenav a:hover,.sitenav a[aria-current]{color:var(--teal)}
 .mast{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 32px}
 .logo{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink)}
 .logo svg{width:clamp(44px,6vw,58px);height:auto;flex:none}
@@ -48,6 +50,7 @@ header{padding:26px 0 0}
 .signup .form iframe{position:absolute;left:0;top:50%;transform:translateY(-50%)}
 </style>
 <header><div class="wrap">
+  <nav class="sitenav" aria-label="Site"><a href="./" aria-current="page">Dashboard</a><a href="ports/">Port tracker</a><a href="air/">Air tracker</a><a href="https://landedfreight.beehiiv.com/">Newsletter</a></nav>
   <div class="mast">
     <a class="logo" href="./" aria-label="Landed Freight home">
       <svg viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" rx="4" fill="#0d7680"/><rect x="11" y="17" width="38" height="19" fill="#fff"/><g stroke="#0d7680" stroke-width="2.4"><line x1="18.5" y1="20" x2="18.5" y2="33"/><line x1="26" y1="20" x2="26" y2="33"/><line x1="33.5" y1="20" x2="33.5" y2="33"/><line x1="41" y1="20" x2="41" y2="33"/></g><rect x="7" y="39" width="46" height="4" fill="#fff"/></svg>
