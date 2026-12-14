@@ -92,15 +92,27 @@ def fmt(kind, v):
     return f"{v:,.1f}"
 
 
-def spark(vals, w=150, h=38):
-    vals = [v for v in vals if v is not None]
+def spark(points, w=150, h=46):
+    """Card chart with hover: points = [(label, value, value_text)]. Shows a dot and a tooltip on hover or tap,
+    with the first and last dates under the line."""
+    pts_ = [p for p in points if p[1] is not None]
+    vals = [p[1] for p in pts_]
     lo, hi = min(vals), max(vals)
     rng = (hi - lo) or 1
     n = len(vals)
-    pts = " ".join(f"{i * (w - 6) / (n - 1) + 2:.1f},{h - 4 - (v - lo) / rng * (h - 8):.1f}" for i, v in enumerate(vals))
-    lx, ly = (n - 1) * (w - 6) / (n - 1) + 2, h - 4 - (vals[-1] - lo) / rng * (h - 8)
-    return (f'<svg class="spark" viewBox="0 0 {w} {h}" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="var(--s1)" stroke-width="1.8" '
-            f'stroke-linejoin="round" vector-effect="non-scaling-stroke" points="{pts}"/></svg>')
+    xy = [((i * (w - 6) / (n - 1) + 3), (h - 5 - (v - lo) / rng * (h - 10))) for i, v in enumerate(vals)]
+    poly = " ".join(f"{x:.1f},{y:.1f}" for x, y in xy)
+    data = [[round(x / w, 4), round(y / h, 4), f"{lab_} · {txt}"] for (x, y), (lab_, _, txt) in zip(xy, pts_)]
+    return (f'<div class="sparkw" data-s="{html.escape(json.dumps(data, ensure_ascii=False))}" tabindex="0" aria-label="Chart: last three years">'
+            f'<div class="sbox"><svg class="spark" viewBox="0 0 {w} {h}" preserveAspectRatio="none" aria-hidden="true">'
+            f'<polyline fill="none" stroke="var(--s1)" stroke-width="1.8" stroke-linejoin="round" vector-effect="non-scaling-stroke" points="{poly}"/></svg>'
+            f'<span class="sdot" style="left:{data[-1][0] * 100:.2f}%;top:{data[-1][1] * 100:.2f}%"></span><span class="stip"></span></div>'
+            f'<div class="sax"><span>{html.escape(pts_[0][0])}</span><span>{html.escape(pts_[-1][0])}</span></div></div>')
+
+
+def plabel(d, weekly):
+    m = bt.MONTHS[int(d[5:7]) - 1][:3]
+    return f"{m} {int(d[8:])}, {d[:4]}" if weekly else f"{m} {d[:4]}"
 
 
 def card(sid, rows):
@@ -122,8 +134,39 @@ def card(sid, rows):
     tail = rows[-156:] if weekly else rows[-36:]
     when = (f"Week of {bt.MONTHS[int(d[5:7]) - 1][:3]} {int(d[8:])}" if weekly else bt.mlabel(d[:7]))
     return (f'<div class="ind"><div class="il">{html.escape(label)}</div><div class="iv">{fmt(kind, v)}</div>'
-            f'<div class="ic{" neg" if neg else ""}">{chg}</div>{spark([x for _, x in tail])}'
+            f'<div class="ic{" neg" if neg else ""}">{chg}</div>{spark([(plabel(dd, weekly), x, fmt(kind, x)) for dd, x in tail])}'
             f'<div class="is">{html.escape(note)} · {src} · {when}</div></div>')
+
+
+SPARK_JS = """<script>
+(function(){
+  document.querySelectorAll('.sparkw').forEach(function(w){
+    var d = JSON.parse(w.dataset.s), box = w.querySelector('.sbox'), dot = w.querySelector('.sdot'), tip = w.querySelector('.stip'), last = d.length - 1;
+    function put(i){
+      var p = d[i]; dot.style.left = (p[0] * 100) + '%'; dot.style.top = (p[1] * 100) + '%';
+      tip.textContent = p[2];
+      var r = box.getBoundingClientRect(), half = tip.offsetWidth / 2, x = p[0] * r.width;
+      tip.style.left = Math.min(Math.max(x, half), r.width - half) + 'px';
+      tip.style.top = (p[1] * 100) + '%';
+    }
+    function at(e){
+      var r = box.getBoundingClientRect(), f = (e.clientX - r.left) / r.width;
+      var i = 0, best = 9;
+      for (var k = 0; k < d.length; k++){ var dd = Math.abs(d[k][0] - f); if (dd < best){ best = dd; i = k; } }
+      w.classList.add('on'); put(i);
+    }
+    function off(){ w.classList.remove('on'); put(last); }
+    w.addEventListener('pointermove', at); w.addEventListener('pointerdown', at); w.addEventListener('pointerleave', off);
+    w.addEventListener('keydown', function(e){
+      var cur = +(w.dataset.i || last);
+      if (e.key === 'ArrowLeft') cur = Math.max(0, cur - 1); else if (e.key === 'ArrowRight') cur = Math.min(last, cur + 1); else return;
+      w.dataset.i = cur; w.classList.add('on'); put(cur); e.preventDefault();
+    });
+    w.addEventListener('blur', off);
+  });
+})();
+</script>
+"""
 
 
 def build(out, cache=None):
@@ -178,11 +221,18 @@ def build(out, cache=None):
 .ind{background:var(--card);padding:14px 16px 12px;border-top:3px solid var(--teal)}
 .il{font-size:14px;font-weight:700}.iv{font-size:28px;font-weight:800;line-height:1.15;margin-top:2px}
 .ic{font-size:13px;font-weight:600;color:var(--teal)}.ic.neg{color:var(--neg)}
-.spark{width:100%;height:38px;display:block;margin:6px 0 4px}
+.sparkw{margin:8px 0 4px;cursor:crosshair;outline:none;touch-action:pan-y}
+.sbox{position:relative}
+.spark{width:100%;height:46px;display:block}
+.sdot{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:var(--s1);box-shadow:0 0 0 2px var(--card);pointer-events:none}
+.stip{position:absolute;transform:translate(-50%,calc(-100% - 8px));background:var(--ink);color:var(--card);font-size:12px;font-weight:600;padding:3px 7px;border-radius:3px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .1s}
+.sparkw.on .stip{opacity:1}
+.sax{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:2px}
 .is{font-size:12px;color:var(--mute);line-height:1.4}
 """
     page = bt.page("Macro Tracker", "macro", "Indicators of the key drivers of freight demand: retail sales and inventory, housing, industrial activity, and rate and tariff indicators, among others, all in one place, updated as data is released.", body)
     page = page.replace("</style></head>", extra_css + "</style></head>", 1)
+    page = page.replace("</body>", SPARK_JS + "</body>", 1)
     os.makedirs(os.path.join(out, "macro"), exist_ok=True)
     open(os.path.join(out, "macro", "index.html"), "w", encoding="utf-8").write(page)
     print("built macro/ through", latest)
