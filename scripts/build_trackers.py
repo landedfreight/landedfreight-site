@@ -199,6 +199,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}
 .gt th,.gt td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--rule)}
 .gt thead th{font-size:13px;color:var(--mute);font-weight:600;border-bottom:1px solid var(--ink)}
 .gt tbody th{font-weight:700;width:16%}.gt td{width:46%}.gt td.read{color:var(--mute);width:38%}
+@media(max-width:640px){.gt thead{display:none}.gt tr{display:block;border-bottom:1px solid var(--rule);padding:8px 0}.gt th,.gt td{display:block;width:auto!important;border:0;padding:2px 0}.gt td.read::before{content:"Our read: ";font-weight:600}}
 .num{margin-top:14px}.num th{text-align:right;font-size:13px;color:var(--mute);font-weight:600;padding:8px 8px 6px;border-bottom:1px solid var(--ink)}
 .num th:first-child,.num td:first-child{text-align:left;padding-left:0}
 .num td{text-align:right;padding:8px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
@@ -250,7 +251,7 @@ def page(title, path, desc, body):
 <style>{CSS}</style></head>
 <body>
 <header><div class="wrap">
-  <nav class="sitenav" aria-label="Site"><a href="../">Dashboard</a><a href="../ports/"{cur('ports')}>Port tracker</a><a href="../air/"{cur('air')}>Air tracker</a><a href="https://landedfreight.beehiiv.com/">Newsletter</a></nav>
+  <nav class="sitenav" aria-label="Site"><a href="../">Dashboard</a><a href="../ports/"{cur('ports')}>Port tracker</a><a href="../air/"{cur('air')}>Air tracker</a><a href="../macro/"{cur('macro')}>Macro</a><a href="https://landedfreight.beehiiv.com/">Newsletter</a></nav>
   <a class="mini" href="../" aria-label="Landed Freight home">{LOGO}<span>Landed Freight</span></a>
   <div class="dbl"></div>
 </div></header>
@@ -420,9 +421,25 @@ def build_air(a, out):
         page("Air Cargo Gateway Tracker", "air", "Air cargo imports entered at the top 10 U.S. gateways, with what's driving them, where they land and what they cost. Updated monthly.", body))
 
 
+def write_econ(p, out):
+    """Save the port tracker's economic data for the Macro page (scripts/build_macro.py)."""
+    e = p.get("econ") or {}
+    inv, tar = e.get("inventory") or {}, e.get("tariff") or {}
+    c = p.get("commentary") or {}
+    econ = {
+        "inventory": {k: inv.get(k) for k in ("months", "imports_yoy", "retail_sales_yoy")},
+        "tariff": {"rm": tar.get("rm"), "months": tar.get("months"), "series": tar.get("series"),
+                   "groups": [{k: g.get(k) for k in ("name", "rate", "ltm")} for g in tar.get("groups", [])]},
+        "drivers_rows": [r for r in c.get("drivers_rows", []) if ok(r)],
+    }
+    os.makedirs(os.path.join(out, "data"), exist_ok=True)
+    json.dump(econ, open(os.path.join(out, "data", "econ_tracker.json"), "w"), ensure_ascii=False)
+
+
 if __name__ == "__main__":
     port, air = json.load(open(sys.argv[1])), json.load(open(sys.argv[2]))
     out = sys.argv[3] if len(sys.argv) > 3 else os.path.join(os.path.dirname(__file__), "..")
     build_ports(port, out)
     build_air(air, out)
+    write_econ(port, out)
     print("built ports/ and air/ for", port["rm"], air["rm"])
