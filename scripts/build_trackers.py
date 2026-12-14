@@ -264,6 +264,7 @@ def page(title, path, desc, body):
 </div></footer>
 <div class="tip" id="tip"></div>
 <script>{JS}</script>
+<script data-goatcounter="https://landedfreight.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body></html>
 """
 
