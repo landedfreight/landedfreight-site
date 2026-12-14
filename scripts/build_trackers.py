@@ -251,7 +251,7 @@ def page(title, path, desc, body):
 <style>{CSS}</style></head>
 <body>
 <header><div class="wrap">
-  <nav class="sitenav" aria-label="Site"><a href="../">Dashboard</a><a href="../ports/"{cur('ports')}>Port tracker</a><a href="../air/"{cur('air')}>Air tracker</a><a href="../macro/"{cur('macro')}>Macro</a><a href="https://landedfreight.beehiiv.com/">Newsletter</a></nav>
+  <nav class="sitenav" aria-label="Site"><a href="../">Dashboard</a><a href="../ports/"{cur('ports')}>Port tracker</a><a href="../air/"{cur('air')}>Air tracker</a><a href="../macro/"{cur('macro')}>Macro</a><a href="https://landedfreight.beehiiv.com/">Newsletter</a><a href="../about/"{cur('about')}>About</a></nav>
   <a class="mini" href="../" aria-label="Landed Freight home">{LOGO}<span>Landed Freight</span></a>
   <div class="dbl"></div>
 </div></header>
@@ -259,7 +259,7 @@ def page(title, path, desc, body):
 {body}
 </main>
 <footer><div class="wrap">
-  <p>Landed Freight is edited by Geoff Anderman, former CEO of a leading multimodal transportation and logistics provider. <a href="../#signup">Get the free weekly newsletter</a>.</p>
+  <p>Landed Freight is edited by Geoff Anderman, former CEO of a leading multimodal transportation and logistics provider. <a href="../#signup">Get the free weekly newsletter</a> · <a href="../about/">About</a> · <a href="mailto:geoff@landedfreight.com">geoff@landedfreight.com</a></p>
   <p>Research and information only, not investment advice.</p>
 </div></footer>
 <div class="tip" id="tip"></div>
