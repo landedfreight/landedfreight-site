@@ -7,10 +7,12 @@ rebuild the page:  python3 scripts/build_deals.py [SITE_DIR]
 data/deals.json rows: {id, kind, headline, source, date (YYYY-MM-DD), url, summary, take, ticker, first_seen}
 
 data/deal_log.json is the full deal log (every qualifying U.S. transportation and logistics deal, with or without a Take):
-rows {id, date (YYYY-MM-DD), target, buyer, seller, type, mode, value, summary, source, url, backfill (bool)}
+rows {id, date (YYYY-MM-DD), target, buyer, seller, type, mode, value, summary, source, url, pe (bool), backfill (bool)}
   type: Buyout, Add-on, Strategic acquisition, Merger, Growth investment, Recap, Exit, Take-private, IPO,
         Financing, Credit, Restructuring, Bankruptcy, Regulatory
   mode: ocean, air, tl, ltl, rail, port, wh, xb, parcel, tech, equip, multi
+  pe: true when a private equity sponsor is the buyer or backs it, is the seller, or owns the target (the "PE-backed" filter);
+      false or missing means no sponsor is known.
   value: "" when undisclosed. add_log() merges new rows by url (or date+target).
 """
 import datetime as dt
@@ -127,17 +129,21 @@ def log_html(log):
             if d.get("seller"):
                 parties.append(f'<span class="by">Seller:</span> {html.escape(d["seller"])}')
             val = f' · {html.escape(d["value"])}' if d.get("value") else ""
+            pe_attr, pe_tag = (' data-pe="1"', " · PE-backed") if d.get("pe") is True else ("", "")
             q = " ".join(str(d.get(k, "")) for k in ("target", "buyer", "seller", "summary", "type")).lower()
             rows.append(
-                f'<li class="lg" data-t="{html.escape(d.get("type",""))}" data-m="{html.escape(d.get("mode",""))}" data-q="{html.escape(q)}">'
+                f'<li class="lg" data-t="{html.escape(d.get("type",""))}" data-m="{html.escape(d.get("mode",""))}"{pe_attr} data-q="{html.escape(q)}">'
                 f'<span class="ld">{bt.MONTHS[int(d["date"][5:7]) - 1][:3]} {int(d["date"][8:])}</span>'
                 f'<div class="lb"><div class="lh"><a href="{html.escape(d["url"])}" rel="noopener">{html.escape(d.get("target",""))}</a>'
-                f' <span class="lt">{html.escape(d.get("type",""))} · {html.escape(MODE_LABEL.get(d.get("mode",""), d.get("mode","")))}{val}</span></div>'
+                f' <span class="lt">{html.escape(d.get("type",""))} · {html.escape(MODE_LABEL.get(d.get("mode",""), d.get("mode","")))}{val}{pe_tag}</span></div>'
                 f'<div class="lp">{" · ".join(parties)}</div>'
                 f'<div class="ls">{md(d.get("summary",""))} <span class="src">{html.escape(d.get("source",""))}</span></div></div></li>')
         blocks.append(f'<section class="lmo"><h3>{bt.mlabel(m)}</h3><ul>{"".join(rows)}</ul></section>')
     topts = "".join(f'<option value="{html.escape(t)}">{html.escape(t)}</option>' for t in types)
     mopts = "".join(f'<option value="{html.escape(m)}">{html.escape(MODE_LABEL.get(m, m))}</option>' for m in modes)
+    has_pe = any(d.get("pe") is True for d in log)
+    pe_box = '<label class="pe"><input type="checkbox" id="lpe"> PE-backed</label>\n' if has_pe else ""
+    pe_note = " PE-backed means a private equity sponsor is the buyer or backs it, is the seller, or owns the target." if has_pe else ""
     bf = [d["date"] for d in log if d.get("backfill")]
     note = ""
     if bf:
@@ -145,11 +151,11 @@ def log_html(log):
                 'press releases, SEC filings and trade press) when we launched; coverage of smaller deals in that period is incomplete.</p>')
     return f"""
 <h2 id="log">Deal log</h2>
-<p class="dek2">Every U.S. transportation and logistics deal we track: buyouts, add-ons, strategic acquisitions, financings, restructurings and bankruptcies. Facts only; each links to its source.</p>
+<p class="dek2">Every U.S. transportation and logistics deal we track: buyouts, add-ons, strategic acquisitions, financings, restructurings and bankruptcies. Facts only; each links to its source.{pe_note}</p>
 <div class="fbar"><select id="lt" aria-label="Deal type"><option value="">All types</option>{topts}</select>
 <select id="lm" aria-label="Mode"><option value="">All modes</option>{mopts}</select>
-<input type="search" id="lq" placeholder="Search companies, buyers, sponsors" aria-label="Search the deal log">
-<span class="cnt" id="lc">{len(log)} deals</span></div>
+{pe_box}<input type="search" id="lq" placeholder="Search companies, buyers, sponsors" aria-label="Search the deal log">
+<span class="cnt" id="lc">{len(log)} {"deal" if len(log) == 1 else "deals"}</span></div>
 {''.join(blocks)}
 <p class="none" id="lnone" hidden>No deals match.</p>
 {note}"""
@@ -224,10 +230,13 @@ def build(site, rows=None):
 .none{color:var(--mute)}
 .dek2{color:var(--mute);margin:4px 0 8px}
 .fbar select{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--rule);background:var(--card);color:var(--ink);border-radius:4px}
+.pe{display:inline-flex;align-items:center;gap:6px;min-height:34px;font-size:14px;font-weight:600;cursor:pointer}
+.pe input{width:18px;height:18px;margin:0;accent-color:var(--teal)}
 .cnt{font-size:13px;color:var(--mute)}
 .lmo h3{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:22px 0 6px;border-bottom:1px solid var(--rule);padding-bottom:4px}
 .lmo ul{list-style:none;margin:0;padding:0}
 .lg{display:flex;gap:14px;padding:9px 0;border-bottom:1px solid var(--rule)}
+.lg[hidden]{display:none}
 .ld{flex:0 0 52px;font-size:13px;font-weight:700;color:var(--mute);padding-top:2px}
 .lb{flex:1;min-width:0}
 .lh a{font-weight:700;color:var(--ink);text-decoration:none}.lh a:hover{text-decoration:underline}
@@ -255,13 +264,13 @@ def build(site, rows=None):
   }); });
   q.addEventListener('input', apply);
   var lt = document.getElementById('lt'); if (!lt) return;
-  var lm = document.getElementById('lm'), lq = document.getElementById('lq');
+  var lm = document.getElementById('lm'), lq = document.getElementById('lq'), lpe = document.getElementById('lpe');
   function lapply(){
-    var t = lt.value, m = lm.value, s = (lq.value || '').toLowerCase().trim(), shown = 0;
+    var t = lt.value, m = lm.value, pe = lpe && lpe.checked, s = (lq.value || '').toLowerCase().trim(), shown = 0;
     document.querySelectorAll('.lmo').forEach(function(sec){
       var n = 0;
       sec.querySelectorAll('.lg').forEach(function(li){
-        var ok = (!t || li.dataset.t === t) && (!m || li.dataset.m === m) && (!s || li.dataset.q.indexOf(s) >= 0);
+        var ok = (!t || li.dataset.t === t) && (!m || li.dataset.m === m) && (!pe || li.dataset.pe === '1') && (!s || li.dataset.q.indexOf(s) >= 0);
         li.hidden = !ok; if (ok) n++;
       });
       sec.hidden = !n; shown += n;
@@ -269,7 +278,7 @@ def build(site, rows=None):
     document.getElementById('lc').textContent = shown + (shown === 1 ? ' deal' : ' deals');
     document.getElementById('lnone').hidden = !!shown;
   }
-  [lt, lm].forEach(function(e){ e.addEventListener('change', lapply); }); lq.addEventListener('input', lapply);
+  [lt, lm, lpe].forEach(function(e){ if (e) e.addEventListener('change', lapply); }); lq.addEventListener('input', lapply);
 })();
 </script>
 """
