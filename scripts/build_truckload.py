@@ -154,7 +154,7 @@ def build(out, cache=None):
     exits = [r - b for r, b in zip(A["revoked"], A["reinstated"])]
     net = [n - x for n, x in zip(A["new"], exits)]
     last = bt.mlabel(A["months"][-1])
-    auth = bt.chart_block(f"For-hire carriers entering and leaving per month, three-month average, through {last} (FMCSA)", A["months"][2:],
+    auth = bt.chart_block(f"New and revoked carrier authorities per month, three-month average, through {last} (FMCSA)", A["months"][2:],
                           [("New", avg(A["new"]), "--s1"), ("Net exits", avg(exits), "--s2")], lambda v: f"{v:,.0f}", ["int", ""])
     yr = lambda y: sum(n for m, n in zip(A["months"], net) if m[:4] == y)
     zd = f'{bt.MONTHS[int(Z["date"][5:7]) - 1]} {int(Z["date"][8:])}, {Z["date"][:4]}'
@@ -170,7 +170,7 @@ def build(out, cache=None):
 <div class="kick">Truckload &amp; Intermodal Tracker · Carrier results: {C["quarter"]}</div>
 <h1 class="t">{title}</h1>
 <p class="head">Long-distance truckload prices {pw(tl)} in the year to {bt.mlabel(F[ids[0]][-1][0][:7])}; rail intermodal prices {pw(im)}. {moves}</p>
-<nav class="toc" aria-label="On this page"><a href="#shift">Truck vs. rail</a><a href="#or">Operating ratios</a><a href="#brokers">Brokers</a><a href="#loads">Loads and revenue per load</a><a href="#cap">Capacity and fuel</a><a href="#method">Method</a></nav>
+<nav class="toc" aria-label="On this page"><a href="#shift">Truck vs. rail</a><a href="#cap">Capacity and fuel</a><a href="#or">Operating ratios</a><a href="#brokers">Brokers</a><a href="#loads">Loads and revenue per load</a><a href="#method">Method</a></nav>
 <div class="stats">
 <div><b>{bt.pct(tl)}</b><div class="l">Truckload prices</div><div class="c">vs. a year ago</div><div class="s">BLS · {bt.mlabel(F[ids[0]][-1][0][:7], True)}</div></div>
 <div><b>{bt.pct(im)}</b><div class="l">Intermodal prices</div><div class="c">vs. a year ago</div><div class="s">BLS · {bt.mlabel(F[ids[1]][-1][0][:7], True)}</div></div>
@@ -183,6 +183,9 @@ def build(out, cache=None):
 <h3 class="vh">Intermodal volume is {g2(b2[-1])} from 2019; truck tonnage is {g2(a2[-1])}</h3>
 <p class="dek">This shows growth, not size. Trucking still moves far more freight than rail intermodal, so a small percentage change in trucking can outweigh a large one in intermodal.</p>
 {vol}
+<h2 id="cap">Capacity and fuel</h2>
+{capacity}
+<div class="inds">{"".join(bm.card(s, F[s]) for s in ("HTRUCKSSAAR", "CES4348400001", "GASDESW"))}</div>
 <h2 id="or">Operating ratios</h2>
 <p class="head">Knight-Swift's truckload ratio has improved three quarters in a row, to {C["hist_tl"][0]["v"][-1]:.1f} from {C["hist_tl"][0]["v"][-4]:.1f} in a quarter that included a large write-down. J.B. Hunt's dedicated unit is moving the other way.</p>
 <p class="dek">Cents of operating cost per dollar of revenue. Lower is better. All are worked out the same way: total revenue including fuel, with nothing adjusted out. "Company adjusted" is each company's own latest figure, which often leaves out fuel surcharges.</p>
@@ -201,9 +204,6 @@ def build(out, cache=None):
 <h2 id="loads">Loads and revenue per load</h2>
 <p class="dek">{C["quarter"].capitalize()}, as each company reports it. "Incl." means the revenue figure includes fuel surcharges, which rose sharply this year, so those increases overstate pricing. "Mixed" means only part of the fuel surcharge is included. J.B. Hunt's intermodal revenue per load rose 11% with fuel and 2% without.</p>
 <div class="scroll"><table class="num ort"><thead><tr><th>Carrier or segment</th><th>Volume</th><th>YoY</th><th>Revenue per unit</th><th>YoY</th><th>Fuel</th></tr></thead><tbody>{lds}</tbody></table></div>
-<h2 id="cap">Capacity and fuel</h2>
-{capacity}
-<div class="inds">{"".join(bm.card(s, F[s]) for s in ("HTRUCKSSAAR", "CES4348400001", "GASDESW"))}</div>
 <div class="brief"><p><b>Get the Landed Freight weekly.</b> Every Monday: the freight stories that mattered, the deals behind them, and what to watch next. Free.</p><div class="form">{bt.FORM}</div></div>
 <h2 id="method">Sources and method</h2>
 <p class="note">Prices are Bureau of Labor Statistics producer price indexes for long-distance general-freight truckload and line-haul rail intermodal. They show direction, not dollars per mile, and we have not separated out fuel surcharges. Monthly volumes are Bureau of Transportation Statistics series built from Association of American Railroads and American Trucking Associations data. Heavy truck sales are from the Bureau of Economic Analysis, jobs from BLS and diesel from the Energy Information Administration, all retrieved from FRED. The weekly intermodal count is from the Association of American Railroads. Carrier authorities and the carrier census are from the Federal Motor Carrier Safety Administration.</p>
