@@ -35,6 +35,8 @@ SERIES = {
     "HOUST": ("Housing starts", "k_saar", "Census", "Annual rate"),
     "PERMIT": ("Building permits", "k_saar", "Census", "Annual rate, a lead on starts"),
     "HSN1F": ("New home sales", "k_saar", "Census", "Annual rate"),
+    # NAR data is copyrighted ("Citation Required" on FRED, which serves only the last 13 months): always credit NAR.
+    "EXHOSLUSM495S": ("Existing home sales", "units_saar", "National Association of Realtors via FRED", "Annual rate, single-family, condos and co-ops"),
     "TSIFRGHT": ("Freight Transportation Services Index", "index", "BTS", "For-hire truck, rail, water, air and pipeline volume"),
     "CES4348400001": ("Truck transportation jobs", "jobs_k", "BLS", "All employees"),
     "CES4349300001": ("Warehousing and storage jobs", "jobs_k", "BLS", "All employees"),
@@ -44,7 +46,7 @@ SERIES = {
 GROUPS = [
     ("demand", "Demand", ["RSXFS", "DGORDER", "INDPRO"]),
     ("inventories", "Inventories", ["RETAILIRSA", "ISRATIO"]),
-    ("housing", "Housing", ["HOUST", "PERMIT", "HSN1F"]),
+    ("housing", "Housing", ["HOUST", "PERMIT", "HSN1F", "EXHOSLUSM495S"]),
     ("activity", "Freight activity", ["TSIFRGHT", "CES4348400001", "CES4349300001"]),
     ("prices", "Freight prices", ["PCU484121484121", "GASDESW"]),
 ]
@@ -85,6 +87,8 @@ def fmt(kind, v):
         return f"{v / 1e3:.2f}M" if v >= 1000 else f"{v:,.0f}K"
     if kind == "jobs_k":
         return f"{v / 1e3:.2f}M"
+    if kind == "units_saar":
+        return f"{v / 1e6:.2f}M"
     if kind == "usd_gal":
         return f"${v:.2f}"
     if kind == "ratio":
@@ -205,7 +209,7 @@ def build(out, cache=None):
     body = f"""
 <div class="kick">Macro Tracker · Updated as data is released</div>
 <h1 class="t">The economy behind the freight</h1>
-<p class="dek">Indicators of the key drivers of freight demand: retail sales and inventory, housing, and industrial activity, among others, all in one place. Public government data via FRED. Monthly series run through {bt.mlabel(latest[:7])} or a month earlier; diesel is weekly. Small charts show the last three years.</p>
+<p class="dek">Indicators of the key drivers of freight demand: retail sales and inventory, housing, and industrial activity, among others, all in one place. Public government and industry data via FRED. Monthly series run through {bt.mlabel(latest[:7])} or a month earlier; diesel is weekly. Small charts show the last three years.</p>
 <nav class="toc" aria-label="On this page">{''.join(f'<a href="#{k}">{t}</a>' for k, t, _ in GROUPS)}<a href="#trade">Trade and tariffs</a></nav>
 {read}
 {''.join(sections)}
@@ -214,7 +218,7 @@ def build(out, cache=None):
 {tariff_html}
 <div class="brief"><p><b>Get the Landed Freight weekly.</b> Every Monday: the freight stories that mattered, the deals behind them, and what to watch next. Free.</p><div class="form">{bt.FORM}</div></div>
 <h2>Sources and method</h2>
-<p class="note">All indicators are public U.S. government data, retrieved from FRED (Federal Reserve Bank of St. Louis): Census Bureau retail sales, durable goods orders, inventories-to-sales ratios, housing starts, permits and new home sales; Federal Reserve industrial production; Bureau of Transportation Statistics Freight Transportation Services Index; Bureau of Labor Statistics employment and the producer price index for long-distance general-freight truckload; Energy Information Administration on-highway diesel. Changes compare the latest reading with the same month (or week) a year earlier. Container imports are loaded TEUs at the top 10 U.S. ports from our Port Volume Tracker; effective tariff rates are Census calculated duties divided by imports for consumption.</p>
+<p class="note">All indicators except existing home sales are public U.S. government data, retrieved from FRED (Federal Reserve Bank of St. Louis): Census Bureau retail sales, durable goods orders, inventories-to-sales ratios, housing starts, permits and new home sales; Federal Reserve industrial production; Bureau of Transportation Statistics Freight Transportation Services Index; Bureau of Labor Statistics employment and the producer price index for long-distance general-freight truckload; Energy Information Administration on-highway diesel. Existing home sales are copyrighted data from the National Association of Realtors, reprinted with permission via FRED, which provides the latest 13 months. Changes compare the latest reading with the same month (or week) a year earlier. Container imports are loaded TEUs at the top 10 U.S. ports from our Port Volume Tracker; effective tariff rates are Census calculated duties divided by imports for consumption.</p>
 """
     extra_css = """
 .inds{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
