@@ -2,7 +2,7 @@
 
 Usage: python3 scripts/build_public.py DRAFT.html index.html
 
-Capital & Deals rows (the D array) carry a 9th element "ok" once the editor has
+Deals rows (the D array) carry a 9th element "ok" once the editor has
 approved the Take. Rows without it are drafts and are left off the public page.
 Everything else is copied as is.
 """

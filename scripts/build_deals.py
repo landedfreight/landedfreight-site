@@ -1,4 +1,4 @@
-"""Capital & Deals archive for landedfreight.com/deals/.
+"""Deals archive for landedfreight.com/deals/.
 
 Every deal the editor approves on the dashboard is kept in data/deals.json, so the archive keeps growing after a deal
 leaves the dashboard's 30-day window. build_public.py calls update(); this script can also be run on its own to
@@ -203,7 +203,7 @@ def build(site, rows=None):
     log_block = log_html(log)
     jump = ' <a href="#log">Jump to the deal log</a>.' if log else ""
     body = f"""
-<div class="kick">Capital &amp; Deals</div>
+<div class="kick">Deals</div>
 <h1 class="t">Freight deals</h1>
 <p class="dek">The financings, restructurings, M&amp;A, sponsor moves and regulatory decisions behind U.S. freight. Our Takes on the deals that matter most come first, then the full deal log.{jump}</p>
 <h2 id="takes">Our Takes</h2>
@@ -285,7 +285,7 @@ def build(site, rows=None):
 })();
 </script>
 """
-    page = bt.page("Capital & Deals archive", "deals",
+    page = bt.page("Deals archive", "deals",
                    "Every freight financing, restructuring, M&A and regulatory deal Landed Freight has covered, with our Take on what each means.", body)
     page = page.replace("</style></head>", css + "</style></head>", 1).replace("</body>", js + "</body>", 1)
     os.makedirs(os.path.join(site, "deals"), exist_ok=True)

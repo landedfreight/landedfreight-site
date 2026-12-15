@@ -20,7 +20,7 @@ BODY = f"""
 <h2>What you'll find</h2>
 <ul class="list">
 <li><a href="../"><b>Dashboard.</b></a> The week's stories across ocean, air, truckload, LTL, intermodal and rail, ports and drayage, warehousing and 3PL, and cross-border Mexico and Canada, with key indicators and a calendar of what's coming.</li>
-<li><a href="../#deals-panel"><b>Capital &amp; Deals.</b></a> M&amp;A, financings, Chapter 11 filings, and related regulatory decisions, each with our Take on what it means.</li>
+<li><a href="../#deals-panel"><b>Deals.</b></a> M&amp;A, financings, Chapter 11 filings, and related regulatory decisions, each with our Take on what it means.</li>
 <li><a href="../ports/"><b>Port tracker</b></a> and <a href="../air/"><b>Air tracker</b></a>. Monthly volumes at the largest U.S. container ports and air gateways, where the freight is coming from, and what shippers are paying to move it.</li>
 <li><a href="../macro/"><b>Macro tracker.</b></a> Indicators of the key drivers of freight demand: retail sales and inventory, housing, and industrial activity, among others.</li>
 <li><a href="https://landedfreight.beehiiv.com/"><b>The weekly newsletter.</b></a> The stories that matter, the deals behind them and what to watch next, in your inbox every Monday.</li>

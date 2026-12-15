@@ -11,7 +11,7 @@ CARDS = {
     "ports": ("Port tracker", "Monthly import volumes at the largest U.S. container ports, where the freight comes from, and what importers pay to move it."),
     "air": ("Air tracker", "Monthly air cargo at the top U.S. gateways, what is driving it, and what importers pay per kilo."),
     "macro": ("The economy behind the freight", "Demand, inventories, housing, freight activity, prices and tariffs: the indicators that drive U.S. freight."),
-    "deals": ("Capital & Deals", "Every freight financing, restructuring, M&A and regulatory deal we've covered, with our Take on each."),
+    "deals": ("Deals", "Every freight financing, restructuring, M&A and regulatory deal we've covered, with our Take on each."),
     "methods": ("How we calculate our numbers", "What importers pay per container and per kilo, port volume estimates, and where the rest of our data comes from."),
     "about": ("About Landed Freight", "Free U.S. freight news by mode, the deals behind it, and the data underneath."),
 }
