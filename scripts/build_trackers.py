@@ -244,14 +244,16 @@ def page(title, path, desc, body):
 <title>{html.escape(title)} · Landed Freight</title>
 <meta name="description" content="{html.escape(desc)}">
 <meta property="og:title" content="{html.escape(title)} · Landed Freight"><meta property="og:description" content="{html.escape(desc)}">
-<meta property="og:url" content="https://landedfreight.com/{path}/"><meta property="og:type" content="website">
+<meta property="og:url" content="https://landedfreight.com/{path}/"><meta property="og:type" content="website"><meta property="og:site_name" content="Landed Freight">
+<meta property="og:image" content="https://landedfreight.com/og/{path}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{html.escape(title)} · Landed Freight"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>{CSS}</style></head>
 <body>
 <header><div class="wrap">
-  <nav class="sitenav" aria-label="Site"><a href="../">Dashboard</a><a href="../ports/"{cur('ports')}>Port tracker</a><a href="../air/"{cur('air')}>Air tracker</a><a href="../macro/"{cur('macro')}>Macro</a><a href="https://landedfreight.beehiiv.com/">Newsletter</a><a href="../about/"{cur('about')}>About</a></nav>
+  <nav class="sitenav" aria-label="Site"><a href="../">Dashboard</a><a href="../ports/"{cur('ports')}>Port tracker</a><a href="../air/"{cur('air')}>Air tracker</a><a href="../macro/"{cur('macro')}>Macro</a><a href="../deals/"{cur('deals')}>Deals</a><a href="https://landedfreight.beehiiv.com/">Newsletter</a><a href="../about/"{cur('about')}>About</a></nav>
   <a class="mini" href="../" aria-label="Landed Freight home">{LOGO}<span>Landed Freight</span></a>
   <div class="dbl"></div>
 </div></header>

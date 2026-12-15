@@ -1,0 +1,86 @@
+[
+ {
+  "id": "https://www.freightwaves.com/news/union-pacific-norfolk-southern-merger-regulator-sets-timeline-for-54-condition-requests",
+  "kind": "Regulatory",
+  "headline": "STB accepts 54 condition requests in UP–NS",
+  "source": "FreightWaves",
+  "date": "2026-12-11",
+  "url": "https://www.freightwaves.com/news/union-pacific-norfolk-southern-merger-regulator-sets-timeline-for-54-condition-requests",
+  "summary": "Class Is, short lines and others are seeking specific conditions on the transcontinental merger.",
+  "take": "What conditions are ultimately required for merger approval are the most important thing to watch in terms of how a potential new transcon railroad shapes competition. Interchange rights and gateway protections will be watched closely by intermodal players.",
+  "ticker": "UNP · NSC",
+  "first_seen": "2026-12-14"
+ },
+ {
+  "id": "https://finance.yahoo.com/small-business/articles/six-transportation-firms-file-bankruptcy-130000759.html",
+  "kind": "Restructuring",
+  "headline": "Six carriers file Chapter 11 in December's first days",
+  "source": "Yahoo Finance",
+  "date": "2026-12-10",
+  "url": "https://finance.yahoo.com/small-business/articles/six-transportation-firms-file-bankruptcy-130000759.html",
+  "summary": "Together they run more than 100 trucks; the largest is NC produce distributor Foster-Caviness, with 77 power units.",
+  "take": "Fleets continue to buckle even with spot rates at 2026 highs. Ongoing cost pressure (drivers, fuel, insurance) persists while \"rainy day\" funds built during the COVID boom wane.",
+  "ticker": "",
+  "first_seen": "2026-12-14"
+ },
+ {
+  "id": "https://freightwaves.com/news/east-coast-warehouse-distribution-grows-to-14-locations-adds-5m-sf-after-acquiring-trucker-p-judge-port-warehouser",
+  "kind": "M&A",
+  "headline": "East Coast Warehouse buys P. Judge Trucking and Port Elizabeth warehouse assets",
+  "source": "FreightWaves",
+  "date": "2026-12-10",
+  "url": "https://freightwaves.com/news/east-coast-warehouse-distribution-grows-to-14-locations-adds-5m-sf-after-acquiring-trucker-p-judge-port-warehouser",
+  "summary": "The cold-chain 3PL's footprint now boasts 14 locations and over 5M sq ft, and picks up trucking in New Jersey and Savannah.",
+  "take": "A potentially savvy acquisition for ECW and its sponsor Equity Group Investments, acquiring the assets of a century-old provider with some solid capabilities and customer relationships but that had to restructure coming out of the Great Freight Recession.",
+  "ticker": "",
+  "first_seen": "2026-12-14"
+ },
+ {
+  "id": "https://www.gurufocus.com/news/9243459/ch-robinson-chrw-raises-3-billion-in-senior-notes-to-fund-rxo-acquisition",
+  "kind": "Financing",
+  "headline": "C.H. Robinson prices $3B of senior notes to fund RXO",
+  "source": "GuruFocus (SEC filing)",
+  "date": "2026-12-07",
+  "url": "https://www.gurufocus.com/news/9243459/ch-robinson-chrw-raises-3-billion-in-senior-notes-to-fund-rxo-acquisition",
+  "summary": "Four investment-grade tranches, starting with 5.85% notes due 2029, with redemption terms tied to the $5.8B merger.",
+  "take": "Whether this combination delivers the value (and deleveraging) forecasted is highly dependent on effective post-merger integration unlocking underwritten synergies. The newly combined companies will have to navigate a brokerage market that continues to be dynamic (spot-to-contract rates, insurance post-Montgomery, broker transparency, etc.). It will be one to watch in 2027.",
+  "ticker": "CHRW",
+  "first_seen": "2026-12-14"
+ },
+ {
+  "id": "https://www.freightwaves.com/news/sp-upgrades-cpkc-to-a-on-diversified-growth-mexico-us-corridor",
+  "kind": "Credit",
+  "headline": "S&P upgrades CPKC to A- on its Mexico–U.S. corridor",
+  "source": "FreightWaves",
+  "date": "2026-11-25",
+  "url": "https://www.freightwaves.com/news/sp-upgrades-cpkc-to-a-on-diversified-growth-mexico-us-corridor",
+  "summary": "S&P credits faster growth than peers since 2022 and notes about 41% of revenue crosses a border.",
+  "take": "Cheaper debt for the only single-line USMCA railroad, just as the trade pact itself goes on annual review. The rating is effectively a bet that trade policy won't break the corridor.",
+  "ticker": "CP",
+  "first_seen": "2026-12-14"
+ },
+ {
+  "id": "https://www.ajot.com/news/fitch-places-neovias-ratings-on-rating-watch-positive-on-pending-acquisition-by-logisteed",
+  "kind": "M&A",
+  "headline": "Oaktree, Ares and Vector agree to sell Neovia Logistics to KKR-backed Logisteed",
+  "source": "AJOT (Fitch)",
+  "date": "2026-11-24",
+  "url": "https://www.ajot.com/news/fitch-places-neovias-ratings-on-rating-watch-positive-on-pending-acquisition-by-logisteed",
+  "summary": "An exit for Oaktree, Ares and Vector to a strategic buyer interested in Neovia's European and Americas footprint.",
+  "take": "Oaktree, Ares and Vector took control of the business through a 2022 restructuring (swapping their debt position for equity), so a clean exit was only a matter of time.",
+  "ticker": "",
+  "first_seen": "2026-12-14"
+ },
+ {
+  "id": "https://www.businesswire.com/news/home/20261120424060/en/atl-partners-completes-partial-exit-of-investment-in-arrive-logistics",
+  "kind": "Recap",
+  "headline": "ATL Partners sells part of its Arrive Logistics stake to Mubadala",
+  "source": "Business Wire",
+  "date": "2026-11-20",
+  "url": "https://www.businesswire.com/news/home/20261120424060/en/ATL-Partners-Completes-Partial-Exit-of-Investment-in-Arrive-Logistics",
+  "summary": "ATL keeps a meaningful stake alongside the founders in the truckload broker.",
+  "take": "A sovereign buyer making a significant investment in a U.S. broker at a cyclical turn is an indicator of a highly convicted perspective that the truckload market is cycling up. Arrive has also publicly disclosed its plans to continue to drive further growth (with a debt-free balance sheet), focusing on SMB shippers and expanding its drop trailer program.",
+  "ticker": "",
+  "first_seen": "2026-12-14"
+ }
+]

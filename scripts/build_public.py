@@ -7,7 +7,10 @@ approved the Take. Rows without it are drafts and are left off the public page.
 Everything else is copied as is.
 """
 import json
+import os
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 
 def build(src, dst):
@@ -27,6 +30,9 @@ def build(src, dst):
     print(f"public page: {len(kept)} approved deals kept, {len(dropped)} drafts held back")
     for r in dropped:
         print("  held:", r[1])
+    # Keep every approved deal in the archive at landedfreight.com/deals/ (data/deals.json + deals/index.html)
+    import build_deals
+    build_deals.update(os.path.dirname(os.path.abspath(dst)), kept)
 
 
 if __name__ == "__main__":
