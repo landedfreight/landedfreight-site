@@ -261,7 +261,7 @@ def page(title, path, desc, body):
 {body}
 </main>
 <footer><div class="wrap">
-  <p>Landed Freight is edited by Geoff Anderman, former CEO of a leading multimodal transportation and logistics provider. <a href="../#signup">Get the free weekly newsletter</a> · <a href="../about/">About</a> · <a href="mailto:geoff@landedfreight.com">geoff@landedfreight.com</a></p>
+  <p>Landed Freight is edited by Geoff Anderman, former CEO of a leading multimodal transportation and logistics provider. <a href="../#signup">Get the free weekly newsletter</a> · <a href="../about/">About</a> · <a href="../methods/">Methods</a> · <a href="mailto:geoff@landedfreight.com">geoff@landedfreight.com</a></p>
   <p>Research and information only, not investment advice.</p>
 </div></footer>
 <div class="tip" id="tip"></div>

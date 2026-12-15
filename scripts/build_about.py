@@ -30,7 +30,7 @@ BODY = f"""
 <p>Landed Freight is edited by Geoff Anderman. He is the former CEO of a leading multimodal transportation and logistics provider, where he led the company through significant profitable growth, the Great Freight Recession and ultimately a significant balance sheet restructuring. Before that, he worked in other financial and operational leadership roles, private equity and M&amp;A. That mix of operating and investment experience shapes how Landed Freight reads the industry.</p>
 
 <h2>How we work</h2>
-<p>We link to the original reporting and write every headline and summary in our own words. Indicators come from public government, port and industry sources, or are calculated by our data desk from public data; each one is labeled with its source and date. A Take is our analysis of a deal, not reporting: it reflects the editor's read. We use software, including AI tools, to gather stories and data and to draft summaries.</p>
+<p>We link to the original reporting and write every headline and summary in our own words. Indicators come from public government, port and industry sources, or are calculated by our data desk from public data; each one is labeled with its source and date. A Take is our analysis of a deal, not reporting: it reflects the editor's read. We use software, including AI tools, to gather stories and data and to draft summaries. <a href="../methods/">How we calculate our numbers</a>.</p>
 <p>Landed Freight is for research and information only. Nothing here is investment, legal or financial advice.</p>
 
 <h2>Get in touch</h2>

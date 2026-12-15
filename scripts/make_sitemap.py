@@ -3,7 +3,7 @@ import datetime as dt
 import os
 import sys
 
-PAGES = ["", "ports/", "air/", "macro/", "deals/", "about/"]
+PAGES = ["", "ports/", "air/", "macro/", "deals/", "methods/", "about/"]
 
 
 def main(site):
