@@ -127,13 +127,20 @@ aside{align-self:start}
 .deal p{margin:2px 0;font-size:15px;opacity:.92}
 .deal .take{margin-top:6px;padding-left:10px;border-left:3px solid #fff;font-size:15px}
 .deal .take em{font-style:normal;font-weight:800}
-.dnote{font-size:13px;opacity:.8;padding:8px 0 10px}</style>
+.dnote{font-size:13px;opacity:.8;padding:8px 0 10px}
+.dmore{display:none}
+@media(max-width:900px){aside{order:-1}
+.deals:not(.open) .deal:nth-child(n+4){display:none}
+.dmore:not([hidden]){display:block;width:100%;min-height:44px;margin:12px 0 4px;font:600 15px "Libre Franklin",sans-serif;color:#fff;background:transparent;border:1px solid #fff;border-radius:22px;cursor:pointer}
+.dmore:focus-visible{outline:3px solid #fff;outline-offset:2px}}
+</style>
 <aside aria-label="Capital and deals" id="deals-panel">
   <div class="deals">
     <h2>Capital &amp; Deals</h2>
     <div class="sub">M&amp;A, financings, restructurings and regulatory decisions that impact value</div>
     <div class="dstat"><b>6</b><span>transportation companies filed Chapter 11 in the first ten days of December</span></div>
     <div id="deals"></div>
+    <button class="dmore" id="dmore" type="button" aria-expanded="false" aria-controls="deals" hidden>Show all deals</button>
     <div class="dnote">"Take" is our read of what each deal means: analysis, not reporting. <a href="deals/">All deals since launch →</a></div>
   </div>
 </aside>
@@ -268,6 +275,8 @@ const TRACK=["Truckload & brokerage: KNX, WERN, SNDR, HTLD, CHRW, RXO, LSTR","LT
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 document.getElementById("ind").innerHTML=IND.map(i=>`<div><b>${esc(i.v)}</b><div class="l">${esc(i.l)}</div><div class="c">${esc(i.c)}</div><div class="s">${/^Landed Freight data desk/.test(i.s)?`<a href="methods/#ocean">${esc(i.s)}</a>`:esc(i.s)}</div></div>`).join("");
 document.getElementById("deals").innerHTML=D.map(d=>`<div class="deal"><div class="k">${d[7]?`<span class="tk" style="color:#fff">${esc(d[7])}</span>`:""}${esc(d[0])} · ${esc(d[2])} · ${esc(d[3])}</div><h3><a href="${esc(d[4])}" target="_blank" rel="noopener">${esc(d[1])}</a></h3><p>${esc(d[5])}</p><div class="take"><em>Take:</em> ${esc(d[6])}</div></div>`).join("");
+const dmore=document.getElementById("dmore"),dpanel=document.querySelector(".deals");
+if(D.length>3){dmore.hidden=false;dmore.textContent=`Show all ${D.length} deals`;dmore.addEventListener("click",()=>{const o=dpanel.classList.toggle("open");dmore.setAttribute("aria-expanded",o);dmore.textContent=o?"Show fewer deals":`Show all ${D.length} deals`;if(!o)dmore.scrollIntoView({block:"center"})})}
 const today=new Date();const iso=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
 document.getElementById("watch").innerHTML=W.filter(w=>w[0]>=iso||w[1].includes("–")).sort((a,b)=>a[0]<b[0]?-1:1).map(w=>`<div class="wrow"><div class="d">${esc(w[1])}</div><div class="t">${esc(w[2])}</div><div class="x"><b>${esc(w[3])}</b><p>${esc(w[4])}</p></div></div>`).join("");
 document.getElementById("tracked").textContent="Public companies we track: "+TRACK.join(" · ");
@@ -285,6 +294,7 @@ function show(k){
 tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.k;try{history.replaceState(null,"",k==="all"?location.pathname:"#"+k)}catch(_){}show(k)});
 window.addEventListener("hashchange",()=>{const k=location.hash.slice(1);if(!all.some(x=>x[0]===k))return;show(k);document.getElementById("tabs").scrollIntoView({block:"start"})});
 show(location.hash.slice(1)||"all");
+if(MODES.some(m=>m[0]===location.hash.slice(1))&&matchMedia("(max-width:900px)").matches)tabs.scrollIntoView({block:"start"});
 }
 </script>
 <script data-goatcounter="https://landedfreight.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
