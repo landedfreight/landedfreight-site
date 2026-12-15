@@ -11,8 +11,9 @@ rows {id, date (YYYY-MM-DD), target, buyer, seller, type, mode, value, summary, 
   type: Buyout, Add-on, Strategic acquisition, Merger, Growth investment, Recap, Exit, Take-private, IPO,
         Financing, Credit, Restructuring, Bankruptcy, Regulatory
   mode: ocean, air, tl, ltl, rail, port, wh, xb, parcel, tech, equip, multi
-  pe: true when a private equity sponsor is the buyer or backs it, is the seller, or owns the target (the "PE-backed" filter);
-      false or missing means no sponsor is known.
+  pe: true when a private equity sponsor, or a lender or credit fund that has taken ownership (e.g. through a restructuring),
+      is the buyer or backs it, is the seller, or owns the target (the "PE-backed" filter). Lending alone does not count.
+      false or missing means no such owner is known.
   value: "" when undisclosed. add_log() merges new rows by url (or date+target).
 """
 import datetime as dt
@@ -143,7 +144,7 @@ def log_html(log):
     mopts = "".join(f'<option value="{html.escape(m)}">{html.escape(MODE_LABEL.get(m, m))}</option>' for m in modes)
     has_pe = any(d.get("pe") is True for d in log)
     pe_box = '<label class="pe"><input type="checkbox" id="lpe"> PE-backed</label>\n' if has_pe else ""
-    pe_note = " PE-backed means a private equity sponsor is the buyer or backs it, is the seller, or owns the target." if has_pe else ""
+    pe_note = " PE-backed means a private equity sponsor, or a lender that took ownership, is the buyer or backs it, is the seller, or owns the target." if has_pe else ""
     bf = [d["date"] for d in log if d.get("backfill")]
     note = ""
     if bf:
