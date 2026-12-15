@@ -170,7 +170,7 @@ def build(out, cache=None):
 <div class="kick">Truckload &amp; Intermodal Tracker · Carrier results: {C["quarter"]}</div>
 <h1 class="t">{title}</h1>
 <p class="head">Long-distance truckload prices {pw(tl)} in the year to {bt.mlabel(F[ids[0]][-1][0][:7])}; rail intermodal prices {pw(im)}. {moves}</p>
-<nav class="toc" aria-label="On this page"><a href="#shift">Truck vs. rail</a><a href="#cap">Capacity and fuel</a><a href="#or">Operating ratios</a><a href="#brokers">Brokers</a><a href="#loads">Loads and revenue per load</a><a href="#method">Method</a></nav>
+<nav class="toc" aria-label="On this page"><a href="#shift">Truck vs. intermodal</a><a href="#cap">Capacity and fuel</a><a href="#or">Operating ratios</a><a href="#brokers">Brokers</a><a href="#loads">Loads and revenue per load</a><a href="#method">Method</a></nav>
 <div class="stats">
 <div><b>{bt.pct(tl)}</b><div class="l">Truckload prices</div><div class="c">vs. a year ago</div><div class="s">BLS · {bt.mlabel(F[ids[0]][-1][0][:7], True)}</div></div>
 <div><b>{bt.pct(im)}</b><div class="l">Intermodal prices</div><div class="c">vs. a year ago</div><div class="s">BLS · {bt.mlabel(F[ids[1]][-1][0][:7], True)}</div></div>
@@ -178,7 +178,7 @@ def build(out, cache=None):
 <div><b>{bt.pct(tt) if abs(tt) > .0005 else "Flat"}</b><div class="l">Truck tonnage, month</div><div class="c">vs. a year ago</div><div class="s">BTS · {bt.mlabel(F[ids[3]][-1][0][:7], True)}</div></div>
 <div><b>{w["units"]:,}</b><div class="l">Intermodal units, week</div><div class="c">{bt.pct(w["yoy"] / 100)} vs. a year ago</div><div class="s">AAR · week to {w["week"]}</div></div>
 </div>
-<h2 id="shift">Truck vs. rail</h2>
+<h2 id="shift">Truck vs. intermodal</h2>
 {price}
 <h3 class="vh">Intermodal volume is {g2(b2[-1])} from 2019; truck tonnage is {g2(a2[-1])}</h3>
 <p class="dek">This shows growth, not size. Trucking still moves far more freight than rail intermodal, so a small percentage change in trucking can outweigh a large one in intermodal.</p>
