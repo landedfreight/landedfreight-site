@@ -272,7 +272,7 @@ const W=[
  ["2027-01-27", "Jan. 27", "Earnings", "Landstar Q4 results (LSTR)", "Read on spot-exposed truckload pricing and owner-operator capacity."]
 ];
 const SC=[];
-const TRACK=["Truckload & brokerage: KNX, WERN, SNDR, HTLD, CHRW, RXO, LSTR","LTL: ODFL, SAIA, XPO, ARCB, TFII","Intermodal & rail: JBHT, HUBG, UNP, NSC, CSX, CP, CNI","Parcel & air: FDX, UPS, ATSG","Ocean & forwarding: MATX, ZIM, EXPD","Warehousing & 3PL: GXO, PLD, COLD, LINE","Equipment: PCAR, WNC, GBX"];
+const TRACK=["Truckload & brokerage: KNX, WERN, SNDR, HTLD, CHRW, RXO, LSTR","LTL: ODFL, SAIA, XPO, ARCB, TFII","Intermodal & rail: JBHT, HUBG, UNP, NSC, CSX, CP, CNI","Parcel & air: FDX, UPS, ATSG","Ocean & forwarding: MATX, ZIM, EXPD","Warehousing & 3PL: GXO, PLD, COLD, LINE, ULH","Equipment: PCAR, WNC, GBX"];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 document.getElementById("ind").innerHTML=IND.map(i=>`<div><b>${esc(i.v)}</b><div class="l">${esc(i.l)}</div><div class="c">${esc(i.c)}</div><div class="s">${/^Landed Freight data desk/.test(i.s)?`<a href="methods/#ocean">${esc(i.s)}</a>`:esc(i.s)}</div></div>`).join("");
 document.getElementById("deals").innerHTML=D.map(d=>`<div class="deal"><div class="k">${d[7]?`<span class="tk" style="color:#fff">${esc(d[7])}</span>`:""}${esc(d[0])} · ${esc(d[2])} · ${esc(d[3])}</div><h3><a href="${esc(d[4])}" target="_blank" rel="noopener">${esc(d[1])}</a></h3><p>${esc(d[5])}</p><div class="take"><em>Take:</em> ${esc(d[6])}</div></div>`).join("");
