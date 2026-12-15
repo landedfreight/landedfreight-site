@@ -294,6 +294,20 @@
   "backfill": true
  },
  {
+  "date": "2026-11-19",
+  "target": "Neovia Logistics",
+  "buyer": "LOGISTEED (backed by KKR)",
+  "seller": "Oaktree Capital Management, Ares Management and Vector Capital",
+  "type": "Add-on",
+  "mode": "wh",
+  "value": "",
+  "summary": "The Japanese logistics group agreed to buy the U.S. contract logistics provider from the funds that have owned it since 2022, with closing expected around the end of March 2027.",
+  "source": "The Loadstar",
+  "url": "https://theloadstar.com/sale-of-neovia-in-the-us-and-turkeys-ekol-marks-return-of-ma-to-logistics/",
+  "pe": true,
+  "backfill": true
+ },
+ {
   "date": "2026-11-23",
   "target": "Jackson Group Peterbilt",
   "buyer": "Alta Equipment Group",
@@ -388,6 +402,20 @@
   "summary": "The North Carolina produce distributor and cold storage provider, with 77 trucks, filed for Chapter 11 with $10 million to $50 million of liabilities after losing its main customer.",
   "source": "FreightWaves",
   "url": "https://www.freightwaves.com/news/six-transportation-firms-file-for-bankruptcy-as-year-end-nears",
+  "pe": false,
+  "backfill": true
+ },
+ {
+  "date": "2026-12-07",
+  "target": "C.H. Robinson",
+  "buyer": "Public note investors",
+  "seller": "",
+  "type": "Financing",
+  "mode": "tl",
+  "value": "$3B",
+  "summary": "C.H. Robinson sold four tranches of senior notes due between 2029 and 2036, at 5.85% to 6.45%, to help pay for RXO; the notes must be redeemed at 101% if the merger falls through.",
+  "source": "GuruFocus",
+  "url": "https://www.gurufocus.com/news/9243459/ch-robinson-chrw-raises-3-billion-in-senior-notes-to-fund-rxo-acquisition",
   "pe": false,
   "backfill": true
  },
