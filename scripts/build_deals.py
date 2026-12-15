@@ -5,6 +5,13 @@ leaves the dashboard's 30-day window. build_public.py calls update(); this scrip
 rebuild the page:  python3 scripts/build_deals.py [SITE_DIR]
 
 data/deals.json rows: {id, kind, headline, source, date (YYYY-MM-DD), url, summary, take, ticker, first_seen}
+
+data/deal_log.json is the full deal log (every qualifying U.S. transportation and logistics deal, with or without a Take):
+rows {id, date (YYYY-MM-DD), target, buyer, seller, type, mode, value, summary, source, url, backfill (bool)}
+  type: Buyout, Add-on, Strategic acquisition, Merger, Growth investment, Recap, Exit, Take-private, IPO,
+        Financing, Credit, Restructuring, Bankruptcy, Regulatory
+  mode: ocean, air, tl, ltl, rail, port, wh, xb, parcel, tech, equip, multi
+  value: "" when undisclosed. add_log() merges new rows by url (or date+target).
 """
 import datetime as dt
 import html
@@ -58,6 +65,96 @@ def update(site, approved_rows, today=None):
     return rows
 
 
+MODE_LABEL = {"ocean": "Ocean", "air": "Air", "tl": "Truckload", "ltl": "LTL", "rail": "Intermodal & rail",
+              "port": "Ports & drayage", "wh": "Warehousing & 3PL", "xb": "Cross-border", "parcel": "Parcel & last mile",
+              "tech": "Freight tech", "equip": "Equipment & leasing", "multi": "Multimodal"}
+
+
+def load_log(site):
+    path = os.path.join(site, "data", "deal_log.json")
+    return json.load(open(path)) if os.path.exists(path) else []
+
+
+def log_id(r):
+    return (r.get("url") or f'{r.get("date")} {r.get("target")}').strip().lower()
+
+
+def add_log(site, new_rows, today=None):
+    """Merge rows into data/deal_log.json (dedupe by url, else date+target) and rebuild the page."""
+    today = today or dt.date.today()
+    store = load_log(site)
+    by_id = {r["id"]: r for r in store}
+    added = 0
+    for r in new_rows:
+        r = dict(r)
+        r["id"] = log_id(r)
+        r.setdefault("backfill", False)
+        for k in ("target", "buyer", "seller", "type", "mode", "value", "summary", "source", "url"):
+            r.setdefault(k, "")
+        if r["id"] in by_id:
+            by_id[r["id"]].update({k: v for k, v in r.items() if v not in ("", None)})
+        else:
+            r.setdefault("first_seen", today.isoformat())
+            by_id[r["id"]] = r
+            added += 1
+    rows = sorted(by_id.values(), key=lambda d: (d["date"], d.get("target", "")), reverse=True)
+    path = os.path.join(site, "data", "deal_log.json")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    json.dump(rows, open(path, "w"), indent=1, ensure_ascii=False)
+    build(site)
+    print(f"deal log: {len(rows)} deals ({added} new)")
+    return rows
+
+
+def log_html(log):
+    if not log:
+        return ""
+    types = sorted({d["type"] for d in log if d.get("type")})
+    modes = sorted({d["mode"] for d in log if d.get("mode")}, key=lambda m: MODE_LABEL.get(m, m))
+    months = []
+    for d in log:
+        m = d["date"][:7]
+        if not months or months[-1][0] != m:
+            months.append((m, []))
+        months[-1][1].append(d)
+    blocks = []
+    for m, ds in months:
+        rows = []
+        for d in ds:
+            parties = []
+            if d.get("buyer"):
+                parties.append(f'<span class="by">Buyer/investor:</span> {html.escape(d["buyer"])}')
+            if d.get("seller"):
+                parties.append(f'<span class="by">Seller:</span> {html.escape(d["seller"])}')
+            val = f' · {html.escape(d["value"])}' if d.get("value") else ""
+            q = " ".join(str(d.get(k, "")) for k in ("target", "buyer", "seller", "summary", "type")).lower()
+            rows.append(
+                f'<li class="lg" data-t="{html.escape(d.get("type",""))}" data-m="{html.escape(d.get("mode",""))}" data-q="{html.escape(q)}">'
+                f'<span class="ld">{bt.MONTHS[int(d["date"][5:7]) - 1][:3]} {int(d["date"][8:])}</span>'
+                f'<div class="lb"><div class="lh"><a href="{html.escape(d["url"])}" rel="noopener">{html.escape(d.get("target",""))}</a>'
+                f' <span class="lt">{html.escape(d.get("type",""))} · {html.escape(MODE_LABEL.get(d.get("mode",""), d.get("mode","")))}{val}</span></div>'
+                f'<div class="lp">{" · ".join(parties)}</div>'
+                f'<div class="ls">{md(d.get("summary",""))} <span class="src">{html.escape(d.get("source",""))}</span></div></div></li>')
+        blocks.append(f'<section class="lmo"><h3>{bt.mlabel(m)}</h3><ul>{"".join(rows)}</ul></section>')
+    topts = "".join(f'<option value="{html.escape(t)}">{html.escape(t)}</option>' for t in types)
+    mopts = "".join(f'<option value="{html.escape(m)}">{html.escape(MODE_LABEL.get(m, m))}</option>' for m in modes)
+    bf = [d["date"] for d in log if d.get("backfill")]
+    note = ""
+    if bf:
+        note = (f'<p class="note">Deals before {nice_date(max(bf))} were compiled from public announcements (company and sponsor '
+                'press releases, SEC filings and trade press) when we launched; coverage of smaller deals in that period is incomplete.</p>')
+    return f"""
+<h2 id="log">Deal log</h2>
+<p class="dek2">Every U.S. transportation and logistics deal we track: buyouts, add-ons, strategic acquisitions, financings, restructurings and bankruptcies. Facts only; each links to its source.</p>
+<div class="fbar"><select id="lt" aria-label="Deal type"><option value="">All types</option>{topts}</select>
+<select id="lm" aria-label="Mode"><option value="">All modes</option>{mopts}</select>
+<input type="search" id="lq" placeholder="Search companies, buyers, sponsors" aria-label="Search the deal log">
+<span class="cnt" id="lc">{len(log)} deals</span></div>
+{''.join(blocks)}
+<p class="none" id="lnone" hidden>No deals match.</p>
+{note}"""
+
+
 def md(t):
     return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", html.escape(t or ""))
 
@@ -93,17 +190,23 @@ def build(site, rows=None):
         blocks.append(f'<section class="mo" data-m="{m}"><h2>{bt.mlabel(m)}</h2>{"".join(items)}</section>')
     chips = "".join(f'<button type="button" class="f" data-k="{html.escape(k)}" aria-pressed="false">{html.escape(k)} <span>{counts[k]}</span></button>' for k in kinds)
     since = nice_date(min(d["date"] for d in rows)) if rows else ""
+    log = load_log(site)
+    log_block = log_html(log)
+    jump = ' <a href="#log">Jump to the deal log</a>.' if log else ""
     body = f"""
-<div class="kick">Capital &amp; Deals · Archive</div>
-<h1 class="t">Every deal we've covered</h1>
-<p class="dek">The financings, restructurings, M&amp;A, sponsor moves and regulatory decisions behind U.S. freight, with our Take on each, since {since}. Newest first. Each headline links to the original reporting; the Take is our analysis, not reporting.</p>
+<div class="kick">Capital &amp; Deals</div>
+<h1 class="t">Freight deals</h1>
+<p class="dek">The financings, restructurings, M&amp;A, sponsor moves and regulatory decisions behind U.S. freight. Our Takes on the deals that matter most come first, then the full deal log.{jump}</p>
+<h2 id="takes">Our Takes</h2>
+<p class="dek2">Our analysis of the deals that matter most, since {since}. Each headline links to the original reporting; the Take is our analysis, not reporting.</p>
 <div class="fbar" role="group" aria-label="Filter by kind"><button type="button" class="f on" data-k="" aria-pressed="true">All <span>{len(rows)}</span></button>{chips}
 <input type="search" id="q" placeholder="Search companies, tickers, words" aria-label="Search deals"></div>
-<p class="none" id="none" hidden>No deals match.</p>
+<p class="none" id="none" hidden>No Takes match.</p>
 {''.join(blocks)}
+{log_block}
 <div class="brief"><p><b>Get the Landed Freight weekly.</b> Every Monday: the freight stories that mattered, the deals behind them, and what to watch next. Free.</p><div class="form">{bt.FORM}</div></div>
 <h2>About this archive</h2>
-<p class="note">Deals appear here once the editor has reviewed the Take. Headlines and summaries are written in our own words and link to the original source. Takes are analysis, not investment, legal or financial advice. Corrections and tips: <a href="mailto:geoff@landedfreight.com">geoff@landedfreight.com</a>.</p>
+<p class="note">Takes appear here once the editor has reviewed them; the deal log is facts only. Headlines and summaries are written in our own words and link to the original source. Takes are analysis, not investment, legal or financial advice. Corrections and tips: <a href="mailto:geoff@landedfreight.com">geoff@landedfreight.com</a>.</p>
 """
     css = """
 .fbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 8px}
@@ -119,6 +222,18 @@ def build(site, rows=None):
 .ds{font-size:15px;line-height:1.5;margin:0 0 6px}.src{color:var(--mute);font-size:13px}
 .tkn{font-size:15px;line-height:1.5;margin:0;padding-left:10px;border-left:3px solid var(--teal)}
 .none{color:var(--mute)}
+.dek2{color:var(--mute);margin:4px 0 8px}
+.fbar select{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--rule);background:var(--card);color:var(--ink);border-radius:4px}
+.cnt{font-size:13px;color:var(--mute)}
+.lmo h3{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:22px 0 6px;border-bottom:1px solid var(--rule);padding-bottom:4px}
+.lmo ul{list-style:none;margin:0;padding:0}
+.lg{display:flex;gap:14px;padding:9px 0;border-bottom:1px solid var(--rule)}
+.ld{flex:0 0 52px;font-size:13px;font-weight:700;color:var(--mute);padding-top:2px}
+.lb{flex:1;min-width:0}
+.lh a{font-weight:700;color:var(--ink);text-decoration:none}.lh a:hover{text-decoration:underline}
+.lt{font-size:12px;font-weight:600;color:var(--s2);text-transform:uppercase;letter-spacing:.03em}
+.lp{font-size:14px;margin-top:2px}.by{color:var(--mute)}
+.ls{font-size:14px;line-height:1.45;margin-top:2px}
 """
     js = """<script>
 (function(){
@@ -139,6 +254,22 @@ def build(site, rows=None):
     k = b.dataset.k; fs.forEach(function(x){ var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); }); apply();
   }); });
   q.addEventListener('input', apply);
+  var lt = document.getElementById('lt'); if (!lt) return;
+  var lm = document.getElementById('lm'), lq = document.getElementById('lq');
+  function lapply(){
+    var t = lt.value, m = lm.value, s = (lq.value || '').toLowerCase().trim(), shown = 0;
+    document.querySelectorAll('.lmo').forEach(function(sec){
+      var n = 0;
+      sec.querySelectorAll('.lg').forEach(function(li){
+        var ok = (!t || li.dataset.t === t) && (!m || li.dataset.m === m) && (!s || li.dataset.q.indexOf(s) >= 0);
+        li.hidden = !ok; if (ok) n++;
+      });
+      sec.hidden = !n; shown += n;
+    });
+    document.getElementById('lc').textContent = shown + (shown === 1 ? ' deal' : ' deals');
+    document.getElementById('lnone').hidden = !!shown;
+  }
+  [lt, lm].forEach(function(e){ e.addEventListener('change', lapply); }); lq.addEventListener('input', lapply);
 })();
 </script>
 """
@@ -150,4 +281,11 @@ def build(site, rows=None):
 
 
 if __name__ == "__main__":
-    build(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+    # python3 scripts/build_deals.py [SITE_DIR]                      rebuild the page
+    # python3 scripts/build_deals.py SITE_DIR --add-log rows.json   merge deal-log rows (a JSON list) and rebuild
+    a = sys.argv[1:]
+    site = a[0] if a and not a[0].startswith("--") else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+    if "--add-log" in a:
+        add_log(site, json.load(open(a[a.index("--add-log") + 1])))
+    else:
+        build(site)
