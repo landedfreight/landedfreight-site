@@ -40,7 +40,6 @@ SERIES = {
     # Cass data is copyrighted ("Citation Required" on FRED): always credit Cass Information Systems.
     "FRGSHPUSM649NCIS": ("Cass Freight Index: shipments", "index3", "Cass Information Systems via FRED", "North American for-hire shipments, Jan 1990 = 1, not seasonally adjusted"),
     "FRGEXPUSM649NCIS": ("Cass Freight Index: expenditures", "index3", "Cass Information Systems via FRED", "Total freight spend, Jan 1990 = 1, not seasonally adjusted"),
-    "TSIFRGHT": ("Freight Transportation Services Index", "index", "BTS", "For-hire truck, rail, water, air and pipeline volume"),
     "CES4348400001": ("Truck transportation jobs", "jobs_k", "BLS", "All employees"),
     "CES4349300001": ("Warehousing and storage jobs", "jobs_k", "BLS", "All employees"),
     "PCU484121484121": ("Long-distance truckload prices", "index", "BLS", "Producer price index, general freight"),
@@ -50,7 +49,7 @@ GROUPS = [
     ("demand", "Demand", ["RSXFS", "DGORDER", "INDPRO"]),
     ("inventories", "Inventories", ["RETAILIRSA", "ISRATIO"]),
     ("housing", "Housing", ["HOUST", "PERMIT", "HSN1F", "EXHOSLUSM495S"]),
-    ("activity", "Freight activity", ["FRGSHPUSM649NCIS", "FRGEXPUSM649NCIS", "TSIFRGHT", "CES4348400001", "CES4349300001"]),
+    ("activity", "Freight activity", ["FRGSHPUSM649NCIS", "FRGEXPUSM649NCIS", "CES4348400001", "CES4349300001"]),
     ("prices", "Freight prices", ["PCU484121484121", "GASDESW"]),
 ]
 
@@ -223,7 +222,7 @@ def build(out, cache=None):
 {tariff_html}
 <div class="brief"><p><b>Get the Landed Freight weekly.</b> Every Monday: the freight stories that mattered, the deals behind them, and what to watch next. Free.</p><div class="form">{bt.FORM}</div></div>
 <h2>Sources and method</h2>
-<p class="note">All indicators except existing home sales and the Cass Freight Index are public U.S. government data, retrieved from FRED (Federal Reserve Bank of St. Louis): Census Bureau retail sales, durable goods orders, inventories-to-sales ratios, housing starts, permits and new home sales; Federal Reserve industrial production; Bureau of Transportation Statistics Freight Transportation Services Index; Bureau of Labor Statistics employment and the producer price index for long-distance general-freight truckload; Energy Information Administration on-highway diesel. Existing home sales are copyrighted data from the National Association of Realtors, reprinted with permission via FRED, which provides the latest 13 months. The Cass Freight Index (shipments and expenditures) is copyrighted by Cass Information Systems, Inc., retrieved from FRED; it covers North American for-hire freight paid through Cass and is not seasonally adjusted, so compare it with the same month a year earlier. Changes compare the latest reading with the same month (or week) a year earlier. Container imports are loaded TEUs at the top 10 U.S. ports from our Port Volume Tracker; effective tariff rates are Census calculated duties divided by imports for consumption.</p>
+<p class="note">All indicators except existing home sales and the Cass Freight Index are public U.S. government data, retrieved from FRED (Federal Reserve Bank of St. Louis): Census Bureau retail sales, durable goods orders, inventories-to-sales ratios, housing starts, permits and new home sales; Federal Reserve industrial production; Bureau of Labor Statistics employment and the producer price index for long-distance general-freight truckload; Energy Information Administration on-highway diesel. Existing home sales are copyrighted data from the National Association of Realtors, reprinted with permission via FRED, which provides the latest 13 months. The Cass Freight Index (shipments and expenditures) is copyrighted by Cass Information Systems, Inc., retrieved from FRED; it covers North American for-hire freight paid through Cass and is not seasonally adjusted, so compare it with the same month a year earlier. Changes compare the latest reading with the same month (or week) a year earlier. Container imports are loaded TEUs at the top 10 U.S. ports from our Port Volume Tracker; effective tariff rates are Census calculated duties divided by imports for consumption.</p>
 """
     extra_css = """
 .inds{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
