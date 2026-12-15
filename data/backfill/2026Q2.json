@@ -390,5 +390,33 @@
   "url": "https://www.freightwaves.com/news/from-trucks-to-trade-compliance-logistics-firms-make-strategic-buys",
   "pe": false,
   "backfill": true
+ },
+ {
+  "date": "2026-06-24",
+  "target": "Armstrong Transport Group",
+  "buyer": "Quad-C Management",
+  "seller": "Carousel Capital",
+  "type": "Buyout",
+  "mode": "tl",
+  "value": "",
+  "summary": "Quad-C invested in the Charlotte, N.C., agent-based freight brokerage, whose executive team stays in place and keeps a significant ownership stake; terms were not disclosed.",
+  "source": "FreightWaves",
+  "url": "https://www.freightwaves.com/news/quad-c-backs-fast-growing-north-carolina-transport-group-with-investment",
+  "pe": true,
+  "backfill": true
+ },
+ {
+  "date": "2026-06-25",
+  "target": "Masterpiece International",
+  "buyer": "Maxwell Street Capital Partners",
+  "seller": "Imperative Logistics Group (backed by Littlejohn & Co.)",
+  "type": "Buyout",
+  "mode": "multi",
+  "value": "",
+  "summary": "Maxwell Street bought the fine art logistics specialist out of Imperative and paired it with Boxart to form Masterpiece Group; terms were not disclosed.",
+  "source": "Business Wire",
+  "url": "https://www.businesswire.com/news/home/20260625911146/en/Maxwell-Street-Partners-with-Masterpiece-and-Boxart-Establishing-Vertically-Integrated-Fine-Art-Logistics-Platform",
+  "pe": true,
+  "backfill": true
  }
 ]

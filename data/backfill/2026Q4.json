@@ -14,6 +14,20 @@
   "backfill": true
  },
  {
+  "date": "2026-10-05",
+  "target": "RXO",
+  "buyer": "C.H. Robinson",
+  "seller": "Public shareholders",
+  "type": "Strategic acquisition",
+  "mode": "tl",
+  "value": "$5.8B",
+  "summary": "C.H. Robinson agreed to buy the truck brokerage in a cash-and-stock merger valued at $30.25 a share when announced, with closing expected in the first half of 2027 pending shareholder and regulatory approval.",
+  "source": "SEC filing (company press release)",
+  "url": "https://www.sec.gov/Archives/edgar/data/0001929561/000114036126038548/ef20083265_ex99-1.htm",
+  "pe": false,
+  "backfill": true
+ },
+ {
   "date": "2026-10-07",
   "target": "Whitacre Logistics Services (Dallas operations)",
   "buyer": "Radiant Logistics",
