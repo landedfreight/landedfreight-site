@@ -404,5 +404,19 @@
   "url": "https://truckingdive.com/news/texas-carrier-files-for-chapter-11-bankruptcy/830783",
   "pe": false,
   "backfill": true
+ },
+ {
+  "date": "2026-09-21",
+  "target": "Allstates WorldCargo",
+  "buyer": "EVE Partners",
+  "seller": "Clarendon Capital",
+  "type": "Buyout",
+  "mode": "multi",
+  "value": "",
+  "summary": "The freight forwarder's CEO told a logistics M&A conference that transportation-focused investor EVE Partners was acquiring the company; no terms were given.",
+  "source": "FreightWaves",
+  "url": "https://www.freightwaves.com/news/another-aspect-of-montgomery-it-might-make-human-brokers-more-valuable",
+  "pe": true,
+  "backfill": true
  }
 ]
