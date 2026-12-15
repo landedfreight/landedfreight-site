@@ -68,6 +68,13 @@ table{width:100%;border-collapse:collapse;font-size:15px}
 h3.sm{font-size:15px;margin:14px 0 4px}ul.src{font-size:14px;color:var(--mute);padding-left:18px;margin:0}ul.src li{margin:3px 0}
 footer{border-top:3px solid var(--ink);margin-top:44px;padding:16px 0 32px;font-size:14px;color:var(--mute)}footer p{margin:4px 0;max-width:80ch}footer .flinks{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0}footer .flinks a{color:var(--ink);font-weight:600;text-decoration:none}footer .flinks a:hover{text-decoration:underline}
 
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 28px}.hd .mini{flex:none}
+.navs{display:flex;flex-direction:column;align-items:flex-end;gap:7px}.hd .sitenav{padding:0;font-size:14px}
+.trk{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 22px;font-size:14px;font-weight:600}
+.ng{display:flex;gap:2px 10px;align-items:baseline;white-space:nowrap}.ng b{font-weight:800;color:var(--ink)}.ng a{color:var(--mute);text-decoration:none}.ng a:hover,.ng a[aria-current]{color:var(--teal)}.ng a[aria-current]{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:860px){.hd{flex-direction:column;align-items:stretch}.navs{align-items:flex-start}.hd .sitenav,.trk{justify-content:flex-start}}
+@media(max-width:640px){.trk{flex-direction:column;gap:6px}.ng b{width:104px}}
+
 .about{max-width:68ch}
 .about p{font-size:16px;line-height:1.6;margin:0 0 14px}
 .about h2{margin-top:28px}
@@ -77,8 +84,9 @@ footer{border-top:3px solid var(--ink);margin-top:44px;padding:16px 0 32px;font-
 </style></head>
 <body>
 <header><div class="wrap">
-  <nav class="sitenav" aria-label="Site"><a href="../">Dashboard</a><a href="../ports/">Port tracker</a><a href="../air/">Air tracker</a><a href="../macro/">Macro</a><a href="../deals/">Deals</a><a href="https://landedfreight.beehiiv.com/">Newsletter</a><a href="../about/" aria-current="page">About</a></nav>
-  <a class="mini" href="../" aria-label="Landed Freight home"><svg viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" rx="4" fill="#0d7680"/><rect x="11" y="17" width="38" height="19" fill="#fff"/><g stroke="#0d7680" stroke-width="2.4"><line x1="18.5" y1="20" x2="18.5" y2="33"/><line x1="26" y1="20" x2="26" y2="33"/><line x1="33.5" y1="20" x2="33.5" y2="33"/><line x1="41" y1="20" x2="41" y2="33"/></g><rect x="7" y="39" width="46" height="4" fill="#fff"/></svg><span>Landed Freight</span></a>
+  <div class="hd"><a class="mini" href="../" aria-label="Landed Freight home"><svg viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" rx="4" fill="#0d7680"/><rect x="11" y="17" width="38" height="19" fill="#fff"/><g stroke="#0d7680" stroke-width="2.4"><line x1="18.5" y1="20" x2="18.5" y2="33"/><line x1="26" y1="20" x2="26" y2="33"/><line x1="33.5" y1="20" x2="33.5" y2="33"/><line x1="41" y1="20" x2="41" y2="33"/></g><rect x="7" y="39" width="46" height="4" fill="#fff"/></svg><span>Landed Freight</span></a>
+  <div class="navs"><nav class="sitenav" aria-label="Site"><a href="../">Home</a><a href="../deals/">Deals</a><a href="https://landedfreight.beehiiv.com/">Newsletter</a><a href="../about/" aria-current="page">About</a></nav>
+  <nav class="trk" aria-label="Trackers"><span class="ng"><b>International</b><a href="../ports/">Ports</a><a href="../air/">Air</a></span><span class="ng"><b>Domestic</b><a href="../truckload/">Truckload &amp; intermodal</a><a href="../ltl/">LTL</a></span><span class="ng"><b>Economy</b><a href="../macro/">Macro</a></span></nav></div></div>
   <div class="dbl"></div>
 </div></header>
 <main class="wrap">
@@ -93,9 +101,10 @@ footer{border-top:3px solid var(--ink);margin-top:44px;padding:16px 0 32px;font-
 
 <h2>What you'll find</h2>
 <ul class="list">
-<li><a href="../"><b>Dashboard.</b></a> The week's stories across ocean, air, truckload, LTL, intermodal and rail, ports and drayage, warehousing and 3PL, and cross-border Mexico and Canada, with key indicators and a calendar of what's coming.</li>
+<li><a href="../"><b>Home page.</b></a> The week's stories across ocean, air, truckload, LTL, intermodal and rail, ports and drayage, warehousing and 3PL, and cross-border Mexico and Canada, with key indicators and a calendar of what's coming.</li>
 <li><a href="../#deals-panel"><b>Deals.</b></a> M&amp;A, financings, Chapter 11 filings, and related regulatory decisions, each with our Take on what it means.</li>
 <li><a href="../ports/"><b>Port tracker</b></a> and <a href="../air/"><b>Air tracker</b></a>. Monthly volumes at the largest U.S. container ports and air gateways, where the freight is coming from, and what shippers are paying to move it.</li>
+<li><a href="../truckload/"><b>Truckload &amp; intermodal tracker</b></a> and <a href="../ltl/"><b>LTL tracker</b></a>. Prices, volumes, capacity, and the operating ratios, broker margins and shipment data that the major public carriers report.</li>
 <li><a href="../macro/"><b>Macro tracker.</b></a> Indicators of the key drivers of freight demand: retail sales and inventory, housing, and industrial activity, among others.</li>
 <li><a href="https://landedfreight.beehiiv.com/"><b>The weekly newsletter.</b></a> The stories that matter, the deals behind them and what to watch next, in your inbox every Monday.</li>
 </ul>

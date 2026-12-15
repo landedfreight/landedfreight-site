@@ -50,6 +50,16 @@ header{padding:10px 0 0}
 .jump a{text-decoration:none;color:var(--mute);font-weight:600}
 .jump a:hover{color:var(--teal);text-decoration:underline}
 .jump a.cd{color:var(--teal)}
+.mast.hd{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:10px 32px}
+.hd .tag{grid-column:1/-1;max-width:none;margin:2px 0 0}
+.navs{display:flex;flex-direction:column;align-items:flex-end;gap:7px;padding-bottom:4px}
+.navs .sitenav{padding:0;font-size:14px}
+.trk{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 22px;font-size:14px;font-weight:600}
+.ng{display:flex;gap:2px 10px;align-items:baseline;white-space:nowrap}.ng b{font-weight:800}
+.ng a{color:var(--mute);text-decoration:none}.ng a:hover{color:var(--teal)}
+@media(max-width:1180px){.mast.hd{grid-template-columns:minmax(0,1fr)}.navs{align-items:flex-start;order:3;padding:4px 0 0}.navs .sitenav,.trk{justify-content:flex-start}.hd .tag{order:2}}
+@media(max-width:640px){.trk{flex-direction:column;gap:6px}.ng b{width:104px}}
+.jump b{font-weight:700;color:var(--ink)}
 .signup{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 28px;margin:14px 0 4px;padding:10px 18px;background:var(--card);border-left:5px solid var(--teal)}
 .signup p{margin:0;font-size:15px;max-width:62ch}
 .signup p b{font-weight:800}
@@ -57,18 +67,19 @@ header{padding:10px 0 0}
 .signup .form iframe{position:absolute;left:0;top:50%;transform:translateY(-50%)}
 </style>
 <header><div class="wrap">
-  <nav class="sitenav" aria-label="Site"><a href="./" aria-current="page">Dashboard</a><a href="ports/">Port tracker</a><a href="air/">Air tracker</a><a href="macro/">Macro</a><a href="deals/">Deals</a><a href="https://landedfreight.beehiiv.com/">Newsletter</a><a href="about/">About</a></nav>
-  <div class="mast">
+  <div class="mast hd">
     <a class="logo" href="./" aria-label="Landed Freight home">
       <svg viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" rx="4" fill="#0d7680"/><rect x="11" y="17" width="38" height="19" fill="#fff"/><g stroke="#0d7680" stroke-width="2.4"><line x1="18.5" y1="20" x2="18.5" y2="33"/><line x1="26" y1="20" x2="26" y2="33"/><line x1="33.5" y1="20" x2="33.5" y2="33"/><line x1="41" y1="20" x2="41" y2="33"/></g><rect x="7" y="39" width="46" height="4" fill="#fff"/></svg>
       <h1>Landed Freight</h1>
     </a>
+    <div class="navs"><nav class="sitenav" aria-label="Site"><a href="./" aria-current="page">Home</a><a href="deals/">Deals</a><a href="https://landedfreight.beehiiv.com/">Newsletter</a><a href="about/">About</a></nav>
+    <nav class="trk" aria-label="Trackers"><span class="ng"><b>International</b><a href="ports/">Ports</a><a href="air/">Air</a></span><span class="ng"><b>Domestic</b><a href="truckload/">Truckload &amp; intermodal</a><a href="ltl/">LTL</a></span><span class="ng"><b>Economy</b><a href="macro/">Macro</a></span></nav></div>
     <p class="tag">The week in U.S. freight, by mode. <b>Plus the deals, financings and restructurings behind it.</b></p>
   </div>
   <div class="dbl"></div>
   <div class="dateline">
     <span class="when" id="hdate">U.S. freight news by mode · Updated Monday, December 14, 2026</span>
-    <nav class="jump" aria-label="Jump to a mode"><a href="#ocean">Ocean</a><a href="#air">Air</a><a href="#tl">Truckload</a><a href="#ltl">LTL</a><a href="#rail">Intermodal</a><a href="#port">Ports</a><a href="#wh">Warehousing</a><a href="#xb">Cross-border</a><a class="cd" href="#deals-panel">Deals</a></nav>
+    <nav class="jump" aria-label="Jump to a mode"><b>Jump to:</b><a href="#ocean">Ocean</a><a href="#air">Air</a><a href="#tl">Truckload</a><a href="#ltl">LTL</a><a href="#rail">Intermodal</a><a href="#port">Ports</a><a href="#wh">Warehousing</a><a href="#xb">Cross-border</a><a class="cd" href="#deals-panel">Deals</a></nav>
   </div>
   <div class="signup" id="signup">
     <p><b>Get the Landed Freight weekly.</b> Every Monday: the freight stories that mattered, the deals behind them, and what to watch next. Free.</p>

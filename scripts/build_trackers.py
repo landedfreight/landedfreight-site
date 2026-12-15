@@ -236,8 +236,32 @@ hit.addEventListener("pointerleave",()=>{tip.style.display="none";cr.setAttribut
 """
 
 
-def page(title, path, desc, body):
+HEADER_CSS = """
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 28px}.hd .mini{flex:none}
+.navs{display:flex;flex-direction:column;align-items:flex-end;gap:7px}.hd .sitenav{padding:0;font-size:14px}
+.trk{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 22px;font-size:14px;font-weight:600}
+.ng{display:flex;gap:2px 10px;align-items:baseline;white-space:nowrap}.ng b{font-weight:800;color:var(--ink)}.ng a{color:var(--mute);text-decoration:none}.ng a:hover,.ng a[aria-current]{color:var(--teal)}.ng a[aria-current]{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:860px){.hd{flex-direction:column;align-items:stretch}.navs{align-items:flex-start}.hd .sitenav,.trk{justify-content:flex-start}}
+@media(max-width:640px){.trk{flex-direction:column;gap:6px}.ng b{width:104px}}
+"""
+TRACKERS = [("International", [("Ports", "ports"), ("Air", "air")]),
+            ("Domestic", [("Truckload & intermodal", "truckload"), ("LTL", "ltl")]),
+            ("Economy", [("Macro", "macro")])]
+
+
+def site_header(path):
+    """The menu on every page except the home page (whose copy lives in the editor's draft)."""
     cur = lambda p: ' aria-current="page"' if p == path else ""
+    groups = "".join(f'<span class="ng"><b>{g}</b>' + "".join(f'<a href="../{p}/"{cur(p)}>{html.escape(n)}</a>' for n, p in xs) + "</span>" for g, xs in TRACKERS)
+    return f"""<header><div class="wrap">
+  <div class="hd"><a class="mini" href="../" aria-label="Landed Freight home">{LOGO}<span>Landed Freight</span></a>
+  <div class="navs"><nav class="sitenav" aria-label="Site"><a href="../">Home</a><a href="../deals/"{cur('deals')}>Deals</a><a href="https://landedfreight.beehiiv.com/">Newsletter</a><a href="../about/"{cur('about')}>About</a></nav>
+  <nav class="trk" aria-label="Trackers">{groups}</nav></div></div>
+  <div class="dbl"></div>
+</div></header>"""
+
+
+def page(title, path, desc, body):
     return f"""<!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -250,13 +274,9 @@ def page(title, path, desc, body):
 <link rel="icon" href="../favicon.ico" sizes="32x32"><link rel="icon" type="image/svg+xml" href="../favicon.svg"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>{CSS}</style></head>
+<style>{CSS}{HEADER_CSS}</style></head>
 <body>
-<header><div class="wrap">
-  <nav class="sitenav" aria-label="Site"><a href="../">Dashboard</a><a href="../ports/"{cur('ports')}>Port tracker</a><a href="../air/"{cur('air')}>Air tracker</a><a href="../macro/"{cur('macro')}>Macro</a><a href="../deals/"{cur('deals')}>Deals</a><a href="https://landedfreight.beehiiv.com/">Newsletter</a><a href="../about/"{cur('about')}>About</a></nav>
-  <a class="mini" href="../" aria-label="Landed Freight home">{LOGO}<span>Landed Freight</span></a>
-  <div class="dbl"></div>
-</div></header>
+{site_header(path)}
 <main class="wrap">
 {body}
 </main>

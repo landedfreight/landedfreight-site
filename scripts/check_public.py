@@ -15,7 +15,7 @@ import sys
 
 LICENSED = re.compile(r"drewry|\bwci\b|world container index|pmsa|xeneta|\btac index\b|freightos", re.I)
 MON = {m: i + 1 for i, m in enumerate(["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"])}
-NAV = ['href="ports/"', 'href="air/"', 'href="macro/"', 'href="deals/"', 'href="about/"']
+NAV = ['href="ports/"', 'href="air/"', 'href="macro/"', 'href="truckload/"', 'href="ltl/"', 'href="deals/"', 'href="about/"']
 
 
 def arrays(html):

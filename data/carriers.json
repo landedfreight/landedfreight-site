@@ -1,0 +1,1027 @@
+{
+ "quarter": "third quarter 2026",
+ "q": "Q3 2026",
+ "q0": "Q3 2025",
+ "aar": {
+  "units": 310209,
+  "yoy": 10.7,
+  "week": "Dec 5",
+  "url": "https://www.railwayage.com/freight/class-i/u-s-rail-traffic-rises-7-7-in-week-ending-december-5/"
+ },
+ "hub": "https://www.sec.gov/Archives/edgar/data/940942/000119312526493862/d164063d8k.htm",
+ "loads": [
+  [
+   "Intermodal: loads",
+   [
+    {
+     "name": "J.B. Hunt intermodal",
+     "tk": "JBHT",
+     "v": 585582,
+     "vy": 8.5,
+     "y": "3,121",
+     "yy": 10.8,
+     "fuel": "Incl.",
+     "url": "https://www.sec.gov/Archives/edgar/data/728535/000143774926032715/ex_1025956.htm"
+    },
+    {
+     "name": "Schneider intermodal",
+     "tk": "SNDR",
+     "v": 114619,
+     "vy": -1.7,
+     "y": "2,486",
+     "yy": 3.0,
+     "fuel": "Excl.",
+     "url": "https://www.sec.gov/Archives/edgar/data/1692063/000169206326000058/a2026q3exhibit991earnings.htm"
+    },
+    {
+     "name": "Knight-Swift intermodal",
+     "tk": "KNX",
+     "v": 40090,
+     "vy": 13.3,
+     "y": "3,065",
+     "yy": 15.2,
+     "fuel": "Incl.",
+     "url": "https://www.sec.gov/Archives/edgar/data/0001492691/000149269126000065/exhibit99109302026.htm"
+    }
+   ]
+  ],
+  [
+   "Truckload: loads",
+   [
+    {
+     "name": "Landstar truck",
+     "tk": "LSTR",
+     "v": 500650,
+     "vy": 3.1,
+     "y": "2,811",
+     "yy": 25.2,
+     "fuel": "Mixed",
+     "url": "https://www.sec.gov/Archives/edgar/data/853816/000119312526434270/d176512dex991.htm"
+    },
+    {
+     "name": "J.B. Hunt truckload (JBT)",
+     "tk": "JBHT",
+     "v": 119450,
+     "vy": 3.6,
+     "y": "2,183",
+     "yy": 32.6,
+     "fuel": "Incl.",
+     "url": "https://www.sec.gov/Archives/edgar/data/728535/000143774926032715/ex_1025956.htm"
+    },
+    {
+     "name": "Universal trucking",
+     "tk": "ULH",
+     "v": 26881,
+     "vy": -9.6,
+     "y": "2,360",
+     "yy": 8.7,
+     "fuel": "Excl.",
+     "url": "https://www.sec.gov/Archives/edgar/data/0001308208/000119312526437842/ulh-ex99_1.htm"
+    }
+   ]
+  ],
+  [
+   "Truckload: average trucks, revenue per truck per week",
+   [
+    {
+     "name": "Knight-Swift truckload (revenue per truck, full quarter)",
+     "tk": "KNX",
+     "v": 20470,
+     "vy": -4.0,
+     "y": "56,419",
+     "yy": 10.9,
+     "fuel": "Excl.",
+     "url": "https://www.sec.gov/Archives/edgar/data/0001492691/000149269126000065/exhibit99109302026.htm"
+    },
+    {
+     "name": "Schneider truckload",
+     "tk": "SNDR",
+     "v": 11347,
+     "vy": -7.7,
+     "y": "4,252",
+     "yy": 8.4,
+     "fuel": "Excl.",
+     "url": "https://www.sec.gov/Archives/edgar/data/1692063/000169206326000058/a2026q3exhibit991earnings.htm"
+    },
+    {
+     "name": "Werner truckload (TTS)",
+     "tk": "WERN",
+     "v": 8668,
+     "vy": 15.5,
+     "y": "5,144",
+     "yy": 11.0,
+     "fuel": "Excl.",
+     "url": "https://www.sec.gov/Archives/edgar/data/793074/000079307426000165/wern-2026x930xex991.htm"
+    }
+   ]
+  ]
+ ],
+ "brokers": [
+  {
+   "name": "C.H. Robinson (NAST)",
+   "tk": "CHRW",
+   "rev": 3829.223,
+   "rev0": 2965.694,
+   "gm": 13.5,
+   "gm0": 15.0,
+   "om": 5.3,
+   "om0": 5.8,
+   "v": "+3.5%",
+   "y": "–",
+   "url": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000039/ex991earningsreleaseq30930.htm",
+   "note": "does not report revenue per load; its truckload rate per mile before fuel rose about 31.5%, and its cost per mile about 33.5%.",
+   "gmh": [
+    14.4,
+    14.6,
+    14.8,
+    15.0,
+    14.6,
+    14.6,
+    13.1,
+    13.5
+   ],
+   "omh": [
+    4.7,
+    5.0,
+    5.6,
+    5.8,
+    5.0,
+    4.9,
+    5.3,
+    5.3
+   ],
+   "flags": {}
+  },
+  {
+   "name": "RXO truck brokerage",
+   "tk": "RXO",
+   "rev": 1433,
+   "rev0": 1039,
+   "gm": 12.6,
+   "gm0": 13.5,
+   "om": 0.9,
+   "om0": -0.5,
+   "v": "+2%",
+   "y": "+48%",
+   "url": "https://www.sec.gov/Archives/edgar/data/1929561/000192956126000046/rxo2026q3pressrelease.htm",
+   "note": "operating margin is for the whole company, because RXO doesn't report one for brokerage. Volume leaves out business moved to managed transportation, so volume and revenue per load don't multiply to revenue growth.",
+   "gmh": [
+    13.2,
+    13.3,
+    14.4,
+    13.5,
+    11.9,
+    11.4,
+    10.7,
+    12.6
+   ],
+   "omh": [
+    -1.4,
+    -2.1,
+    0.0,
+    -0.5,
+    -2.9,
+    -2.0,
+    0.1,
+    0.9
+   ],
+   "flags": {
+    "2024Q4": "$33M of restructuring and deal costs",
+    "2025Q1": "$20M of restructuring and deal costs",
+    "2025Q4": "$33M of goodwill write-down, restructuring and deal costs"
+   }
+  },
+  {
+   "name": "Landstar",
+   "tk": "LSTR",
+   "rev": 1511.787,
+   "rev0": 1205.406,
+   "gm": 14.0,
+   "gm0": 14.1,
+   "om": 4.3,
+   "om0": 2.2,
+   "v": "+3.1%",
+   "y": "+25.2%",
+   "url": "https://www.sec.gov/Archives/edgar/data/853816/000119312526434270/d176512dex991.htm",
+   "note": "gross margin is its variable contribution margin, after agent commissions as well as carrier pay. Volume and revenue per load are for truck only.",
+   "gmh": [
+    13.8,
+    14.0,
+    14.1,
+    14.1,
+    14.1,
+    14.7,
+    13.9,
+    14.0
+   ],
+   "omh": [
+    4.8,
+    3.4,
+    4.6,
+    2.2,
+    2.5,
+    4.5,
+    4.6,
+    4.3
+   ],
+   "flags": {
+    "2025Q3": "a $30.1M impairment",
+    "2025Q4": "$24.1M of accident claims, reserve increases and impairment",
+    "2026Q3": "$21.0M of reserve adjustments and prior-year claims"
+   }
+  },
+  {
+   "name": "ArcBest asset-light",
+   "tk": "ARCB",
+   "rev": 446.291,
+   "rev0": 355.969,
+   "gm": 15.0,
+   "gm0": 15.1,
+   "om": 2.8,
+   "om0": -0.4,
+   "v": "+1.2%",
+   "y": "+23.8%",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000894405/000110465926122317/arcb-ex99d1.htm",
+   "note": "gross margin is our calculation: revenue less purchased transportation.",
+   "gmh": [
+    13.4,
+    14.4,
+    15.6,
+    15.1,
+    13.6,
+    13.8,
+    13.5,
+    15.0
+   ],
+   "omh": [
+    -0.4,
+    -1.2,
+    0.2,
+    -0.4,
+    -2.8,
+    0.1,
+    -7.1,
+    2.8
+   ],
+   "flags": {
+    "2024Q4": "a $9.5M acquisition-related gain, partly offset by $2.0M of charges",
+    "2025Q4": "a $6.6M impairment",
+    "2026Q2": "a $34.5M impairment"
+   }
+  },
+  {
+   "name": "J.B. Hunt brokerage (ICS)",
+   "tk": "JBHT",
+   "rev": 433.849,
+   "rev0": 276.343,
+   "gm": 14.3,
+   "gm0": 15.0,
+   "om": 2.2,
+   "om0": -0.3,
+   "v": "+21.5%",
+   "y": "+29%",
+   "url": "https://www.sec.gov/Archives/edgar/data/728535/000143774926032715/ex_1025956.htm",
+   "note": "",
+   "gmh": [
+    17.3,
+    15.3,
+    15.5,
+    15.0,
+    12.4,
+    12.0,
+    12.5,
+    14.3
+   ],
+   "omh": [
+    -7.1,
+    -1.0,
+    -1.4,
+    -0.3,
+    -1.1,
+    -1.4,
+    0.4,
+    2.2
+   ],
+   "flags": {
+    "2024Q4": "a $16.0M impairment"
+   }
+  },
+  {
+   "name": "Schneider logistics",
+   "tk": "SNDR",
+   "rev": 376.1,
+   "rev0": 333.6,
+   "gm": null,
+   "gm0": null,
+   "om": 0.0,
+   "om0": 1.9,
+   "v": "Lower",
+   "y": "Higher",
+   "url": "https://www.sec.gov/Archives/edgar/data/1692063/000169206326000062/sndr-20260930.htm",
+   "note": "does not report a gross margin or give percentages for brokerage volume and revenue per order.",
+   "gmh": null,
+   "omh": [
+    2.6,
+    2.4,
+    2.3,
+    1.9,
+    0.8,
+    2.1,
+    3.2,
+    0.0
+   ],
+   "flags": {
+    "2026Q3": "insurance cost on a prior-year claim; the company gave no amount"
+   }
+  },
+  {
+   "name": "Werner logistics",
+   "tk": "WERN",
+   "rev": 215.827,
+   "rev0": 232.585,
+   "gm": 14.4,
+   "gm0": 14.2,
+   "om": -0.2,
+   "om0": 1.3,
+   "v": "−40%",
+   "y": "+44%",
+   "url": "https://www.sec.gov/Archives/edgar/data/793074/000079307426000165/wern-2026x930xex991.htm",
+   "note": "margins also include intermodal and final mile; volume and revenue per load are for truckload brokerage only.",
+   "gmh": [
+    14.7,
+    14.5,
+    14.9,
+    14.2,
+    13.4,
+    13.9,
+    12.3,
+    14.4
+   ],
+   "omh": [
+    0.6,
+    -0.2,
+    2.0,
+    1.3,
+    -0.1,
+    -1.0,
+    -1.8,
+    -0.2
+   ],
+   "flags": {}
+  },
+  {
+   "name": "Knight-Swift logistics",
+   "tk": "KNX",
+   "rev": 138.974,
+   "rev0": 140.404,
+   "gm": 18.9,
+   "gm0": 17.8,
+   "om": 6.1,
+   "om0": 4.9,
+   "v": "−32.6%",
+   "y": "+46.7%",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001492691/000149269126000065/exhibit99109302026.htm",
+   "note": "gross margin and revenue per load are for brokerage only.",
+   "gmh": [
+    17.3,
+    18.1,
+    18.9,
+    17.8,
+    15.5,
+    16.6,
+    15.4,
+    18.9
+   ],
+   "omh": [
+    5.6,
+    3.6,
+    4.3,
+    4.9,
+    3.5,
+    2.8,
+    2.7,
+    6.1
+   ],
+   "flags": {}
+  }
+ ],
+ "ltl": {
+  "stats": [
+   {
+    "name": "FedEx Freight",
+    "tk": "FDXF",
+    "sd": 89105,
+    "sdy": -0.7,
+    "tdy": 0,
+    "wty": 0.6,
+    "cwt": 33.98,
+    "cwty": 0.4,
+    "fy": 8.8,
+    "note": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/2082247/000162828026068228/fdxf-q3ty26earningsrelease.htm"
+   },
+   {
+    "name": "XPO North American LTL",
+    "tk": "XPO",
+    "sd": 52988,
+    "sdy": 5.8,
+    "tdy": 5.0,
+    "wty": -0.7,
+    "cwt": 26.7,
+    "cwty": 3.6,
+    "fy": 12.0,
+    "note": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001166003/000110465926119828/tm2628363d1_ex99-1.htm"
+   },
+   {
+    "name": "Old Dominion",
+    "tk": "ODFL",
+    "sd": 43332,
+    "sdy": -2.0,
+    "tdy": -0.1,
+    "wty": 1.9,
+    "cwt": 30.25,
+    "cwty": 5.1,
+    "fy": 13.3,
+    "note": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/0000878927/000087892726000031/odfl-ex99_1.htm"
+   },
+   {
+    "name": "Saia",
+    "tk": "SAIA",
+    "sd": 36730,
+    "sdy": 0.8,
+    "tdy": 8.9,
+    "wty": 8.1,
+    "cwt": 21.25,
+    "cwty": -2.2,
+    "fy": 7.4,
+    "note": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/1177702/000119312526437022/saia-ex99_1.htm"
+   },
+   {
+    "name": "TFI LTL",
+    "tk": "TFII",
+    "sd": 28984,
+    "sdy": 4.6,
+    "tdy": 0.9,
+    "wty": -3.6,
+    "cwt": 19.85,
+    "cwty": -0.9,
+    "fy": 7.3,
+    "note": "covers its U.S. and Canadian LTL together. Shipments per day is our calculation from the quarter's total.",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001588823/000119312526437899/tfii-ex99_2.htm"
+   },
+   {
+    "name": "Knight-Swift LTL",
+    "tk": "KNX",
+    "sd": 24681,
+    "sdy": -1.4,
+    "tdy": 3.3,
+    "wty": 4.8,
+    "cwt": 18.3,
+    "cwty": -0.7,
+    "fy": 9.5,
+    "note": "",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001492691/000149269126000065/exhibit99109302026.htm"
+   },
+   {
+    "name": "ArcBest asset-based",
+    "tk": "ARCB",
+    "sd": 20460,
+    "sdy": -3.0,
+    "tdy": 9.6,
+    "wty": 13.0,
+    "cwt": null,
+    "cwty": null,
+    "fy": 1.1,
+    "note": "gives no dollar yield before fuel, but says it fell by a low single-digit percentage.",
+    "url": "https://www.sec.gov/Archives/edgar/data/0000894405/000110465926122317/arcb-ex99d1.htm"
+   }
+  ]
+ },
+ "quarters": [
+  "2024Q4",
+  "2025Q1",
+  "2025Q2",
+  "2025Q3",
+  "2025Q4",
+  "2026Q1",
+  "2026Q2",
+  "2026Q3"
+ ],
+ "hist_tl": [
+  {
+   "name": "Knight-Swift truckload",
+   "tk": "KNX",
+   "v": [
+    93.9,
+    96.3,
+    96.3,
+    97.1,
+    98.3,
+    96.9,
+    93.4,
+    91.3
+   ],
+   "adj": 89.2,
+   "flags": {
+    "2025Q4": "$52.9M of impairments, mostly from closing Abilene Motor Express"
+   },
+   "urls": [
+    "https://www.sec.gov/Archives/edgar/data/1492691/000149269126000007/exhibit99112312025.htm",
+    "https://www.sec.gov/Archives/edgar/data/1492691/000149269126000034/exhibit99103312026.htm",
+    "https://www.sec.gov/Archives/edgar/data/1492691/000149269126000055/exhibit99106302026.htm",
+    "https://www.sec.gov/Archives/edgar/data/1492691/000149269126000065/exhibit99109302026.htm",
+    "https://www.sec.gov/Archives/edgar/data/1492691/000149269126000007/exhibit99112312025.htm",
+    "https://www.sec.gov/Archives/edgar/data/1492691/000149269126000034/exhibit99103312026.htm",
+    "https://www.sec.gov/Archives/edgar/data/1492691/000149269126000055/exhibit99106302026.htm",
+    "https://www.sec.gov/Archives/edgar/data/1492691/000149269126000065/exhibit99109302026.htm"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/1492691/000149269126000065/exhibit99109302026.htm"
+  },
+  {
+   "name": "J.B. Hunt dedicated (DCS)",
+   "tk": "JBHT",
+   "v": [
+    89.2,
+    90.2,
+    88.9,
+    87.9,
+    88.3,
+    89.6,
+    88.9,
+    91.5
+   ],
+   "adj": null,
+   "flags": {},
+   "urls": [
+    "https://www.sec.gov/Archives/edgar/data/728535/000143774926001357/ex_907715.htm",
+    "https://www.sec.gov/Archives/edgar/data/728535/000143774926012396/ex_945603.htm",
+    "https://www.sec.gov/Archives/edgar/data/728535/000143774926023629/ex_987956.htm",
+    "https://www.sec.gov/Archives/edgar/data/728535/000143774926032715/ex_1025956.htm",
+    "https://www.sec.gov/Archives/edgar/data/728535/000143774926001357/ex_907715.htm",
+    "https://www.sec.gov/Archives/edgar/data/728535/000143774926012396/ex_945603.htm",
+    "https://www.sec.gov/Archives/edgar/data/728535/000143774926023629/ex_987956.htm",
+    "https://www.sec.gov/Archives/edgar/data/728535/000143774926032715/ex_1025956.htm"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/728535/000143774926032715/ex_1025956.htm"
+  },
+  {
+   "name": "Universal trucking",
+   "tk": "ULH",
+   "v": [
+    93.1,
+    96.1,
+    94.8,
+    94.2,
+    93.0,
+    98.9,
+    95.5,
+    93.7
+   ],
+   "adj": null,
+   "flags": {},
+   "urls": [
+    "https://www.sec.gov/Archives/edgar/data/1308208/000119312526106206/ulh-ex99_1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1308208/000119312526201493/ulh-ex99_1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1308208/000119312526328643/ulh-ex99_1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1308208/000119312526437842/ulh-ex99_1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1308208/000119312526106206/ulh-ex99_1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1308208/000119312526201493/ulh-ex99_1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1308208/000119312526328643/ulh-ex99_1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1308208/000119312526437842/ulh-ex99_1.htm"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/1308208/000119312526437842/ulh-ex99_1.htm"
+  },
+  {
+   "name": "Schneider truckload",
+   "tk": "SNDR",
+   "v": [
+    97.0,
+    96.5,
+    94.4,
+    97.3,
+    96.8,
+    97.2,
+    93.5,
+    94.4
+   ],
+   "adj": 93.0,
+   "flags": {},
+   "urls": [
+    "https://www.sec.gov/Archives/edgar/data/1692063/000169206326000013/sndr-20251231.htm",
+    "https://www.sec.gov/Archives/edgar/data/1692063/000169206326000025/sndr-20260331.htm",
+    "https://www.sec.gov/Archives/edgar/data/1692063/000169206326000039/sndr-20260630.htm",
+    "https://www.sec.gov/Archives/edgar/data/1692063/000169206326000062/sndr-20260930.htm",
+    "https://www.sec.gov/Archives/edgar/data/1692063/000169206326000013/sndr-20251231.htm",
+    "https://www.sec.gov/Archives/edgar/data/1692063/000169206326000025/sndr-20260331.htm",
+    "https://www.sec.gov/Archives/edgar/data/1692063/000169206326000039/sndr-20260630.htm",
+    "https://www.sec.gov/Archives/edgar/data/1692063/000169206326000062/sndr-20260930.htm"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/1692063/000169206326000062/sndr-20260930.htm"
+  },
+  {
+   "name": "Werner truckload (TTS)",
+   "tk": "WERN",
+   "v": [
+    97.8,
+    100.2,
+    87.6,
+    102.7,
+    106.4,
+    97.7,
+    96.1,
+    96.7
+   ],
+   "adj": 95.9,
+   "flags": {
+    "2025Q2": "a $45.7M insurance liability reversal after a court win, plus a $7.9M acquisition-related gain, made this quarter look better",
+    "2025Q3": "a $21.4M litigation settlement",
+    "2025Q4": "$44.2M of restructuring and impairment"
+   },
+   "urls": [
+    "https://www.sec.gov/Archives/edgar/data/793074/000079307426000009/wern-2025x1231xex991.htm",
+    "https://www.sec.gov/Archives/edgar/data/793074/000079307426000092/wern-2026x331xex991.htm",
+    "https://www.sec.gov/Archives/edgar/data/793074/000079307426000129/wern-2026x630xex991.htm",
+    "https://www.sec.gov/Archives/edgar/data/793074/000079307426000165/wern-2026x930xex991.htm",
+    "https://www.sec.gov/Archives/edgar/data/793074/000079307426000009/wern-2025x1231xex991.htm",
+    "https://www.sec.gov/Archives/edgar/data/793074/000079307426000092/wern-2026x331xex991.htm",
+    "https://www.sec.gov/Archives/edgar/data/793074/000079307426000129/wern-2026x630xex991.htm",
+    "https://www.sec.gov/Archives/edgar/data/793074/000079307426000165/wern-2026x930xex991.htm"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/793074/000079307426000165/wern-2026x930xex991.htm"
+  },
+  {
+   "name": "J.B. Hunt truckload (JBT)",
+   "tk": "JBHT",
+   "v": [
+    95.3,
+    98.8,
+    98.1,
+    96.1,
+    95.8,
+    98.7,
+    100.6,
+    97.3
+   ],
+   "adj": null,
+   "flags": {},
+   "urls": [
+    "https://www.sec.gov/Archives/edgar/data/728535/000143774926001357/ex_907715.htm",
+    "https://www.sec.gov/Archives/edgar/data/728535/000143774926012396/ex_945603.htm",
+    "https://www.sec.gov/Archives/edgar/data/728535/000143774926023629/ex_987956.htm",
+    "https://www.sec.gov/Archives/edgar/data/728535/000143774926032715/ex_1025956.htm",
+    "https://www.sec.gov/Archives/edgar/data/728535/000143774926001357/ex_907715.htm",
+    "https://www.sec.gov/Archives/edgar/data/728535/000143774926012396/ex_945603.htm",
+    "https://www.sec.gov/Archives/edgar/data/728535/000143774926023629/ex_987956.htm",
+    "https://www.sec.gov/Archives/edgar/data/728535/000143774926032715/ex_1025956.htm"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/728535/000143774926032715/ex_1025956.htm"
+  },
+  {
+   "name": "Heartland",
+   "tk": "HTLD",
+   "v": [
+    99.6,
+    106.8,
+    105.9,
+    103.7,
+    112.7,
+    101.9,
+    91.0,
+    98.7
+   ],
+   "adj": 97.6,
+   "flags": {
+    "2025Q4": "a $19.0M trade name write-down, partly offset by $12.2M of gains on selling equipment",
+    "2026Q2": "$25.1M of gains on selling equipment and property, more than its whole operating profit"
+   },
+   "urls": [
+    "https://www.sec.gov/Archives/edgar/data/799233/000079923326000004/a2025q4earningsrelease.htm",
+    "https://www.sec.gov/Archives/edgar/data/799233/000079923326000028/htld-20260331.htm",
+    "https://www.sec.gov/Archives/edgar/data/799233/000079923326000039/htld-20260630.htm",
+    "https://www.sec.gov/Archives/edgar/data/799233/000079923326000047/htld-20260930.htm",
+    "https://www.sec.gov/Archives/edgar/data/799233/000079923326000004/a2025q4earningsrelease.htm",
+    "https://www.sec.gov/Archives/edgar/data/799233/000079923326000028/htld-20260331.htm",
+    "https://www.sec.gov/Archives/edgar/data/799233/000079923326000039/htld-20260630.htm",
+    "https://www.sec.gov/Archives/edgar/data/799233/000079923326000047/htld-20260930.htm"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/799233/000079923326000047/htld-20260930.htm"
+  }
+ ],
+ "hist_im": [
+  {
+   "name": "J.B. Hunt intermodal (JBI)",
+   "tk": "JBHT",
+   "v": [
+    92.7,
+    93.6,
+    93.3,
+    91.8,
+    91.2,
+    92.4,
+    91.4,
+    91.9
+   ],
+   "adj": null,
+   "flags": {},
+   "urls": [
+    "https://www.sec.gov/Archives/edgar/data/728535/000143774926001357/ex_907715.htm",
+    "https://www.sec.gov/Archives/edgar/data/728535/000143774926012396/ex_945603.htm",
+    "https://www.sec.gov/Archives/edgar/data/728535/000143774926023629/ex_987956.htm",
+    "https://www.sec.gov/Archives/edgar/data/728535/000143774926032715/ex_1025956.htm",
+    "https://www.sec.gov/Archives/edgar/data/728535/000143774926001357/ex_907715.htm",
+    "https://www.sec.gov/Archives/edgar/data/728535/000143774926012396/ex_945603.htm",
+    "https://www.sec.gov/Archives/edgar/data/728535/000143774926023629/ex_987956.htm",
+    "https://www.sec.gov/Archives/edgar/data/728535/000143774926032715/ex_1025956.htm"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/728535/000143774926032715/ex_1025956.htm"
+  },
+  {
+   "name": "Schneider intermodal",
+   "tk": "SNDR",
+   "v": [
+    94.6,
+    95.4,
+    94.7,
+    94.9,
+    94.3,
+    96.3,
+    94.5,
+    93.8
+   ],
+   "adj": 92.1,
+   "flags": {},
+   "urls": [
+    "https://www.sec.gov/Archives/edgar/data/1692063/000169206326000013/sndr-20251231.htm",
+    "https://www.sec.gov/Archives/edgar/data/1692063/000169206326000025/sndr-20260331.htm",
+    "https://www.sec.gov/Archives/edgar/data/1692063/000169206326000039/sndr-20260630.htm",
+    "https://www.sec.gov/Archives/edgar/data/1692063/000169206326000062/sndr-20260930.htm",
+    "https://www.sec.gov/Archives/edgar/data/1692063/000169206326000013/sndr-20251231.htm",
+    "https://www.sec.gov/Archives/edgar/data/1692063/000169206326000025/sndr-20260331.htm",
+    "https://www.sec.gov/Archives/edgar/data/1692063/000169206326000039/sndr-20260630.htm",
+    "https://www.sec.gov/Archives/edgar/data/1692063/000169206326000062/sndr-20260930.htm"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/1692063/000169206326000062/sndr-20260930.htm"
+  },
+  {
+   "name": "Knight-Swift intermodal",
+   "tk": "KNX",
+   "v": [
+    101.5,
+    102.0,
+    104.1,
+    102.4,
+    100.1,
+    101.5,
+    99.4,
+    97.8
+   ],
+   "adj": 97.8,
+   "flags": {
+    "2025Q3": "a $2.5M impairment"
+   },
+   "urls": [
+    "https://www.sec.gov/Archives/edgar/data/1492691/000149269126000007/exhibit99112312025.htm",
+    "https://www.sec.gov/Archives/edgar/data/1492691/000149269126000034/exhibit99103312026.htm",
+    "https://www.sec.gov/Archives/edgar/data/1492691/000149269126000055/exhibit99106302026.htm",
+    "https://www.sec.gov/Archives/edgar/data/1492691/000149269126000065/exhibit99109302026.htm",
+    "https://www.sec.gov/Archives/edgar/data/1492691/000149269126000007/exhibit99112312025.htm",
+    "https://www.sec.gov/Archives/edgar/data/1492691/000149269126000034/exhibit99103312026.htm",
+    "https://www.sec.gov/Archives/edgar/data/1492691/000149269126000055/exhibit99106302026.htm",
+    "https://www.sec.gov/Archives/edgar/data/1492691/000149269126000065/exhibit99109302026.htm"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/1492691/000149269126000065/exhibit99109302026.htm"
+  },
+  {
+   "name": "Hub Group intermodal (ITS)",
+   "tk": "HUBG",
+   "v": [
+    97.1,
+    97.3,
+    97.3,
+    97.2,
+    null,
+    null,
+    null,
+    null
+   ],
+   "adj": null,
+   "flags": {},
+   "asrep": true,
+   "url": "https://www.sec.gov/Archives/edgar/data/940942/000119312526493862/d164063d8k.htm"
+  }
+ ],
+ "hist_ltl": [
+  {
+   "name": "Old Dominion",
+   "tk": "ODFL",
+   "v": [
+    75.9,
+    75.4,
+    74.6,
+    74.3,
+    76.7,
+    76.2,
+    70.1,
+    71.5
+   ],
+   "adj": null,
+   "flags": {
+    "2026Q2": "$17.2M of gains on selling property and equipment"
+   },
+   "urls": [
+    "https://www.sec.gov/Archives/edgar/data/878927/000119312526036791/odfl-ex99_1.htm",
+    "https://www.sec.gov/Archives/edgar/data/878927/000087892726000009/odfl-ex99_1.htm",
+    "https://www.sec.gov/Archives/edgar/data/878927/000087892726000021/odfl-ex99_1.htm",
+    "https://www.sec.gov/Archives/edgar/data/878927/000087892726000031/odfl-ex99_1.htm",
+    "https://www.sec.gov/Archives/edgar/data/878927/000119312526036791/odfl-ex99_1.htm",
+    "https://www.sec.gov/Archives/edgar/data/878927/000087892726000009/odfl-ex99_1.htm",
+    "https://www.sec.gov/Archives/edgar/data/878927/000087892726000021/odfl-ex99_1.htm",
+    "https://www.sec.gov/Archives/edgar/data/878927/000087892726000031/odfl-ex99_1.htm"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/878927/000087892726000031/odfl-ex99_1.htm"
+  },
+  {
+   "name": "XPO North American LTL",
+   "tk": "XPO",
+   "v": [
+    84.5,
+    86.5,
+    84.0,
+    83.4,
+    84.2,
+    84.6,
+    80.0,
+    80.7
+   ],
+   "adj": 80.1,
+   "flags": {
+    "2024Q4": "$34M of real estate gains, less $5M of restructuring",
+    "2025Q4": "$13M of real estate gains"
+   },
+   "urls": [
+    "https://www.sec.gov/Archives/edgar/data/1166003/000110465926010608/tm264962d2_ex99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1166003/000110465926052072/tm2612963d1_ex99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1166003/000110465926088438/tm2616097d5_ex99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1166003/000110465926119828/tm2628363d1_ex99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1166003/000110465926010608/tm264962d2_ex99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1166003/000110465926052072/tm2612963d1_ex99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1166003/000110465926088438/tm2616097d5_ex99-1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1166003/000110465926119828/tm2628363d1_ex99-1.htm"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/1166003/000110465926119828/tm2628363d1_ex99-1.htm"
+  },
+  {
+   "name": "Saia",
+   "tk": "SAIA",
+   "v": [
+    87.1,
+    91.1,
+    87.8,
+    85.9,
+    91.9,
+    91.7,
+    86.9,
+    87.6
+   ],
+   "adj": 87.6,
+   "flags": {
+    "2025Q3": "a $14.5M net gain, mostly from selling a terminal"
+   },
+   "urls": [
+    "https://www.sec.gov/Archives/edgar/data/1177702/000119312526043714/saia-ex99_1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1177702/000119312526194062/saia-ex99_1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1177702/000119312526324937/saia-ex99_1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1177702/000119312526437022/saia-ex99_1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1177702/000119312526043714/saia-ex99_1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1177702/000119312526194062/saia-ex99_1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1177702/000119312526324937/saia-ex99_1.htm",
+    "https://www.sec.gov/Archives/edgar/data/1177702/000119312526437022/saia-ex99_1.htm"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/1177702/000119312526437022/saia-ex99_1.htm"
+  },
+  {
+   "name": "FedEx Freight",
+   "tk": "FDXF",
+   "v": [
+    88.0,
+    85.7,
+    81.0,
+    87.2,
+    100.7,
+    96.9,
+    91.4,
+    89.6
+   ],
+   "adj": 85.3,
+   "flags": {
+    "2025Q3": "$30M of spin-off costs",
+    "2025Q4": "$176M of spin-off costs",
+    "2026Q1": "$128M of spin-off costs",
+    "2026Q2": "$180M of spin-off costs",
+    "2026Q3": "$105M of spin-off costs"
+   },
+   "urls": [
+    "https://www.sec.gov/Archives/edgar/data/2082247/000162828026054314/fdxf-cy2025cy2024recast.htm",
+    "https://www.sec.gov/Archives/edgar/data/2082247/000162828026054314/fdxf-cy2025cy2024recast.htm",
+    "https://www.sec.gov/Archives/edgar/data/2082247/000162828026054314/fdxf-cy2025cy2024recast.htm",
+    "https://www.sec.gov/Archives/edgar/data/2082247/000162828026054314/fdxf-cy2025cy2024recast.htm",
+    "https://www.sec.gov/Archives/edgar/data/2082247/000162828026054314/fdxf-cy2025cy2024recast.htm",
+    "https://www.sec.gov/Archives/edgar/data/2082247/000162828026068228/fdxf-q3ty268xkrecastexhibit.htm",
+    "https://www.sec.gov/Archives/edgar/data/2082247/000162828026068228/fdxf-q3ty268xkrecastexhibit.htm",
+    "https://www.sec.gov/Archives/edgar/data/2082247/000162828026068228/fdxf-q3ty26earningsrelease.htm"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/2082247/000162828026068228/fdxf-q3ty26earningsrelease.htm"
+  },
+  {
+   "name": "ArcBest asset-based",
+   "tk": "ARCB",
+   "v": [
+    92.0,
+    95.9,
+    92.8,
+    90.3,
+    96.2,
+    97.3,
+    90.5,
+    90.5
+   ],
+   "adj": 90.4,
+   "flags": {
+    "2025Q3": "a $15.7M gain on property sales"
+   },
+   "urls": [
+    "https://www.sec.gov/Archives/edgar/data/894405/000110465926008222/arcb-20260130xex99d1.htm",
+    "https://www.sec.gov/Archives/edgar/data/894405/000110465926049648/arcb-20260428xex99d1.htm",
+    "https://www.sec.gov/Archives/edgar/data/894405/000110465926087722/arcb-20260729xex99d1.htm",
+    "https://www.sec.gov/Archives/edgar/data/894405/000110465926122317/arcb-ex99d1.htm",
+    "https://www.sec.gov/Archives/edgar/data/894405/000110465926008222/arcb-20260130xex99d1.htm",
+    "https://www.sec.gov/Archives/edgar/data/894405/000110465926049648/arcb-20260428xex99d1.htm",
+    "https://www.sec.gov/Archives/edgar/data/894405/000110465926087722/arcb-20260729xex99d1.htm",
+    "https://www.sec.gov/Archives/edgar/data/894405/000110465926122317/arcb-ex99d1.htm"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/894405/000110465926122317/arcb-ex99d1.htm"
+  },
+  {
+   "name": "Knight-Swift LTL",
+   "tk": "KNX",
+   "v": [
+    97.0,
+    96.4,
+    95.3,
+    100.4,
+    97.2,
+    101.0,
+    94.8,
+    94.3
+   ],
+   "adj": 91.4,
+   "flags": {
+    "2025Q3": "a $28.8M trade name write-down",
+    "2026Q1": "an $18.0M arbitration ruling"
+   },
+   "urls": [
+    "https://www.sec.gov/Archives/edgar/data/1492691/000149269126000007/exhibit99112312025.htm",
+    "https://www.sec.gov/Archives/edgar/data/1492691/000149269126000034/exhibit99103312026.htm",
+    "https://www.sec.gov/Archives/edgar/data/1492691/000149269126000055/exhibit99106302026.htm",
+    "https://www.sec.gov/Archives/edgar/data/1492691/000149269126000065/exhibit99109302026.htm",
+    "https://www.sec.gov/Archives/edgar/data/1492691/000149269126000007/exhibit99112312025.htm",
+    "https://www.sec.gov/Archives/edgar/data/1492691/000149269126000034/exhibit99103312026.htm",
+    "https://www.sec.gov/Archives/edgar/data/1492691/000149269126000055/exhibit99106302026.htm",
+    "https://www.sec.gov/Archives/edgar/data/1492691/000149269126000065/exhibit99109302026.htm"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/1492691/000149269126000065/exhibit99109302026.htm"
+  },
+  {
+   "name": "TFI LTL",
+   "tk": "TFII",
+   "v": [
+    92.0,
+    94.2,
+    91.2,
+    90.6,
+    92.2,
+    96.2,
+    90.9,
+    95.0
+   ],
+   "adj": 91.3,
+   "flags": {
+    "2026Q3": "a $14.4M office building write-down"
+   },
+   "urls": [
+    "https://www.sec.gov/Archives/edgar/data/1588823/000119312526054689/tfii-ex99_3.htm",
+    "https://www.sec.gov/Archives/edgar/data/1588823/000119312526182067/tfii-ex99_2.htm",
+    "https://www.sec.gov/Archives/edgar/data/1588823/000095017025099171/tfii-ex99_3.htm",
+    "https://www.sec.gov/Archives/edgar/data/1588823/000119312526437899/tfii-ex99_2.htm",
+    "https://www.sec.gov/Archives/edgar/data/1588823/000119312526054689/tfii-ex99_3.htm",
+    "https://www.sec.gov/Archives/edgar/data/1588823/000119312526182067/tfii-ex99_2.htm",
+    "https://www.sec.gov/Archives/edgar/data/1588823/000119312526437899/tfii-ex99_2.htm",
+    "https://www.sec.gov/Archives/edgar/data/1588823/000119312526437899/tfii-ex99_2.htm"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/1588823/000119312526437899/tfii-ex99_2.htm"
+  }
+ ]
+}

@@ -16,7 +16,7 @@ BODY = f"""
 
 <div class="about">
 <h2 id="ocean">Ocean freight paid, per import TEU</h2>
-<p>This is what importers actually paid to move a loaded import container, as opposed to a quoted rate. It appears on the dashboard as "Ocean freight paid, per import TEU" and on the <a href="../ports/">Port tracker</a>.</p>
+<p>This is what importers actually paid to move a loaded import container, as opposed to a quoted rate. It appears on the home page as "Ocean freight paid, per import TEU" and on the <a href="../ports/">Port tracker</a>.</p>
 <ul class="list">
 <li><b>Source.</b> The freight and insurance charges importers declare to U.S. Customs on containerized imports, published monthly by the Census Bureau.</li>
 <li><b>Calculation.</b> For each port, we take charges per kilogram in its customs district, multiply by the containerized weight unloaded at that port, and divide by the port's loaded import TEUs. Using weight unloaded at the port, rather than where goods cleared customs, captures cargo that moves inland by rail before it clears. The Top 10 figure averages the ten largest container ports.</li>
