@@ -170,7 +170,7 @@ def build(out, cache=None):
 <div class="kick">Truckload &amp; Intermodal Tracker · Carrier results: {C["quarter"]}</div>
 <h1 class="t">{title}</h1>
 <p class="head">Long-distance truckload prices {pw(tl)} in the year to {bt.mlabel(F[ids[0]][-1][0][:7])}; rail intermodal prices {pw(im)}. {moves}</p>
-<nav class="toc" aria-label="On this page"><a href="#shift">Truck vs. intermodal</a><a href="#cap">Capacity and fuel</a><a href="#or">Operating ratios</a><a href="#brokers">Brokers</a><a href="#loads">Loads and revenue per load</a><a href="#method">Method</a></nav>
+<nav class="toc" aria-label="On this page"><a href="#shift">Truck vs. intermodal</a><a href="#cap">Capacity and fuel</a><a href="#or">Operating ratios</a><a href="#brokers">Truck brokerage</a><a href="#loads">Loads and revenue per load</a><a href="#method">Method</a></nav>
 <div class="stats">
 <div><b>{bt.pct(tl)}</b><div class="l">Truckload prices</div><div class="c">vs. a year ago</div><div class="s">BLS · {bt.mlabel(F[ids[0]][-1][0][:7], True)}</div></div>
 <div><b>{bt.pct(im)}</b><div class="l">Intermodal prices</div><div class="c">vs. a year ago</div><div class="s">BLS · {bt.mlabel(F[ids[1]][-1][0][:7], True)}</div></div>
@@ -191,7 +191,7 @@ def build(out, cache=None):
 <p class="dek">Cents of operating cost per dollar of revenue. Lower is better. All are worked out the same way: total revenue including fuel, with nothing adjusted out. "Company adjusted" is each company's own latest figure, which often leaves out fuel surcharges.</p>
 {hist_table(C["quarters"], [("Truckload", C["hist_tl"]), ("Intermodal", C["hist_im"])], "v", True, adj=True)}
 <p class="note"><b>‡ Hub Group (HUBG), use with caution:</b> these are the ratios first reported. Hub has since said its 2023, 2024 and first nine months of 2025 results were materially misstated and should no longer be relied on (<a href="https://www.sec.gov/Archives/edgar/data/940942/000119312526039396/d77454d8k.htm" rel="noopener">February</a> and <a href="https://www.sec.gov/Archives/edgar/data/940942/000119312526218141/d146211d8k.htm" rel="noopener">May 2026</a> filings). It understated purchased transportation costs in 2025, so the true ratios for those quarters are probably higher. Later quarters are N/A because Hub had not filed them as of <a href="{e(C["hub"])}" rel="noopener">December 11</a>.</p>
-<h2 id="brokers">Brokers</h2>
+<h2 id="brokers">Truck brokerage</h2>
 <p class="head">Broker margins turned up last quarter. All seven brokers that report a gross margin improved on the second quarter, though C.H. Robinson, RXO and J.B. Hunt are still well below a year ago.</p>
 <p class="dek">Brokers pay most of their revenue to carriers, so gross margin (what is left after carrier pay) says more than an operating ratio. Companies define it differently, so compare each with its own past first. Rising fuel and freight rates also lower the percentage, even when dollars per load hold up.</p>
 <h3 class="sm">Gross margin, % of revenue</h3>
