@@ -126,7 +126,7 @@ def build(out, cache=None):
     g2 = lambda v: f"{'up' if v > 0 else 'down'} {abs(v) * 100:.0f}%"
     tl, im, iu, tt = (yoy(s) for s in ids[:4])
     w = weekly_aar(out) or C["aar"]
-    title = ("Truckload prices are climbing much faster than rail" if tl > 0 and tl - im > .05 else
+    title = ("Truckload prices are climbing much faster than intermodal" if tl > 0 and tl - im > .05 else
              f"Truckload prices are {'up' if tl > 0 else 'down'} {abs(tl) * 100:.0f}% from a year ago")
     ud = lambda v: "flat" if abs(v) < .005 else f"{'up' if v > 0 else 'down'} {abs(v) * 100:.1f}%"
     moves = ("Intermodal volume is growing while truck tonnage is flat, which is consistent with freight shifting to rail." if iu > .02 and abs(tt) < .015 else
