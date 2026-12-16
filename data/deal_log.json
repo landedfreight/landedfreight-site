@@ -240,7 +240,7 @@
   "first_seen": "2026-12-15"
  },
  {
-  "date": "2026-11-19",
+  "date": "2026-11-18",
   "target": "Neovia Logistics",
   "buyer": "LOGISTEED (backed by KKR)",
   "seller": "Oaktree Capital Management, Ares Management and Vector Capital",
@@ -448,6 +448,22 @@
   "first_seen": "2026-12-15"
  },
  {
+  "date": "2026-10-21",
+  "target": "AMS Fulfillment",
+  "buyer": "Stord",
+  "seller": "Fort Point Capital",
+  "type": "Strategic acquisition",
+  "mode": "wh",
+  "value": "",
+  "summary": "Stord's largest acquisition so far is a California e-commerce 3PL handling more than 10 million orders a year from over 1 million square feet.",
+  "source": "DC Velocity",
+  "url": "https://www.dcvelocity.com/logistics/third-party-logistics/stord-makes-12th-acquisition-buying-the-3pl-ams-fulfillment",
+  "pe": true,
+  "backfill": true,
+  "id": "https://www.dcvelocity.com/logistics/third-party-logistics/stord-makes-12th-acquisition-buying-the-3pl-ams-fulfillment",
+  "first_seen": "2026-12-15"
+ },
+ {
   "date": "2026-10-20",
   "target": "Road Dog Logistics",
   "buyer": "Fura",
@@ -461,22 +477,6 @@
   "pe": false,
   "backfill": true,
   "id": "https://fura.com/newsroom/fura-road-dog-logistics-acquisition-2026-10-20",
-  "first_seen": "2026-12-15"
- },
- {
-  "date": "2026-10-20",
-  "target": "AMS Fulfillment",
-  "buyer": "Stord",
-  "seller": "Fort Point Capital",
-  "type": "Strategic acquisition",
-  "mode": "wh",
-  "value": "",
-  "summary": "Stord's largest acquisition so far is a California e-commerce 3PL handling more than 10 million orders a year from over 1 million square feet.",
-  "source": "DC Velocity",
-  "url": "https://www.dcvelocity.com/logistics/third-party-logistics/stord-makes-12th-acquisition-buying-the-3pl-ams-fulfillment",
-  "pe": true,
-  "backfill": true,
-  "id": "https://www.dcvelocity.com/logistics/third-party-logistics/stord-makes-12th-acquisition-buying-the-3pl-ams-fulfillment",
   "first_seen": "2026-12-15"
  },
  {
@@ -1024,6 +1024,22 @@
   "first_seen": "2026-12-15"
  },
  {
+  "date": "2026-07-09",
+  "target": "STG Logistics",
+  "buyer": "Lender group led by Fortress Investment Group, Fidelity Management & Research and Invesco Senior Secured Management",
+  "seller": "",
+  "type": "Restructuring",
+  "mode": "multi",
+  "value": "",
+  "summary": "The intermodal and drayage provider left Chapter 11 majority owned by its lenders, with more than $1 billion of funded debt eliminated under its restructuring plan.",
+  "source": "Transport Topics",
+  "url": "https://www.ttnews.com/articles/stg-exits-chapter-11",
+  "pe": true,
+  "backfill": true,
+  "id": "https://www.ttnews.com/articles/stg-exits-chapter-11",
+  "first_seen": "2026-12-15"
+ },
+ {
   "date": "2026-07-08",
   "target": "Nauto",
   "buyer": "Nexar",
@@ -1309,22 +1325,6 @@
   "pe": true,
   "backfill": true,
   "id": "https://stonepeak.com/news/stonepeak-to-acquire-bmo-transportation-and-vendor-finance",
-  "first_seen": "2026-12-15"
- },
- {
-  "date": "2026-04-27",
-  "target": "STG Logistics",
-  "buyer": "Lender group led by Fortress Investment Group and Invesco Senior Secured Management",
-  "seller": "",
-  "type": "Restructuring",
-  "mode": "multi",
-  "value": "",
-  "summary": "A deal with lenders would hand them control of the containerized freight and drayage provider, erase more than $1 billion of debt and bring up to $150 million of new money, pending court approval of the plan.",
-  "source": "Commercial Carrier Journal",
-  "url": "https://www.ccjdigital.com/business/article/15823342/stg-logistics-emerging-from-chapter-11",
-  "pe": true,
-  "backfill": true,
-  "id": "https://www.ccjdigital.com/business/article/15823342/stg-logistics-emerging-from-chapter-11",
   "first_seen": "2026-12-15"
  },
  {
@@ -1696,22 +1696,6 @@
   "first_seen": "2026-12-15"
  },
  {
-  "date": "2026-02-27",
-  "target": "Alliance Ground International",
-  "buyer": "Lone Star Funds",
-  "seller": "Greenbriar Equity Group and Audax Private Equity",
-  "type": "Buyout",
-  "mode": "air",
-  "value": "",
-  "summary": "Lone Star agreed to buy the Miami air cargo and ground handler, which works at more than 60 North American airports, from its two private equity owners.",
-  "source": "AviationPros",
-  "url": "https://www.aviationpros.com/ground-support-worldwide/ground-handling/news/55360514/lone-star-to-acquire-alliance-ground-international",
-  "pe": true,
-  "backfill": true,
-  "id": "https://www.aviationpros.com/ground-support-worldwide/ground-handling/news/55360514/lone-star-to-acquire-alliance-ground-international",
-  "first_seen": "2026-12-15"
- },
- {
   "date": "2026-02-24",
   "target": "Velocity Vehicles (majority owned by Cranemere)",
   "buyer": "",
@@ -1965,6 +1949,22 @@
   "pe": true,
   "backfill": true,
   "id": "https://www.ttnews.com/articles/echo-acquires-its-logistics",
+  "first_seen": "2026-12-15"
+ },
+ {
+  "date": "2026-01-21",
+  "target": "Alliance Ground International",
+  "buyer": "Lone Star Funds",
+  "seller": "Greenbriar Equity Group and Audax Private Equity",
+  "type": "Buyout",
+  "mode": "air",
+  "value": "",
+  "summary": "Lone Star agreed to buy the Miami air cargo and ground handler, which works at more than 60 North American airports, from its two private equity owners.",
+  "source": "Business Wire",
+  "url": "https://www.businesswire.com/news/home/20260121652454/en/Lone-Star-Acquires-Alliance-Ground-International",
+  "pe": true,
+  "backfill": true,
+  "id": "https://www.businesswire.com/news/home/20260121652454/en/lone-star-acquires-alliance-ground-international",
   "first_seen": "2026-12-15"
  },
  {
