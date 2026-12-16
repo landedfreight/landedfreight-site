@@ -12,7 +12,7 @@ CARDS = {
     "air": ("Air tracker", "Monthly air cargo at the top U.S. gateways, what is driving it, and what importers pay per kilo."),
     "truckload": ("Truckload & intermodal tracker", "Truck and rail prices, volumes and capacity, plus operating ratios and broker margins for the major public carriers."),
     "ltl": ("LTL tracker", "LTL prices, operating ratios, shipments, tonnage and yield for the major public carriers."),
-    "macro": ("The economy behind the freight", "Demand, inventories, housing, freight activity, prices and tariffs: the indicators that drive U.S. freight."),
+    "macro": ("The economic activity that drives freight", "Demand, inventories, housing, freight activity, prices and tariffs: the indicators that drive U.S. freight."),
     "deals": ("Deals", "Every freight financing, restructuring, M&A and regulatory deal we've covered, with our Take on each."),
     "methods": ("How we calculate our numbers", "What importers pay per container and per kilo, port volume estimates, and where the rest of our data comes from."),
     "about": ("About Landed Freight", "Free U.S. freight news by mode, the deals behind it, and the data underneath."),
