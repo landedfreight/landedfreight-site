@@ -1,5 +1,29 @@
 [
  {
+  "id": "https://www.freightwaves.com/news/freight-tech-shake-up-trimble-sells-logistics-unit-for-2-2b",
+  "kind": "M&A",
+  "headline": "Trimble sells its transportation and logistics software to Advent, Generation and WCAS for $2.2B",
+  "source": "FreightWaves",
+  "date": "2026-12-15",
+  "url": "https://www.freightwaves.com/news/freight-tech-shake-up-trimble-sells-logistics-unit-for-2-2b",
+  "summary": "Two cash deals: Advent and Generation Investment Management take Transporeon, enterprise software and forestry, while Welsh, Carson, Anderson & Stowe takes maps. The segment earned about $139M of EBITDA on $545M of revenue; closings are expected in the first half of 2027.",
+  "take": "At 15.8x trailing EBITDA and about 4x revenue, sponsors are paying a software multiple. Splitting Maps from the rest could mean separate roadmaps and pricing for tools many fleets and brokers use together; it will be interesting to watch how they separate the businesses.",
+  "ticker": "TRMB",
+  "first_seen": "2026-12-15"
+ },
+ {
+  "id": "https://finance.yahoo.com/small-business/articles/tjc-acquires-majority-stake-otr-141500957.html",
+  "kind": "Sponsor change",
+  "headline": "TJC buys majority control of factoring company OTR Solutions from Summit Partners",
+  "source": "Yahoo Finance (PR Newswire)",
+  "date": "2026-12-15",
+  "url": "https://finance.yahoo.com/small-business/articles/tjc-acquires-majority-stake-otr-141500957.html",
+  "summary": "Summit, an investor since 2021, keeps a minority stake and CEO Fritz Owens stays. Terms were not disclosed; OTR says it now has about three times as many active carrier clients as in 2020.",
+  "take": "A bet on OTR continuing to grow its business beyond simple factoring, as well as an acknowledgment of its success in growing its factoring book through an extremely difficult freight cycle. TJC is a seasoned T&L investor (its current holdings include Echo and Odyssey); this investment is a notable signal of PE interest in the sector after an extremely challenging few years.",
+  "ticker": "",
+  "first_seen": "2026-12-15"
+ },
+ {
   "id": "https://gcaptain.com/hapag-lloyd-expands-israeli-fleet-pledge-in-push-to-secure-zim-takeover/",
   "kind": "M&A",
   "headline": "Hapag-Lloyd and FIMI revise their ZIM takeover plan to win Israel's approval",
