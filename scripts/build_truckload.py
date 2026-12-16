@@ -9,7 +9,7 @@ import build_trackers as bt
 import build_macro as bm
 
 bm.SERIES.update({
-    "HTRUCKSSAAR": ("Heavy truck sales", "m_saar", "BEA", "Trucks over 14,000 lb, seasonally adjusted annual rate"),
+    "HTRUCKSSAAR": ("Medium and heavy truck sales (Classes 4\u2060–\u20608)", "m_saar", "BEA", "Trucks over 14,000 lb, seasonally adjusted annual rate"),
     "TRUCKD11": ("Truck tonnage index", "index", "BTS, from American Trucking Associations data", "Seasonally adjusted, 2015 = 100"),
     "RAILFRTINTERMODALD11": ("Rail intermodal units", "units", "BTS, from AAR data", "Monthly, seasonally adjusted"),
     "PCU482111482111412": ("Rail intermodal prices", "index", "BLS", "Producer price index"),
@@ -104,6 +104,19 @@ def hist_table(quarters, groups, key, low_is_good, unit="", adj=False):
             + (f'<details class="ot"><summary>† Quarters with large one-time items</summary><ul class="src">{notes}</ul></details>' if notes else ""))
 
 
+def truck_card(rows, c8):
+    """The government series mixes Classes 4-8; add the latest Class 8 count as a cited line.
+    data/carriers.json "class8": {month "YYYY-MM", units, yoy (fraction), url}. Update it by hand each month (around the 20th)."""
+    h = bm.card("HTRUCKSSAAR", rows)
+    if not c8:
+        return h
+    d = "up" if c8["yoy"] >= 0 else "down"
+    line = (f'<div class="is c8" style="margin-top:6px"><b>Class 8 alone:</b> {c8["units"]:,} sold in {bt.MONTHS[int(c8["month"][5:]) - 1]}, {d} {abs(c8["yoy"]) * 100:.1f}% from a year ago '
+            f'(<a href="{e(c8["url"])}" rel="noopener">Transport Topics</a>)</div>')
+    assert h.endswith("</div>")
+    return h[:-6] + line + "</div>"
+
+
 H8JS = "<script>document.querySelectorAll('.h8').forEach(function(d){d.scrollLeft=d.scrollWidth})</script>"
 
 
@@ -185,7 +198,7 @@ def build(out, cache=None):
 {vol}
 <h2 id="cap">Capacity and fuel</h2>
 {capacity}
-<div class="inds">{"".join(bm.card(s, F[s]) for s in ("HTRUCKSSAAR", "CES4348400001", "GASDESW"))}</div>
+<div class="inds">{truck_card(F["HTRUCKSSAAR"], C.get("class8")) + "".join(bm.card(s, F[s]) for s in ("CES4348400001", "GASDESW"))}</div>
 <h2 id="or">Operating ratios</h2>
 <p class="head">Knight-Swift's truckload ratio has improved three quarters in a row, to {C["hist_tl"][0]["v"][-1]:.1f} from {C["hist_tl"][0]["v"][-4]:.1f} in a quarter that included a large write-down. J.B. Hunt's dedicated unit is moving the other way.</p>
 <p class="dek">Cents of operating cost per dollar of revenue. Lower is better. All are worked out the same way: total revenue including fuel, with nothing adjusted out. "Company adjusted" is each company's own latest figure, which often leaves out fuel surcharges.</p>
@@ -206,7 +219,7 @@ def build(out, cache=None):
 <div class="scroll"><table class="num ort"><thead><tr><th>Carrier or segment</th><th>Volume</th><th>YoY</th><th>Revenue per unit</th><th>YoY</th><th>Fuel</th></tr></thead><tbody>{lds}</tbody></table></div>
 <div class="brief"><p><b>Get the Landed Freight weekly.</b> Every Monday: the freight stories that mattered, the deals behind them, and what to watch next. Free.</p><div class="form">{bt.FORM}</div></div>
 <h2 id="method">Sources and method</h2>
-<p class="note">Prices are Bureau of Labor Statistics producer price indexes for long-distance general-freight truckload and line-haul rail intermodal. They show direction, not dollars per mile, and we have not separated out fuel surcharges. Monthly volumes are Bureau of Transportation Statistics series built from Association of American Railroads and American Trucking Associations data. Heavy truck sales are from the Bureau of Economic Analysis, jobs from BLS and diesel from the Energy Information Administration, all retrieved from FRED. The weekly intermodal count is from the Association of American Railroads. Carrier authorities and the carrier census are from the Federal Motor Carrier Safety Administration.</p>
+<p class="note">Prices are Bureau of Labor Statistics producer price indexes for long-distance general-freight truckload and line-haul rail intermodal. They show direction, not dollars per mile, and we have not separated out fuel surcharges. Monthly volumes are Bureau of Transportation Statistics series built from Association of American Railroads and American Trucking Associations data. Medium and heavy truck sales (Classes 4–8) are from the Bureau of Economic Analysis, jobs from BLS and diesel from the Energy Information Administration, all retrieved from FRED. The Class 8 figure is an unadjusted monthly count from Omdia Automotive, as reported by Transport Topics; Class 8 includes vocational trucks as well as tractors. The weekly intermodal count is from the Association of American Railroads. Carrier authorities and the carrier census are from the Federal Motor Carrier Safety Administration.</p>
 <p class="note">Operating ratio is 1 minus operating income divided by revenue, which we calculate from each company's earnings release or quarterly report. Universal's quarters end on the Saturday nearest the calendar quarter. Fourth-quarter revenue for Schneider's segments is the full year less the first nine months. Loads and revenue per load use each company's own definitions, so compare trends, not levels, across companies.</p>
 """
     css = bm_css() + CSS
