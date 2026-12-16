@@ -212,7 +212,7 @@ def build(out, cache=None):
     latest = max(rows[-1][0] for sid, rows in data.items() if sid != "GASDESW")
     body = f"""
 <div class="kick">Macro Tracker · Updated as data is released</div>
-<h1 class="t">The economy behind the freight</h1>
+<h1 class="t">The economic activity that drives freight</h1>
 <p class="dek">Indicators of the key drivers of freight demand: retail sales and inventory, housing, and industrial activity, among others, all in one place. Public government and industry data via FRED. Monthly series run through {bt.mlabel(latest[:7])} or a month earlier; diesel is weekly. Small charts show the last three years.</p>
 <nav class="toc" aria-label="On this page">{''.join(f'<a href="#{k}">{t}</a>' for k, t, _ in GROUPS)}<a href="#trade">Trade and tariffs</a></nav>
 {read}
