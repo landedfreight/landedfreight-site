@@ -23,7 +23,7 @@ BODY = f"""
 <li><b>What it is and isn't.</b> It is a blend of contract and spot prices across every importer, not a quote for a new shipment. It includes fuel surcharges, which reset in contracts with a lag.</li>
 <li><b>How well it holds up.</b> In normal years it lands within about 10% of Hapag-Lloyd's reported transpacific revenue per container. During the 2021–22 spike it captured only about 70% of the carrier's rate, so read it as a floor when rates jump.</li>
 <li><b>Timing.</b> Census data runs about five to six weeks behind the month, so this figure trails port volumes by roughly a month.</li>
-<li><b>Three-month average.</b> Customs weight and port container counts do not always land in the same month, so a single month can swing on timing alone. The home page therefore shows the latest three months combined (total charges divided by total containers), compared with the same three months a year earlier. The table on the Port tracker also shows single months.</li>
+<li><b>Three-month average.</b> Customs weight and port container counts do not always land in the same month, so a single month can swing on timing alone. The home page and the headline figures on the Port tracker therefore show the latest three months combined (total charges divided by total containers), compared with the same three months a year earlier. The table on the Port tracker also lists the latest month on its own, marked "only".</li>
 </ul>
 
 <h2 id="ports">Port volumes and estimates</h2>

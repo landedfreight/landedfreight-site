@@ -343,9 +343,9 @@ def build_ports(p, out):
             "Ocean freight and insurance paid per loaded import TEU, 3-month average (Census)", rates["months"][-k:],
             [("West Coast", rates["series"]["West Coast"][-k:], "--s1"), ("East & Gulf", rates["series"]["East & Gulf"][-k:], "--s2")],
             lambda v: f"${v / 1e3:.1f}K" if v else "$0", ["usd", "per TEU"])
-        rows = [("tot" if r.get("total") else "", [html.escape(r["name"]), f"${r['rate']:,.0f}", pct(r["yoy"]), f"${r['ltm']:,.0f}", pct(r["ltm_yoy"]), pct(r["v19"])])
+        rows = [("tot" if r.get("total") else "", [html.escape(r["name"]), f"${r['m3']:,.0f}", pct(r["m3_yoy"]), f"${r['rate']:,.0f}", pct(r["yoy"]), f"${r['ltm']:,.0f}", pct(r["ltm_yoy"]), pct(r["v19"])])
                 for r in rates["table"]]
-        exhibits["cost"] += num_table(["Port", mlabel(rates["rm"]), "YoY", "Last 12 mo.", "YoY", "vs. 2019"], rows)
+        exhibits["cost"] += num_table(["Port", "3-mo avg", "YoY", mlabel(rates["rm"])[:3] + " only", "YoY", "Last 12 mo.", "YoY", "vs. 2019"], rows)
     rows = []
     for r in p["imports"]:
         e = exp.get(r["port"], {})
@@ -364,15 +364,16 @@ def build_ports(p, out):
     ]
     if rt:
         # 3-month average, like the home page tile: single months swing on timing. The table below keeps single months.
-        t10 = rates["series"]["Top 10"]
-        stats.append((f"${rt['m3']:,.0f}", "Ocean freight paid per import TEU", pct(t10[-1] / t10[-13] - 1) + " YoY", f"Census · 3-mo avg to {mlabel(rates['rm'])}"))
+        stats.append((f"${rt['m3']:,.0f}", "Ocean freight paid per import TEU", pct(rt["m3_yoy"]) + " YoY", f"Census · 3-mo avg to {mlabel(rates['rm'])}"))
     census_rm = o.get("rm") or rates.get("rm") or rm
     # Freight cost can be a month ahead of the other Census sections (and of the monthly text): label it so.
     cost_rm = rates.get("rm") or census_rm
     cost_newer = cost_rm > census_rm
+    cost_text = next((t.get("title", "") for t in c.get("trends", []) if t.get("exhibit") == "cost"), "")
+    text_behind = mlabel(cost_rm).split()[0] not in cost_text   # the cost trend's title names the month its text covers
     through = (f"Census trade data through {mlabel(census_rm)} and freight cost through {mlabel(cost_rm)}" if cost_newer
                else f"Census trade and cost data through {mlabel(census_rm)}")
-    if cost_newer:
+    if cost_newer and text_behind:
         c = dict(c, notes=[n.replace("(freight cost, ", "(") for n in c.get("notes", [])]
                  + [f"**Freight cost.** The freight cost figures, chart and table run through {mlabel(cost_rm)}; the text about them still covers {mlabel(census_rm)} until the next monthly update."])
     body = f"""
