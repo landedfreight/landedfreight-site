@@ -363,12 +363,22 @@ def build_ports(p, out):
         (f"{te['teu'] / 1e3:,.0f}K", f"Loaded exports, {mlabel(rm)}", pct(te["yoy"]) + " YoY", "Top 10 ports, TEU"),
     ]
     if rt:
-        stats.append((f"${rt['rate']:,.0f}", "Ocean freight paid per import TEU", pct(rt["yoy"]) + " YoY", f"Census · {mlabel(rates['rm'])}"))
+        # 3-month average, like the home page tile: single months swing on timing. The table below keeps single months.
+        t10 = rates["series"]["Top 10"]
+        stats.append((f"${rt['m3']:,.0f}", "Ocean freight paid per import TEU", pct(t10[-1] / t10[-13] - 1) + " YoY", f"Census · 3-mo avg to {mlabel(rates['rm'])}"))
     census_rm = o.get("rm") or rates.get("rm") or rm
+    # Freight cost can be a month ahead of the other Census sections (and of the monthly text): label it so.
+    cost_rm = rates.get("rm") or census_rm
+    cost_newer = cost_rm > census_rm
+    through = (f"Census trade data through {mlabel(census_rm)} and freight cost through {mlabel(cost_rm)}" if cost_newer
+               else f"Census trade and cost data through {mlabel(census_rm)}")
+    if cost_newer:
+        c = dict(c, notes=[n.replace("(freight cost, ", "(") for n in c.get("notes", [])]
+                 + [f"**Freight cost.** The freight cost figures, chart and table run through {mlabel(cost_rm)}; the text about them still covers {mlabel(census_rm)} until the next monthly update."])
     body = f"""
 <div class="kick">Port Volume Tracker · Monthly</div>
 <h1 class="t">U.S. container imports and exports</h1>
-<p class="dek">Loaded containers (TEUs) at the ten largest U.S. container ports. Port volumes through {mlabel(rm)}; Census trade and cost data through {mlabel(census_rm)}.</p>
+<p class="dek">Loaded containers (TEUs) at the ten largest U.S. container ports. Port volumes through {mlabel(rm)}; {through}.</p>
 <p class="head">{md(c.get('headline', ''))}</p>
 {toc_html(c)}
 {stats_html(stats)}
