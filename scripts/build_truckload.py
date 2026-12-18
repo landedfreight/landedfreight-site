@@ -171,12 +171,24 @@ def build(out, cache=None):
                           [("New", avg(A["new"]), "--s1"), ("Net exits", avg(exits), "--s2")], lambda v: f"{v:,.0f}", ["int", ""])
     yr = lambda y: sum(n for m, n in zip(A["months"], net) if m[:4] == y)
     zd = f'{bt.MONTHS[int(Z["date"][5:7]) - 1]} {int(Z["date"][8:])}, {Z["date"][:4]}'
+    K = cp.get("containers")
+    boxes = ""
+    if K:
+        g = K["total"][1] / K["total"][0] - 1
+        boxes = f"""<h3 class="vh">Domestic container fleet up {g * 100:.0f}% since 2019</h3>
+<p class="dek">Domestic 53-foot intermodal containers. Private owners, mainly intermodal marketing companies, added the growth; the railroads' own fleets shrank.</p>
+<div class="scroll"><table class="num"><thead><tr><th>Owner</th><th>{K["periods"][0]}</th><th>{K["periods"][1]}</th><th>Change</th></tr></thead><tbody>
+<tr><td>Private owners</td><td>{K["private"][0]:,}</td><td>about {K["private"][1]:,}</td><td>about +{(K["private"][1] / K["private"][0] - 1) * 100:.0f}%</td></tr>
+<tr><td>Railroads</td><td>{K["rail"][0]:,}</td><td>under {K["rail"][1]:,}</td><td>down</td></tr>
+<tr class="tot"><td>Total</td><td>{K["total"][0]:,}</td><td>{K["total"][1]:,}</td><td>{bt.pct(g)}</td></tr></tbody></table></div>
+<p class="note">Source: {e(K["source"])}. Fleet counts change slowly, so we update this when a new count is available. The railroads' mid-2025 count is under {K["rail"][1]:,}, so the split between owners is approximate.</p>"""
     capacity = f"""<p class="head">More carriers entered than left in February, March and April 2026, after a net loss of about {round(-(yr("2023") + yr("2024") + yr("2025")), -3):,.0f} from 2023 through 2025.</p>
 {auth}
 <p class="note"><b>Why the chart stops in {last}:</b> FMCSA moved carrier registrations to a new system in May 2026, and the counts since then include bulk corrections that aren't real entries or exits. We'll extend the chart when the new data settles. Net exits are revoked authorities minus reinstated ones. A carrier can hold more than one authority, so this is close to, but not exactly, a count of companies.</p>
 <h3 class="vh">Who has the trucks</h3>
 <div class="stats"><div><b>{Z["tractors"] / 1e6:.2f}M</b><div class="l">Tractors</div></div><div><b>{Z["cdl"] / 1e6:.2f}M</b><div class="l">Drivers with a CDL</div></div><div><b>{Z["carriers"]:,}</b><div class="l">Carriers</div></div><div><b>{Z["one_tractor"] / Z["carriers"] * 100:.0f}%</b><div class="l">Run just one tractor</div></div></div>
 <p class="note">Active interstate for-hire carriers in FMCSA's census on {zd}. Carriers report these numbers themselves and can go two years between updates, so treat them as approximate. We leave out entries whose truck and driver counts don't fit together. We'll track the change from here, because the file only shows current numbers.</p>
+{boxes}
 <h3 class="vh">Trucks, jobs and fuel</h3>"""
 
     body = f"""

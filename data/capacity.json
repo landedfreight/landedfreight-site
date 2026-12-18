@@ -375,5 +375,26 @@
   "tractors": 2076052,
   "cdl": 2305927,
   "one_tractor": 164925
+ },
+ "containers": {
+  "label": "Domestic 53-foot intermodal containers",
+  "source": "Landed Freight data desk",
+  "periods": [
+   "2019",
+   "12 months to June 2025"
+  ],
+  "total": [
+   306303,
+   385542
+  ],
+  "private": [
+   202233,
+   285542
+  ],
+  "rail": [
+   104070,
+   100000
+  ],
+  "note": "Railroad-owned count for mid-2025 is under 100,000; the private count is the total less 100,000, so both are approximate."
  }
 }
