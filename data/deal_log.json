@@ -48,6 +48,22 @@
   "first_seen": "2026-12-15"
  },
  {
+  "date": "2026-12-11",
+  "target": "Ohio Valley Water Resources (T&S Trucking)",
+  "buyer": "",
+  "seller": "",
+  "type": "Bankruptcy",
+  "mode": "tl",
+  "value": "",
+  "summary": "The Mineral Wells, West Virginia, carrier operating as T&S Trucking filed for Chapter 11 with 7 power units, 48 drivers and $10M to $50M of estimated liabilities.",
+  "source": "FreightWaves",
+  "url": "https://www.freightwaves.com/news/8-trucking-logistics-firms-file-for-bankruptcy-ahead-of-holidays",
+  "pe": false,
+  "backfill": false,
+  "id": "https://www.freightwaves.com/news/8-trucking-logistics-firms-file-for-bankruptcy-ahead-of-holidays",
+  "first_seen": "2026-12-18"
+ },
+ {
   "date": "2026-12-10",
   "target": "Zoomlogi",
   "buyer": "Flare Capital Partners and General Catalyst (lead investors)",
@@ -1326,6 +1342,22 @@
   "backfill": true,
   "id": "https://stonepeak.com/news/stonepeak-to-acquire-bmo-transportation-and-vendor-finance",
   "first_seen": "2026-12-15"
+ },
+ {
+  "date": "2026-04-24",
+  "target": "SAFE Transportation Services",
+  "buyer": "Dynamic Connections (backed by Shore Capital Partners)",
+  "seller": "Fahrendorf family (founders)",
+  "type": "Add-on",
+  "mode": "tl",
+  "value": "",
+  "summary": "Dynamic Connections bought SAFE Transportation Services, a Cincinnati non-asset 3PL founded in 1987 that handles high-value, time-sensitive medical, pharmaceutical and food-grade freight.",
+  "source": "Truck News",
+  "url": "https://www.trucknews.com/business-management/dynamic-connections-buys-safe-transportation/1003213748/",
+  "pe": true,
+  "backfill": false,
+  "id": "https://www.trucknews.com/business-management/dynamic-connections-buys-safe-transportation/1003213748/",
+  "first_seen": "2026-12-18"
  },
  {
   "date": "2026-04-23",
