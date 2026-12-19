@@ -31,6 +31,13 @@ CSS = """
 @media(max-width:860px){.h8t th:first-child,.h8t td:first-child{position:sticky;left:0;background:var(--bg);min-width:122px;max-width:122px;z-index:1}}
 .chart .zero{stroke:var(--ink);stroke-width:1.4}.vh{margin:34px 0 12px}
 .phone{display:none}
+.fleet{max-width:600px;margin:8px 0 4px}.fleet .zero{stroke:var(--ink);stroke-width:1.4}.fleet svg{width:100%;height:auto;display:block}
+.fleet rect.pv{fill:var(--s1)}.fleet rect.rl{fill:var(--s2)}.fleet rect.ap{opacity:.55;stroke:var(--s2);stroke-width:1.5;stroke-dasharray:5 4}
+.fleet .fb{opacity:.18}.fleet .fb.pv{fill:var(--s1)}.fleet .fb.rl{fill:var(--s2)}
+.fleet .fl{stroke-width:2.5}.fleet .fl.pv{stroke:var(--s1)}.fleet .fl.rl{stroke:var(--s2)}
+.fleet .fv{fill:#fff;font-size:15px;font-weight:700}.fleet .ft{fill:var(--ink);font-size:17px;font-weight:800}
+.fleet .fy{fill:var(--ink);font-size:15px;font-weight:600}.fleet .fk{fill:var(--ink);font-size:15px;font-weight:700}
+.fleet .fc{fill:var(--mute);font-size:15px;font-weight:600}.fleet .fk.pv,.fleet .fc.pv{fill:var(--s1)}.fleet .fk.rl,.fleet .fc.rl{fill:var(--s2)}
 .brk th{white-space:normal;vertical-align:bottom}@media(max-width:640px){.brk{min-width:640px}.brk td:first-child,.brk th:first-child{width:130px}}
 """
 
@@ -58,6 +65,34 @@ def growth_chart(caption, months, series, lo):
         m = m.replace(f'y="{ys[0]:.1f}">', f'y="{up:.1f}">')
     h = d + '<svg class="chart m"' + m
     return re.sub(r'<line class="grid"([^>]*/><text[^>]*>0%</text>)', r'<line class="grid zero"\1', h)
+
+
+def fleet_chart(K):
+    """Two stacked columns (private owners under railroads), joined by lines and faint bands so each owner's change reads as a trend.
+    The later railroad count is an upper bound ("under"), so that segment is faded with a dashed edge and the private figure says "about"."""
+    (p0, p1), (r0, r1), (t0, t1) = K["private"], K["rail"], K["total"]
+    top = max(t0, t1) * 1.12
+    y = lambda v: 290 - v / top * 240
+    bw, x0, x1 = 130, 30, 280
+    a, b = x0 + bw, x1  # inner edges the connectors run between
+    pc = lambda n, d: f"{(n / d - 1) * 100:+.0f}%".replace("-", "−")
+    seg = lambda x, lo, hi, cls: f'<rect class="{cls}" x="{x}" y="{y(hi):.1f}" width="{bw}" height="{y(lo) - y(hi):.1f}"/>'
+    val = lambda x, lo, hi, t: f'<text class="fv" x="{x + bw / 2}" y="{(y(lo) + y(hi)) / 2 + 6:.1f}" text-anchor="middle">{t}</text>'
+    s = (f'<polygon class="fb pv" points="{a},{y(0)} {a},{y(p0):.1f} {b},{y(p1):.1f} {b},{y(0)}"/>'
+         f'<polygon class="fb rl" points="{a},{y(p0):.1f} {a},{y(t0):.1f} {b},{y(t1):.1f} {b},{y(p1):.1f}"/>'
+         + seg(x0, 0, p0, "pv") + seg(x0, p0, t0, "rl") + seg(x1, 0, p1, "pv") + seg(x1, p1, t1, "rl ap")
+         + f'<line class="fl pv" x1="{a}" y1="{y(p0):.1f}" x2="{b}" y2="{y(p1):.1f}"/><line class="fl rl" x1="{a}" y1="{y(t0):.1f}" x2="{b}" y2="{y(t1):.1f}"/>'
+         + val(x0, 0, p0, f"{p0:,}") + val(x0, p0, t0, f"{r0:,}") + val(x1, 0, p1, f"about {p1:,}") + val(x1, p1, t1, f"under {r1:,}")
+         + f'<text class="ft" x="{x0 + bw / 2}" y="{y(t0) - 10:.1f}" text-anchor="middle">{t0:,}</text>'
+         + f'<text class="ft" x="{x1 + bw / 2}" y="{y(t1) - 10:.1f}" text-anchor="middle">{t1:,} <tspan class="fc">({pc(t1, t0)})</tspan></text>'
+         + f'<line class="zero" x1="{x0 - 16}" x2="{x1 + bw + 16}" y1="{y(0)}" y2="{y(0)}"/>'
+         + f'<text class="fy" x="{x0 + bw / 2}" y="{y(0) + 24}" text-anchor="middle">{e(K["periods"][0])}</text>'
+         + f'<text class="fy" x="{x1 + bw / 2}" y="{y(0) + 24}" text-anchor="middle">Mid-{K["periods"][1][-4:]}</text>'
+         + f'<text class="fk pv" x="{x1 + bw + 14}" y="{y(p1 / 2) - 4:.1f}">Private owners</text><text class="fc pv" x="{x1 + bw + 14}" y="{y(p1 / 2) + 16:.1f}">about {pc(p1, p0)}</text>'
+         + f'<text class="fk rl" x="{x1 + bw + 14}" y="{y((p1 + t1) / 2) - 4:.1f}">Railroads</text><text class="fc rl" x="{x1 + bw + 14}" y="{y((p1 + t1) / 2) + 16:.1f}">{"down" if r1 <= r0 else "up"}</text>')
+    lab = (f"Domestic container fleet, {K['periods'][0]}: {p0:,} private and {r0:,} railroad, {t0:,} in all. "
+           f"{K['periods'][1]}: about {p1:,} private and under {r1:,} railroad, {t1:,} in all.")
+    return f'<figure class="fleet"><svg viewBox="0 0 560 330" role="img" aria-label="{e(lab)}">{s}</svg></figure>'
 
 
 def spark8(v):
@@ -177,10 +212,7 @@ def build(out, cache=None):
         g = K["total"][1] / K["total"][0] - 1
         boxes = f"""<h3 class="vh">Domestic container fleet up {g * 100:.0f}% since 2019</h3>
 <p class="dek">Domestic 53-foot intermodal containers. Private owners, mainly intermodal marketing companies, added the growth; the railroads' own fleets shrank.</p>
-<div class="scroll"><table class="num"><thead><tr><th>Owner</th><th>{K["periods"][0]}</th><th>{K["periods"][1]}</th><th>Change</th></tr></thead><tbody>
-<tr><td>Private owners</td><td>{K["private"][0]:,}</td><td>about {K["private"][1]:,}</td><td>about +{(K["private"][1] / K["private"][0] - 1) * 100:.0f}%</td></tr>
-<tr><td>Railroads</td><td>{K["rail"][0]:,}</td><td>under {K["rail"][1]:,}</td><td>down</td></tr>
-<tr class="tot"><td>Total</td><td>{K["total"][0]:,}</td><td>{K["total"][1]:,}</td><td>{bt.pct(g)}</td></tr></tbody></table></div>
+{fleet_chart(K)}
 <p class="note">Source: {e(K["source"])}. Fleet counts change slowly, so we update this when a new count is available. The railroads' mid-2025 count is under {K["rail"][1]:,}, so the split between owners is approximate.</p>"""
     capacity = f"""<p class="head">More carriers entered than left in February, March and April 2026, after a net loss of about {round(-(yr("2023") + yr("2024") + yr("2025")), -3):,.0f} from 2023 through 2025.</p>
 {auth}
