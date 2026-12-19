@@ -219,6 +219,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}
 .brief p{margin:0;font-size:15px;flex:1 1 340px}.brief p b{font-weight:800}
 .brief .form{flex:0 1 400px;height:50px;overflow:hidden;position:relative}
 .brief .form iframe{position:absolute;left:0;top:50%;transform:translateY(-50%)}
+.brief.top{margin:18px 0 6px;padding:10px 16px}.brief.top p{font-size:15px}
 .note{font-size:14px;color:var(--mute);max-width:80ch}
 h3.sm{font-size:15px;margin:14px 0 4px}ul.src{font-size:14px;color:var(--mute);padding-left:18px;margin:0}ul.src li{margin:3px 0}
 footer{border-top:3px solid var(--ink);margin-top:44px;padding:16px 0 32px;font-size:14px;color:var(--mute)}footer p{margin:4px 0;max-width:80ch}footer .flinks{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0}footer .flinks a{color:var(--ink);font-weight:600;text-decoration:none}footer .flinks a:hover{text-decoration:underline}
@@ -381,6 +382,7 @@ def build_ports(p, out):
 <h1 class="t">U.S. container imports and exports</h1>
 <p class="dek">Loaded containers (TEUs) at the ten largest U.S. container ports. Port volumes through {mlabel(rm)}; {through}.</p>
 <p class="head">{md(c.get('headline', ''))}</p>
+<div class="brief top"><p><b>Get the full monthly port brief, free.</b> The 20-page brief and data workbook, emailed when it's out.</p><div class="form">{FORM}</div></div>
 {toc_html(c)}
 {stats_html(stats)}
 {vol}
@@ -440,6 +442,7 @@ def build_air(a, out):
 <h1 class="t">U.S. air cargo imports by gateway</h1>
 <p class="dek">Air imports entered with U.S. Customs at the ten largest gateways, in metric tons. Census data through {mlabel(rm)}; flown freight (BTS) through {mlabel(t1.get('rm', rm))}.</p>
 <p class="head">{md(c.get('headline', ''))}</p>
+<div class="brief top"><p><b>Get the full monthly air cargo brief, free.</b> The brief and data workbook, emailed when it's out.</p><div class="form">{FORM}</div></div>
 {toc_html(c)}
 {stats_html(stats)}
 {vol}
