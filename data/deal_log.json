@@ -32,6 +32,22 @@
   "first_seen": "2026-12-20"
  },
  {
+  "date": "2026-12-17",
+  "target": "Empire Freight Systems and J&L Trucking Service",
+  "buyer": "",
+  "seller": "",
+  "type": "Bankruptcy",
+  "mode": "tl",
+  "value": "",
+  "summary": "The Illinois and Pennsylvania carriers filed separate Chapter 11 cases in December; Empire won interim approval to keep a factoring arrangement with TBK Bank, which has a claim of more than $491,000 and liens on its trucks and trailers.",
+  "source": "Trucking Dive",
+  "url": "https://www.truckingdive.com/news/3-trucking-business-file-year-end-bankruptcies-in-california-illinois-and/877370/",
+  "pe": false,
+  "backfill": false,
+  "id": "https://www.truckingdive.com/news/3-trucking-business-file-year-end-bankruptcies-in-california-illinois-and/877370/",
+  "first_seen": "2026-12-20"
+ },
+ {
   "date": "2026-12-15",
   "target": "Trimble Transportation & Logistics (Transporeon, enterprise software, forestry and maps)",
   "buyer": "Advent International and Generation Investment Management (Transporeon, enterprise, forestry); Welsh, Carson, Anderson & Stowe (maps)",
