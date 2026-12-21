@@ -1,5 +1,37 @@
 [
  {
+  "date": "2026-12-18",
+  "target": "Hudson Tank Terminal",
+  "buyer": "P5 Infra, with Horizon Capital Holdings (lead equity investor) and Société Financière Bourgie",
+  "seller": "",
+  "type": "Buyout",
+  "mode": "port",
+  "value": "",
+  "summary": "P5 Infra and two family-office partners bought a bulk liquid storage and distribution terminal at Port Newark, with debt from affiliates of Antarctica Capital.",
+  "source": "Pulse 2.0",
+  "url": "https://pulse2.com/p5-infra-acquires-hudson-tank-terminal-a-port-newark-bulk-liquid-storage-provider/",
+  "pe": true,
+  "backfill": false,
+  "id": "https://pulse2.com/p5-infra-acquires-hudson-tank-terminal-a-port-newark-bulk-liquid-storage-provider/",
+  "first_seen": "2026-12-20"
+ },
+ {
+  "date": "2026-12-17",
+  "target": "PS Logistics",
+  "buyer": "",
+  "seller": "",
+  "type": "Credit",
+  "mode": "tl",
+  "value": "",
+  "summary": "Moody's raised its outlook on the flatbed carrier and its parent, Carriage Purchaser, to positive, citing stronger pricing and slightly better demand.",
+  "source": "FreightWaves via NewsBreak",
+  "url": "https://www.newsbreak.com/news/5078554560583-moody-s-lifts-ps-logistics-outlook-to-positive-on-flatbed-rate-strength",
+  "pe": true,
+  "backfill": false,
+  "id": "https://www.newsbreak.com/news/5078554560583-moody-s-lifts-ps-logistics-outlook-to-positive-on-flatbed-rate-strength",
+  "first_seen": "2026-12-20"
+ },
+ {
   "date": "2026-12-15",
   "target": "Trimble Transportation & Logistics (Transporeon, enterprise software, forestry and maps)",
   "buyer": "Advent International and Generation Investment Management (Transporeon, enterprise, forestry); Welsh, Carson, Anderson & Stowe (maps)",
@@ -190,6 +222,22 @@
   "backfill": true,
   "id": "https://dallasinnovates.com/lewisvilles-your-logistics-gets-cash-infusion-from-private-equity-firm/",
   "first_seen": "2026-12-15"
+ },
+ {
+  "date": "2026-12-01",
+  "target": "MyCartage",
+  "buyer": "CargoSprint (backed by Lone View Capital)",
+  "seller": "",
+  "type": "Add-on",
+  "mode": "tech",
+  "value": "",
+  "summary": "CargoSprint added a software platform that manages short-haul airport cartage for international air cargo, its third acquisition since Lone View invested in 2024.",
+  "source": "Dealroom",
+  "url": "https://dealroom.co/news/177593-cargosprint-buys-mycartage-to-close-air-cargo-s-last-mile-gap/",
+  "pe": true,
+  "backfill": false,
+  "id": "https://dealroom.co/news/177593-cargosprint-buys-mycartage-to-close-air-cargo-s-last-mile-gap/",
+  "first_seen": "2026-12-20"
  },
  {
   "date": "2026-11-30",
