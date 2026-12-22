@@ -44,7 +44,7 @@ def build(out, cache=None):
 <p class="note">* How to read these rows:</p><ul class="src">{li(L["stats"])}</ul>
 <div class="brief"><p><b>Get the Landed Freight weekly.</b> Every Monday: the freight stories that mattered, the deals behind them, and what to watch next. Free.</p><div class="form">{bt.FORM}</div></div>
 <h2 id="method">Sources and method</h2>
-<p class="note">Prices are Bureau of Labor Statistics producer price indexes for long-distance general-freight LTL and truckload, retrieved from FRED. They show direction, not dollars, and we have not separated out fuel surcharges. Operating ratio is 1 minus operating income divided by revenue, calculated from each company's earnings release. Shipments, weight and yield use each company's own definitions, so compare trends, not levels.</p>
+<p class="note">Prices are Bureau of Labor Statistics producer price indexes for long-distance general-freight LTL and truckload, retrieved from FRED. They show direction, not dollars. The LTL index includes fuel surcharges, so part of its rise can reflect diesel prices; we have not separated fuel out of either index. Operating ratio is 1 minus operating income divided by revenue, calculated from each company's earnings release. Shipments, weight and yield use each company's own definitions, so compare trends, not levels.</p>
 """
     page = bt.page("LTL Tracker", "ltl", "LTL prices, operating ratios, shipments, tonnage and yield for the major public carriers.", body)
     page = page.replace("</style></head>", tr.CSS + "</style></head>", 1).replace("</body>", tr.H8JS + "</body>", 1)
