@@ -23,6 +23,7 @@ SKIP_EXHIBITS = {"next", "checks"}
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
           "September", "October", "November", "December"]
 FORM = '<script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="413a8439-6584-4d7b-87b8-288c96a850b9"></script>'
+MX_FORM = '<div class="brief"><p><b>Following the shift to Mexico?</b> Get the free Landed Freight weekly: cross-border, ports and the deals behind them every Monday, plus the monthly port brief.</p><div class="form">' + FORM + '</div></div>'
 LOGO = ('<svg viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" rx="4" fill="#0d7680"/>'
         '<rect x="11" y="17" width="38" height="19" fill="#fff"/><g stroke="#0d7680" stroke-width="2.4">'
         '<line x1="18.5" y1="20" x2="18.5" y2="33"/><line x1="26" y1="20" x2="26" y2="33"/>'
@@ -117,7 +118,7 @@ def glance(title, rows):
             f'<th>What happened</th><th>Our read</th></tr></thead><tbody>{trs}</tbody></table></div></div>')
 
 
-def trends_html(trends, exhibits):
+def trends_html(trends, exhibits, after=None):
     out, cur = [], None
     for t in trends:
         if t.get("exhibit") in SKIP_EXHIBITS or not ok(t.get("title", "")):
@@ -131,6 +132,8 @@ def trends_html(trends, exhibits):
         take = f'<p class="take">{md(t["takeaway"])}</p>' if t.get("takeaway") and ok(t["takeaway"]) else ""
         lis = "".join(f"<li>{md(p)}</li>" for p in pts)
         out.append(f'<section class="trend"><h3>{md(t["title"])}</h3>{take}<ul>{lis}</ul>{exhibits.get(t.get("exhibit"), "")}</section>')
+        if after and t.get("exhibit") in after:
+            out.append(after[t["exhibit"]])
     return "".join(out)
 
 
@@ -217,8 +220,8 @@ table{width:100%;border-collapse:collapse;font-size:15px}
 .card ul{padding-left:18px;margin:0}.card li{margin:6px 0;font-size:15px}.card li span{color:var(--mute)}
 .brief{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;margin:40px 0 0;padding:16px 18px;background:var(--card);border-left:5px solid var(--teal)}
 .brief p{margin:0;font-size:15px;flex:1 1 340px}.brief p b{font-weight:800}
-.brief .form{flex:0 1 400px;height:50px;overflow:hidden;position:relative}
-.brief .form iframe{position:absolute;left:0;top:50%;transform:translateY(-50%)}
+.brief .form{flex:0 1 400px;min-height:50px;position:relative}
+.brief .form iframe{display:block;max-width:100%}
 .brief.top{margin:18px 0 6px;padding:10px 16px}.brief.top p{font-size:15px}
 .note{font-size:14px;color:var(--mute);max-width:80ch}
 h3.sm{font-size:15px;margin:14px 0 4px}ul.src{font-size:14px;color:var(--mute);padding-left:18px;margin:0}ul.src li{margin:3px 0}
@@ -382,16 +385,16 @@ def build_ports(p, out):
 <h1 class="t">U.S. container imports and exports</h1>
 <p class="dek">Loaded containers (TEUs) at the ten largest U.S. container ports. Port volumes through {mlabel(rm)}; {through}.</p>
 <p class="head">{md(c.get('headline', ''))}</p>
-<div class="brief top"><p><b>Get the full monthly port brief, free.</b> The 20-page brief and data workbook, emailed when it's out.</p><div class="form">{FORM}</div></div>
+<div class="brief top"><p><b>Get the free weekly, plus the monthly port brief.</b> U.S. freight by mode and the deals behind it every Monday, and the 20-page port brief when it's out.</p><div class="form">{FORM}</div></div>
 {toc_html(c)}
 {stats_html(stats)}
 {vol}
 {glance("What's driving imports", c.get('drivers_rows', []))}
 {glance("What's steering them", c.get('where_rows', []))}
-{trends_html(c.get('trends', []), exhibits)}
+{trends_html(c.get('trends', []), exhibits, {"mexico": MX_FORM})}
 {watch_html(c.get('watch', []))}
 {sowhat_html(c.get('so_what', []))}
-<div class="brief"><p><b>Get the full monthly port brief.</b> The 20-page brief and data workbook go deeper on demand, sourcing, inland routing, Mexico and freight cost. Sign up and we'll send it when it's out.</p><div class="form">{FORM}</div></div>
+<div class="brief"><p><b>Get the free weekly, plus the monthly port brief.</b> U.S. freight by mode and the deals behind it every Monday. The 20-page port brief and data workbook go deeper on demand, sourcing, inland routing, Mexico and freight cost.</p><div class="form">{FORM}</div></div>
 {sources_html(c, "Container counts come from each port authority's monthly release (loaded TEUs; Northwest Seaport Alliance for Seattle/Tacoma). Trade by commodity and origin, duties and freight charges come from U.S. Census Bureau international trade data; retail sales, inventories and housing from Census via FRED; Mexico truck and rail crossings from the Bureau of Transportation Statistics; forecasts from the National Retail Federation's Global Port Tracker. Freight cost per container is our own figure: Census containerized import charges per kilogram in each port's customs district, applied to the container weight unloaded at the port, divided by loaded import TEUs. It is a realized blend of contract and spot prices, not a market quote.")}
 """
     os.makedirs(os.path.join(out, "ports"), exist_ok=True)
