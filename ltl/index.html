@@ -64,6 +64,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}
 .brief p{margin:0;font-size:15px;flex:1 1 340px}.brief p b{font-weight:800}
 .brief .form{flex:0 1 400px;height:50px;overflow:hidden;position:relative}
 .brief .form iframe{position:absolute;left:0;top:50%;transform:translateY(-50%)}
+.brief.top{margin:18px 0 6px;padding:10px 16px}.brief.top p{font-size:15px}
 .note{font-size:14px;color:var(--mute);max-width:80ch}
 h3.sm{font-size:15px;margin:14px 0 4px}ul.src{font-size:14px;color:var(--mute);padding-left:18px;margin:0}ul.src li{margin:3px 0}
 footer{border-top:3px solid var(--ink);margin-top:44px;padding:16px 0 32px;font-size:14px;color:var(--mute)}footer p{margin:4px 0;max-width:80ch}footer .flinks{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0}footer .flinks a{color:var(--ink);font-weight:600;text-decoration:none}footer .flinks a:hover{text-decoration:underline}
@@ -86,6 +87,13 @@ footer{border-top:3px solid var(--ink);margin-top:44px;padding:16px 0 32px;font-
 @media(max-width:860px){.h8t th:first-child,.h8t td:first-child{position:sticky;left:0;background:var(--bg);min-width:122px;max-width:122px;z-index:1}}
 .chart .zero{stroke:var(--ink);stroke-width:1.4}.vh{margin:34px 0 12px}
 .phone{display:none}
+.fleet{max-width:600px;margin:8px 0 4px}.fleet .zero{stroke:var(--ink);stroke-width:1.4}.fleet svg{width:100%;height:auto;display:block}
+.fleet rect.pv{fill:var(--s1)}.fleet rect.rl{fill:var(--s2)}.fleet rect.ap{opacity:.55;stroke:var(--s2);stroke-width:1.5;stroke-dasharray:5 4}
+.fleet .fb{opacity:.18}.fleet .fb.pv{fill:var(--s1)}.fleet .fb.rl{fill:var(--s2)}
+.fleet .fl{stroke-width:2.5}.fleet .fl.pv{stroke:var(--s1)}.fleet .fl.rl{stroke:var(--s2)}
+.fleet .fv{fill:#fff;font-size:15px;font-weight:700}.fleet .ft{fill:var(--ink);font-size:17px;font-weight:800}
+.fleet .fy{fill:var(--ink);font-size:15px;font-weight:600}.fleet .fk{fill:var(--ink);font-size:15px;font-weight:700}
+.fleet .fc{fill:var(--mute);font-size:15px;font-weight:600}.fleet .fk.pv,.fleet .fc.pv{fill:var(--s1)}.fleet .fk.rl,.fleet .fc.rl{fill:var(--s2)}
 .brk th{white-space:normal;vertical-align:bottom}@media(max-width:640px){.brk{min-width:640px}.brk td:first-child,.brk th:first-child{width:130px}}
 </style></head>
 <body>
