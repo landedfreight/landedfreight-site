@@ -99,6 +99,26 @@ header{padding:10px 0 0}
 <section class="wrap" aria-label="Market indicators"><div class="ind" id="ind"></div></section>
 
 <style>
+.cotw{max-width:1240px;margin:0 auto;padding:22px 20px 0}
+.cotw .in{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:18px 28px;align-items:center;padding-bottom:22px;border-bottom:1px solid var(--rule)}
+.cotw img{width:100%;height:auto;display:block;border:1px solid var(--rule)}
+.cotw .k{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--teal)}
+.cotw h2{font-size:clamp(22px,2.4vw,30px);font-weight:800;letter-spacing:-.01em;margin:4px 0 8px}
+.cotw p{margin:0 0 10px;font-size:16px;max-width:60ch}
+.cotw a.go{font-weight:700;color:var(--teal);text-decoration:none}.cotw a.go:hover{text-decoration:underline}
+@media(max-width:760px){.cotw .in{grid-template-columns:minmax(0,1fr)}.cotw a:first-child{max-width:420px}}
+</style>
+<!--COTW--><section class="cotw" aria-labelledby="cotw-h"><div class="in">
+  <a href="ports/"><img src="charts/chart-of-the-week.png?v=2026-12-22" width="1200" height="1200" alt="Line chart of U.S. imports from Mexico and China, 12-month totals, 2019 to September 2026: Mexico rises to $617 billion and China falls to $281 billion, with Mexico passing China in mid-2023."></a>
+  <div>
+    <div class="k">Chart of the week</div>
+    <h2 id="cotw-h">Mexico&#x27;s growth is in value, not volume</h2>
+    <p>Imports from Mexico rose 17% to $617 billion over the 12 months to September, more than twice the $281 billion from China. But the trucks aren&#x27;t multiplying: the value of imports crossing by land is up 21%, while truck crossings are flat.</p>
+    <a class="go" href="ports/">Mexico, ports and trade data on the Port Volume Tracker →</a>
+  </div>
+</div></section><!--/COTW-->
+
+<style>
 main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:32px;padding:22px 20px 40px;max-width:1240px;margin:0 auto}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
 .tabs{display:flex;gap:6px;padding-bottom:12px;border-bottom:1px solid var(--rule)}
@@ -113,6 +133,11 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:32px;p
 .meta{font-size:13px;color:var(--mute);margin:3px 0}
 .tk{display:inline-block;font-size:12px;font-weight:600;padding:0 6px;border:1px solid currentColor;border-radius:3px;margin-right:6px;color:var(--teal)}
 .item p{margin:2px 0 0;font-size:16px}
+.item.c{padding:9px 0}.item.c h3{font-size:17px}
+.item .row{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.sm{flex:none;min-width:44px;min-height:32px;margin-top:-2px;font:600 13px "Libre Franklin",sans-serif;color:var(--teal);background:transparent;border:1px solid var(--rule);border-radius:16px;cursor:pointer;padding:0 10px}
+.sm:hover{border-color:var(--teal)}.sm:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.more{display:inline-block;margin:8px 0 0;font:600 14px "Libre Franklin",sans-serif;color:var(--teal);background:none;border:0;padding:0;cursor:pointer;min-height:32px}.more:hover{text-decoration:underline}
 .mlink{display:inline-block;margin-top:4px;font-size:14px;font-weight:600;color:var(--teal);text-decoration:none}.mlink:hover{text-decoration:underline}
 .mode h2 .mlink.h{float:right;margin-top:8px;font-size:14px}
 </style>
@@ -303,13 +328,19 @@ const tabs=document.getElementById("tabs"),feed=document.getElementById("feed");
 const all=[["all","All modes"],...MODES];
 tabs.innerHTML=all.map(([k,l])=>`<button id="t-${k}" data-k="${k}">${esc(l)}<i>${k==="all"?N.length:N.filter(n=>n[0]===k).length}</i></button>`).join("");
 const MACRO={demand:"Demand",inventories:"Inventory",housing:"Housing",activity:"Freight activity",prices:"Freight price",trade:"Trade and tariff"};
-const item=n=>`<div class="item"><h3><a href="${esc(n[4])}" target="_blank" rel="noopener">${esc(n[1])}</a></h3><div class="meta">${n[6]?`<span class="tk">${esc(n[6])}</span>`:""}${esc(n[2])} · ${esc(n[3])}</div><p>${esc(n[5])}</p>${n[7]&&MACRO[n[7]]?`<a class="mlink" href="macro/#${esc(n[7])}">${esc(MACRO[n[7]])} charts on Macro</a>`:""}</div>`;
+let sid=0;
+const item=(n,c)=>{const id="s"+(++sid);const h=`<h3><a href="${esc(n[4])}" target="_blank" rel="noopener">${esc(n[1])}</a></h3>`;const ml=n[7]&&MACRO[n[7]]?`<a class="mlink" href="macro/#${esc(n[7])}">${esc(MACRO[n[7]])} charts on Macro</a>`:"";const meta=`<div class="meta">${n[6]?`<span class="tk">${esc(n[6])}</span>`:""}${esc(n[2])} · ${esc(n[3])}</div>`;
+  return c?`<div class="item c"><div class="row">${h}<button class="sm" type="button" aria-expanded="false" aria-controls="${id}">More</button></div>${meta}<div id="${id}" hidden><p>${esc(n[5])}</p>${ml}</div></div>`
+          :`<div class="item">${h}${meta}<p>${esc(n[5])}</p>${ml}</div>`};
 function show(k){
   if(!all.some(a=>a[0]===k))k="all";
   tabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));
   const ms=k==="all"?MODES:MODES.filter(m=>m[0]===k);
-  feed.innerHTML=ms.map(([mk,ml])=>`<section class="mode"><h2>${esc(ml)}${mk==="econ"?`<a class="mlink h" href="macro/">All charts on Macro</a>`:""}</h2>${N.filter(n=>n[0]===mk).map(item).join("")}</section>`).join("");
+  const c=k==="all";
+  feed.innerHTML=ms.map(([mk,ml])=>{const its=N.filter(n=>n[0]===mk);return `<section class="mode"><h2>${esc(ml)}${mk==="econ"?`<a class="mlink h" href="macro/">All charts on Macro</a>`:""}</h2>${its.map(n=>item(n,c)).join("")}${c&&its.length?`<button class="more" type="button" data-k="${mk}">Read all ${its.length} ${esc(ml)} stories with summaries →</button>`:""}</section>`}).join("");
 }
+feed.addEventListener("click",e=>{const s=e.target.closest(".sm");if(s){const p=document.getElementById(s.getAttribute("aria-controls"));const o=p.hidden;p.hidden=!o;s.setAttribute("aria-expanded",o);s.textContent=o?"Less":"More";return}
+  const m=e.target.closest(".more");if(m){const k=m.dataset.k;try{history.replaceState(null,"","#"+k)}catch(_){}show(k);tabs.scrollIntoView({block:"start"})}});
 tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.k;try{history.replaceState(null,"",k==="all"?location.pathname:"#"+k)}catch(_){}show(k)});
 window.addEventListener("hashchange",()=>{const k=location.hash.slice(1);if(!all.some(x=>x[0]===k))return;show(k);document.getElementById("tabs").scrollIntoView({block:"start"})});
 show(location.hash.slice(1)||"all");

@@ -24,8 +24,28 @@ def unwrap(s):
     return s
 
 
+def chart_of_week(s, site):
+    """Fill the <!--COTW-->...<!--/COTW--> block from data/chart_of_week.json
+    (the week's LinkedIn chart, put on the site once the editor approves it)."""
+    f = os.path.join(site, "data", "chart_of_week.json")
+    if "<!--COTW-->" not in s or not os.path.exists(f):
+        return s
+    import html
+    d = json.load(open(f, encoding="utf-8"))
+    e = lambda k: html.escape(d[k], quote=True)
+    block = (f'<section class="cotw" aria-labelledby="cotw-h"><div class="in">\n'
+             f'  <a href="{e("link")}"><img src="{e("img")}?v={e("date")}" width="1200" height="1200" alt="{e("alt")}"></a>\n'
+             f'  <div>\n    <div class="k">Chart of the week</div>\n'
+             f'    <h2 id="cotw-h">{e("headline")}</h2>\n    <p>{e("text")}</p>\n'
+             f'    <a class="go" href="{e("link")}">{e("link_text")}</a>\n  </div>\n</div></section>')
+    a = s.index("<!--COTW-->") + len("<!--COTW-->")
+    b = s.index("<!--/COTW-->", a)
+    return s[:a] + block + s[b:]
+
+
 def build(src, dst):
     s = unwrap(open(src, encoding="utf-8").read())
+    s = chart_of_week(s, os.path.dirname(os.path.abspath(dst)))
     start = s.index("const D=[\n") + len("const D=[\n")
     end = s.index("\n];", start)
     kept, dropped = [], []
