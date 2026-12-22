@@ -1,4 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -63,8 +62,8 @@ header{padding:10px 0 0}
 .signup{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 28px;margin:14px 0 4px;padding:10px 18px;background:var(--card);border-left:5px solid var(--teal)}
 .signup p{margin:0;font-size:15px;max-width:62ch}
 .signup p b{font-weight:800}
-.signup .form{flex:0 1 420px;height:50px;overflow:hidden;position:relative}
-.signup .form iframe{position:absolute;left:0;top:50%;transform:translateY(-50%)}
+.signup .form{flex:0 1 420px;min-height:50px;position:relative}
+.signup .form iframe{display:block;max-width:100%}
 </style>
 <header><div class="wrap">
   <div class="mast hd">
@@ -74,7 +73,7 @@ header{padding:10px 0 0}
     </a>
     <div class="navs"><nav class="sitenav" aria-label="Site"><a href="./" aria-current="page">Home</a><a href="deals/">Deals</a><a href="https://landedfreight.beehiiv.com/">Newsletter</a><a href="about/">About</a></nav>
     <nav class="trk" aria-label="Trackers"><span class="ng"><b>International</b><a href="ports/">Ports</a><a href="air/">Air</a></span><span class="ng"><b>Domestic</b><a href="truckload/">Truckload &amp; intermodal</a><a href="ltl/">LTL</a></span><span class="ng"><b>Economy</b><a href="macro/">Macro</a></span></nav></div>
-    <p class="tag">The week in U.S. freight, by mode. <b>Plus the deals, financings and restructurings behind it.</b></p>
+    <p class="tag">U.S. freight, <b>and the deals behind it.</b></p>
   </div>
   <div class="dbl"></div>
   <div class="dateline">
@@ -82,7 +81,7 @@ header{padding:10px 0 0}
     <nav class="jump" aria-label="Jump to a mode"><b>Jump to:</b><a href="#ocean">Ocean</a><a href="#port">Ports</a><a href="#air">Air</a><a href="#tl">Truckload</a><a href="#ltl">LTL &amp; parcel</a><a href="#rail">Intermodal</a><a href="#wh">Warehousing</a><a href="#xb">Cross-border</a><a href="#econ">Economy</a><a class="cd" href="#deals-panel">Deals</a></nav>
   </div>
   <div class="signup" id="signup">
-    <p><b>Get the Landed Freight weekly.</b> Every Monday: the freight stories that mattered, the deals behind them, and what to watch next. Free.</p>
+    <p><b>Get the Landed Freight weekly.</b> Every Monday: trucking, ports, air and rail, plus the industry's financings and restructurings, and charts built from our own data. Free.</p>
     <div class="form"><script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="413a8439-6584-4d7b-87b8-288c96a850b9"></script></div>
   </div>
 </div></header>
@@ -320,5 +319,3 @@ if(MODES.some(m=>m[0]===location.hash.slice(1))&&matchMedia("(max-width:900px)")
 <script data-goatcounter="https://landedfreight.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
-
-</body></html>
