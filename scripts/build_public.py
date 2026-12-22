@@ -13,8 +13,19 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 
+def unwrap(s):
+    """Drop the viewer shell a raw artifact read can add around the page
+    (an extra <!doctype html><html><head>...<body> before the real
+    <!DOCTYPE html>, and a trailing </body></html> after it)."""
+    i = s.find("<!DOCTYPE html>")
+    if i > 0:
+        j = s.find("</html>", i)
+        s = s[i:j + len("</html>")] + "\n" if j > 0 else s[i:]
+    return s
+
+
 def build(src, dst):
-    s = open(src, encoding="utf-8").read()
+    s = unwrap(open(src, encoding="utf-8").read())
     start = s.index("const D=[\n") + len("const D=[\n")
     end = s.index("\n];", start)
     kept, dropped = [], []
