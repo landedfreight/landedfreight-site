@@ -256,6 +256,22 @@
   "first_seen": "2026-12-20"
  },
  {
+  "date": "2026-12-01",
+  "target": "Augment",
+  "buyer": "Generation Investment Management (lead investor), with Redpoint Ventures, 8VC, Shopify Ventures, Autotech Ventures and Socium Ventures",
+  "seller": "",
+  "type": "Growth investment",
+  "mode": "tech",
+  "value": "$100M",
+  "summary": "San Francisco freight-tech company Augment, which sells an AI agent that quotes, books and tracks loads for brokers and shippers, raised a $100M Series B, bringing total funding to about $210M.",
+  "source": "CompaniesHistory.com",
+  "url": "https://www.companieshistory.com/augment-raises-100-million-series-b-to-expand-ai-agents-across-freight-logistics",
+  "pe": false,
+  "backfill": false,
+  "id": "https://www.companieshistory.com/augment-raises-100-million-series-b-to-expand-ai-agents-across-freight-logistics",
+  "first_seen": "2026-12-22"
+ },
+ {
   "date": "2026-11-30",
   "target": "Powerfleet",
   "buyer": "Morgan Stanley Senior Funding and Rand Merchant Bank (agents), with other lenders",
