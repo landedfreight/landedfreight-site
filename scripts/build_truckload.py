@@ -69,7 +69,7 @@ def growth_chart(caption, months, series, lo):
 
 def fleet_chart(K):
     """Two stacked columns (private owners under railroads), joined by lines and faint bands so each owner's change reads as a trend.
-    The later railroad count is an upper bound ("under"), so that segment is faded with a dashed edge and the private figure says "about"."""
+    The later railroad count is an upper bound ("under"), so that segment is faded with a dashed edge and the private figure and the later total are rounded to the nearest 100 with "~"."""
     (p0, p1), (r0, r1), (t0, t1) = K["private"], K["rail"], K["total"]
     top = max(t0, t1) * 1.12
     y = lambda v: 290 - v / top * 240
@@ -82,16 +82,16 @@ def fleet_chart(K):
          f'<polygon class="fb rl" points="{a},{y(p0):.1f} {a},{y(t0):.1f} {b},{y(t1):.1f} {b},{y(p1):.1f}"/>'
          + seg(x0, 0, p0, "pv") + seg(x0, p0, t0, "rl") + seg(x1, 0, p1, "pv") + seg(x1, p1, t1, "rl ap")
          + f'<line class="fl pv" x1="{a}" y1="{y(p0):.1f}" x2="{b}" y2="{y(p1):.1f}"/><line class="fl rl" x1="{a}" y1="{y(t0):.1f}" x2="{b}" y2="{y(t1):.1f}"/>'
-         + val(x0, 0, p0, f"{p0:,}") + val(x0, p0, t0, f"{r0:,}") + val(x1, 0, p1, f"about {p1:,}") + val(x1, p1, t1, f"under {r1:,}")
+         + val(x0, 0, p0, f"{p0:,}") + val(x0, p0, t0, f"{r0:,}") + val(x1, 0, p1, f"~{round(p1, -2):,}") + val(x1, p1, t1, f"under {r1:,}")
          + f'<text class="ft" x="{x0 + bw / 2}" y="{y(t0) - 10:.1f}" text-anchor="middle">{t0:,}</text>'
-         + f'<text class="ft" x="{x1 + bw / 2}" y="{y(t1) - 10:.1f}" text-anchor="middle">{t1:,} <tspan class="fc">({pc(t1, t0)})</tspan></text>'
+         + f'<text class="ft" x="{x1 + bw / 2}" y="{y(t1) - 10:.1f}" text-anchor="middle">~{round(t1, -2):,} <tspan class="fc">({pc(t1, t0)})</tspan></text>'
          + f'<line class="zero" x1="{x0 - 16}" x2="{x1 + bw + 16}" y1="{y(0)}" y2="{y(0)}"/>'
          + f'<text class="fy" x="{x0 + bw / 2}" y="{y(0) + 24}" text-anchor="middle">{e(K["periods"][0])}</text>'
          + f'<text class="fy" x="{x1 + bw / 2}" y="{y(0) + 24}" text-anchor="middle">Mid-{K["periods"][1][-4:]}</text>'
          + f'<text class="fk pv" x="{x1 + bw + 14}" y="{y(p1 / 2) - 4:.1f}">Private owners</text><text class="fc pv" x="{x1 + bw + 14}" y="{y(p1 / 2) + 16:.1f}">about {pc(p1, p0)}</text>'
          + f'<text class="fk rl" x="{x1 + bw + 14}" y="{y((p1 + t1) / 2) - 4:.1f}">Railroads</text><text class="fc rl" x="{x1 + bw + 14}" y="{y((p1 + t1) / 2) + 16:.1f}">{"down" if r1 <= r0 else "up"}</text>')
     lab = (f"Domestic container fleet, {K['periods'][0]}: {p0:,} private and {r0:,} railroad, {t0:,} in all. "
-           f"{K['periods'][1]}: about {p1:,} private and under {r1:,} railroad, {t1:,} in all.")
+           f"{K['periods'][1]}: about {round(p1, -2):,} private and under {r1:,} railroad, about {round(t1, -2):,} in all.")
     return f'<figure class="fleet"><svg viewBox="0 0 560 330" role="img" aria-label="{e(lab)}">{s}</svg></figure>'
 
 
