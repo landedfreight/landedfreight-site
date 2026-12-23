@@ -1,5 +1,37 @@
 [
  {
+  "date": "2026-12-22",
+  "target": "UniUni",
+  "buyer": "FTI Consulting Canada (court-appointed receiver), on the petition of lender Royal Bank of Canada",
+  "seller": "",
+  "type": "Restructuring",
+  "mode": "parcel",
+  "value": "",
+  "summary": "A British Columbia court put last-mile parcel carrier UniUni, which earns most of its revenue in the U.S., into receivership after RBC said it missed a loan repayment, and a planned takeover of the loans by rival Gofo fell through.",
+  "source": "Supply Chain Dive",
+  "url": "https://www.supplychaindive.com/news/uniuni-placed-in-receivership-as-brands-3pls-navigate-us-pickup-halt/886561/",
+  "pe": false,
+  "backfill": false,
+  "id": "https://www.supplychaindive.com/news/uniuni-placed-in-receivership-as-brands-3pls-navigate-us-pickup-halt/886561/",
+  "first_seen": "2026-12-23"
+ },
+ {
+  "date": "2026-12-22",
+  "target": "Heniff Transportation Systems",
+  "buyer": "Davidson Kempner Capital Management, alongside existing owner Olympus Partners",
+  "seller": "",
+  "type": "Recap",
+  "mode": "tl",
+  "value": "",
+  "summary": "Davidson Kempner made an undisclosed strategic investment in Heniff as part of a recapitalization that refinanced the bulk carrier's balance sheet, with Olympus Partners, its owner since 2019, staying in.",
+  "source": "PR Newswire via Yahoo Finance",
+  "url": "https://finance.yahoo.com/small-business/articles/davidson-kempner-announces-strategic-investment-140000846.html",
+  "pe": true,
+  "backfill": false,
+  "id": "https://finance.yahoo.com/small-business/articles/davidson-kempner-announces-strategic-investment-140000846.html",
+  "first_seen": "2026-12-23"
+ },
+ {
   "date": "2026-12-18",
   "target": "Hudson Tank Terminal",
   "buyer": "P5 Infra, with Horizon Capital Holdings (lead equity investor) and Société Financière Bourgie",
