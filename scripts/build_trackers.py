@@ -118,8 +118,11 @@ def glance(title, rows):
             f'<th>What happened</th><th>Our read</th></tr></thead><tbody>{trs}</tbody></table></div></div>')
 
 
+RESERVED_IDS = {"drivers", "where", "cost", "outcome", "sowhat", "watch", "tip", "next", "checks", "none", "top"}
+
+
 def trends_html(trends, exhibits, after=None):
-    out, cur = [], None
+    out, cur, used = [], None, set()
     for t in trends:
         if t.get("exhibit") in SKIP_EXHIBITS or not ok(t.get("title", "")):
             continue
@@ -131,7 +134,10 @@ def trends_html(trends, exhibits, after=None):
             out.append(f'<h2 id="{cur}">{html.escape(SECTION_NAMES.get(cur, cur.title()))}</h2>')
         take = f'<p class="take">{md(t["takeaway"])}</p>' if t.get("takeaway") and ok(t["takeaway"]) else ""
         lis = "".join(f"<li>{md(p)}</li>" for p in pts)
-        out.append(f'<section class="trend"><h3>{md(t["title"])}</h3>{take}<ul>{lis}</ul>{exhibits.get(t.get("exhibit"), "")}</section>')
+        ex = t.get("exhibit") or ""
+        sid = f' id="{ex}"' if ex and ex not in RESERVED_IDS and ex not in used and re.fullmatch(r"[a-z0-9-]+", ex) else ""
+        used.add(ex)
+        out.append(f'<section class="trend"{sid}><h3>{md(t["title"])}</h3>{take}<ul>{lis}</ul>{exhibits.get(t.get("exhibit"), "")}</section>')
         if after and t.get("exhibit") in after:
             out.append(after[t["exhibit"]])
     return "".join(out)
