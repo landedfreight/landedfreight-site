@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:freightwaves.com)",
+      "WebFetch(domain:www.freightwaves.com)",
+      "WebFetch(domain:gcaptain.com)",
+      "WebFetch(domain:www.gcaptain.com)",
+      "WebFetch(domain:theloadstar.com)",
+      "WebFetch(domain:www.theloadstar.com)",
+      "WebFetch(domain:ttnews.com)",
+      "WebFetch(domain:www.ttnews.com)",
+      "WebFetch(domain:truckingdive.com)",
+      "WebFetch(domain:www.truckingdive.com)",
+      "WebFetch(domain:supplychaindive.com)",
+      "WebFetch(domain:www.supplychaindive.com)",
+      "WebFetch(domain:dcvelocity.com)",
+      "WebFetch(domain:www.dcvelocity.com)",
+      "WebFetch(domain:railwayage.com)",
+      "WebFetch(domain:www.railwayage.com)",
+      "WebFetch(domain:bluejay-advisors.com)",
+      "WebFetch(domain:www.bluejay-advisors.com)",
+      "WebFetch(domain:g2capitaladvisors.com)",
+      "WebFetch(domain:www.g2capitaladvisors.com)",
+      "WebFetch(domain:logisyn.com)",
+      "WebFetch(domain:www.logisyn.com)",
+      "WebFetch(domain:republicpartners.com)",
+      "WebFetch(domain:www.republicpartners.com)",
+      "WebFetch(domain:stifelinstitutional.com)",
+      "WebFetch(domain:www.stifelinstitutional.com)"
+    ]
+  }
+}
