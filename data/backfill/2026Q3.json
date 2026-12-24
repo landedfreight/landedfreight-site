@@ -14,6 +14,20 @@
   "backfill": true
  },
  {
+  "date": "2026-07-02",
+  "target": "QuickBox Fulfillment and Motivational Fulfillment and Logistics Services",
+  "buyer": "QuickBox Fulfillment and Motivational Fulfillment (merger of equals)",
+  "seller": "",
+  "type": "Merger",
+  "mode": "wh",
+  "value": "",
+  "summary": "Two U.S. e-commerce fulfillment 3PLs agreed to merge into one multichannel operator with about 3.1 million square feet across seven regions.",
+  "source": "PR Newswire",
+  "url": "https://www.prnewswire.com/news-releases/quickbox-fulfillment-and-motivational-fulfillment-announce-strategic-merger-302817140.html",
+  "pe": false,
+  "backfill": true
+ },
+ {
   "date": "2026-07-03",
   "target": "Palmer Logistics",
   "buyer": "H.Essers",
@@ -52,6 +66,20 @@
   "summary": "The AI fleet safety platform and the connected dashcam company agreed to combine under Nexar's CEO, with Nauto's Stefan Heck chairing the board.",
   "source": "CCJ",
   "url": "https://www.ccjdigital.com/business/mergers-acquisitions/article/15829461/fleet-safety-tech-merger-nauto-nexar-unite",
+  "pe": false,
+  "backfill": true
+ },
+ {
+  "date": "2026-07-20",
+  "target": "TrueNorth",
+  "buyer": "BasicBlock",
+  "seller": "",
+  "type": "Strategic acquisition",
+  "mode": "tech",
+  "value": "",
+  "summary": "The Nebraska freight factoring firm bought the Austin startup behind an AI dispatcher and free load board for owner-operators, pushing it beyond financing.",
+  "source": "FreightWaves",
+  "url": "https://www.freightwaves.com/news/basicblock-acquires-truenorth-expands-beyond-finance",
   "pe": false,
   "backfill": true
  },
@@ -122,6 +150,20 @@
   "summary": "The freight-focused AI agent startup raised a Series C at a $1.2B post-money valuation.",
   "source": "FreightWaves",
   "url": "https://www.freightwaves.com/news/happyrobot-series-c-freighttech-unicorn",
+  "pe": false,
+  "backfill": true
+ },
+ {
+  "date": "2026-08-05",
+  "target": "Two Omni Logistics business units",
+  "buyer": "Undisclosed buyers",
+  "seller": "Forward Air",
+  "type": "Strategic acquisition",
+  "mode": "multi",
+  "value": "$27M",
+  "summary": "Forward Air said it sold two unnamed Omni Logistics units for about $27M combined, with the sales closing in Q2 and July.",
+  "source": "Trucking Dive",
+  "url": "https://www.truckingdive.com/news/forward-air-sells-2-business-units-posts-201m-operating-loss/827162/",
   "pe": false,
   "backfill": true
  },
@@ -210,6 +252,20 @@
   "backfill": true
  },
  {
+  "date": "2026-08-13",
+  "target": "Fisher Shipping",
+  "buyer": "Acertus",
+  "seller": "",
+  "type": "Strategic acquisition",
+  "mode": "tl",
+  "value": "",
+  "summary": "The Kansas finished-vehicle logistics company bought the Massachusetts auto shipper, which keeps its brand, with its CEO taking equity in Acertus.",
+  "source": "FreightWaves",
+  "url": "https://www.freightwaves.com/news/acertus-expands-with-fisher-shipping-acquisition",
+  "pe": false,
+  "backfill": true
+ },
+ {
   "date": "2026-08-20",
   "target": "XPO",
   "buyer": "",
@@ -234,6 +290,20 @@
   "summary": "RoadOne enlarged its Port of Charleston operation with a local drayage and intermodal carrier, adding 15 drivers.",
   "source": "FreightWaves",
   "url": "https://www.freightwaves.com/news/roadone-expands-port-of-charleston-operations-with-acquisition",
+  "pe": true,
+  "backfill": true
+ },
+ {
+  "date": "2026-08-21",
+  "target": "VOX Fulfillment",
+  "buyer": "AMS Fulfillment (backed by Fort Point Capital)",
+  "seller": "",
+  "type": "Add-on",
+  "mode": "wh",
+  "value": "",
+  "summary": "AMS added a Provo, Utah, e-commerce fulfillment 3PL with a 200,000-square-foot facility, closing the deal Aug 21.",
+  "source": "Generational Group",
+  "url": "https://generational.com/insights/generational-group-advises-vox-fulfillment-llc-in-its-sale-to-ams-fulfillment-a-portfolio-company-of-fort-point-capital/",
   "pe": true,
   "backfill": true
  },
@@ -378,6 +448,20 @@
   "backfill": true
  },
  {
+  "date": "2026-09-11",
+  "target": "Allen Logistics",
+  "buyer": "Spartan Logistics",
+  "seller": "",
+  "type": "Strategic acquisition",
+  "mode": "wh",
+  "value": "",
+  "summary": "The Columbus warehousing and trucking provider took over a 100,000-square-foot Whitehouse, Ohio, warehouse operation near Toledo.",
+  "source": "FreightWaves",
+  "url": "https://www.freightwaves.com/news/spartan-logistics-expands-warehouse-footprint-through-acquisition",
+  "pe": false,
+  "backfill": true
+ },
+ {
   "date": "2026-09-15",
   "target": "Globemaster Inc.",
   "buyer": "",
@@ -417,6 +501,20 @@
   "source": "FreightWaves",
   "url": "https://www.freightwaves.com/news/another-aspect-of-montgomery-it-might-make-human-brokers-more-valuable",
   "pe": true,
+  "backfill": true
+ },
+ {
+  "date": "2026-09-30",
+  "target": "Flanagan-White",
+  "buyer": "Zipp Express",
+  "seller": "",
+  "type": "Merger",
+  "mode": "parcel",
+  "value": "",
+  "summary": "Two St. Louis expedited delivery companies merged as Flanagan-White's president retired, combining under Zipp's fleet and Earth City warehouse.",
+  "source": "FreightWaves",
+  "url": "https://www.freightwaves.com/news/st-louis-delivery-companies-flanagan-white-zipp-express-merge-operations",
+  "pe": false,
   "backfill": true
  }
 ]
