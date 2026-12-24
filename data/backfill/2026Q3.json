@@ -112,6 +112,20 @@
   "backfill": true
  },
  {
+  "date": "2026-07-28",
+  "target": "Boxzooka eFulfillment",
+  "buyer": "Tower Arch Capital",
+  "seller": "",
+  "type": "Recap",
+  "mode": "wh",
+  "value": "",
+  "summary": "The Salt Lake City private equity firm recapitalized the New Jersey e-commerce fulfillment 3PL alongside its founder and management team.",
+  "source": "PR Newswire",
+  "url": "https://www.prnewswire.com/news-releases/tower-arch-capital-announces-partnership-with-boxzooka-efulfillment-302835815.html",
+  "pe": true,
+  "backfill": true
+ },
+ {
   "date": "2026-08-03",
   "target": "Massachusetts Central Railroad",
   "buyer": "Regional Rail (backed by 3i Group)",
@@ -294,20 +308,6 @@
   "backfill": true
  },
  {
-  "date": "2026-08-21",
-  "target": "VOX Fulfillment",
-  "buyer": "AMS Fulfillment (backed by Fort Point Capital)",
-  "seller": "",
-  "type": "Add-on",
-  "mode": "wh",
-  "value": "",
-  "summary": "AMS added a Provo, Utah, e-commerce fulfillment 3PL with a 200,000-square-foot facility, closing the deal Aug 21.",
-  "source": "Generational Group",
-  "url": "https://generational.com/insights/generational-group-advises-vox-fulfillment-llc-in-its-sale-to-ams-fulfillment-a-portfolio-company-of-fort-point-capital/",
-  "pe": true,
-  "backfill": true
- },
- {
   "date": "2026-08-24",
   "target": "Tai Software",
   "buyer": "Descartes Systems Group",
@@ -380,15 +380,15 @@
  {
   "date": "2026-08-28",
   "target": "INPAX Shipping Solutions",
-  "buyer": "Priority Courier Experts",
+  "buyer": "Priority Courier Experts (backed by Trident Management)",
   "seller": "",
-  "type": "Strategic acquisition",
+  "type": "Add-on",
   "mode": "parcel",
   "value": "",
   "summary": "The Minneapolis same-day provider entered the Southeast through an Atlanta courier with more than 335 contracted drivers.",
   "source": "CCJ",
   "url": "https://www.ccjdigital.com/business/article/15833561/priority-courier-experts-acquires-inpax-shipping-solutions",
-  "pe": false,
+  "pe": true,
   "backfill": true
  },
  {
@@ -406,6 +406,20 @@
   "backfill": true
  },
  {
+  "date": "2026-09-01",
+  "target": "Priority Dispatch and Diamond Expedited",
+  "buyer": "Priority Courier Experts (backed by Trident Management)",
+  "seller": "A single individual owner",
+  "type": "Add-on",
+  "mode": "parcel",
+  "value": "",
+  "summary": "The Trident-backed courier platform bought Cincinnati's Priority Dispatch and Chicago-area Diamond Expedited, which together use more than 500 contract drivers.",
+  "source": "FreightWaves",
+  "url": "https://www.freightwaves.com/news/private-equity-group-rolls-up-3-small-firms-for-courier-network",
+  "pe": true,
+  "backfill": true
+ },
+ {
   "date": "2026-09-02",
   "target": "United Transportation Services",
   "buyer": "FitzMark (backed by Calera Capital)",
@@ -416,6 +430,20 @@
   "summary": "FitzMark's 11th acquisition brings in a Colorado 3PL with trade show, retail and hospitality logistics work.",
   "source": "FreightWaves",
   "url": "https://www.freightwaves.com/news/fitzmarks-latest-broker-acquisition-adds-trade-show-logistics-capabilities",
+  "pe": true,
+  "backfill": true
+ },
+ {
+  "date": "2026-09-03",
+  "target": "VOX Fulfillment",
+  "buyer": "AMS Fulfillment (backed by Fort Point Capital)",
+  "seller": "",
+  "type": "Add-on",
+  "mode": "wh",
+  "value": "",
+  "summary": "Fort Point-backed AMS completed its purchase of a Provo, Utah, omnichannel fulfillment 3PL running more than 200,000 square feet of warehouse space.",
+  "source": "Fort Point Capital",
+  "url": "https://fortpointcapital.com/news/ams-fulfillment-acquires-vox-fulfillment",
   "pe": true,
   "backfill": true
  },
@@ -445,6 +473,20 @@
   "source": "FreightWaves",
   "url": "https://www.freightwaves.com/news/pe-firms-buy-3pl-navajo-expedited-target-other-acquisitions",
   "pe": true,
+  "backfill": true
+ },
+ {
+  "date": "2026-09-10",
+  "target": "Motive",
+  "buyer": "General Catalyst (Customer Value Fund)",
+  "seller": "",
+  "type": "Growth investment",
+  "mode": "tech",
+  "value": ">$1.3B",
+  "summary": "The San Francisco fleet management and safety software company took more than $1.3B in growth financing and withdrew its IPO filing.",
+  "source": "Motive",
+  "url": "https://gomotive.com/motive-secures-more-than-1-3-billion-in-growth-financing-from-general-catalyst/",
+  "pe": false,
   "backfill": true
  },
  {
