@@ -170,7 +170,7 @@
  {
   "date": "2025-08-11",
   "target": "FreightSaver",
-  "buyer": "Echo Global Logistics",
+  "buyer": "Echo Global Logistics (backed by The Jordan Company)",
   "seller": "",
   "type": "Strategic acquisition",
   "mode": "multi",
@@ -178,8 +178,10 @@
   "summary": "Echo bought a Huntington Beach, California, 3PL offering truckload, LTL, expedited and managed transportation from five offices.",
   "source": "Echo Global Logistics",
   "url": "https://resources.echo.com/why-ship-with-echo/echo-global-logistics-announces-acquisition-of-3pl-freightsaver",
-  "pe": false,
-  "sponsors": [],
+  "pe": true,
+  "sponsors": [
+   "The Jordan Company"
+  ],
   "backfill": true
  },
  {
@@ -238,21 +240,6 @@
   "summary": "Truckstop.com bought a freight fintech offering invoicing automation, factoring and payments for carriers and brokers, rebranding it Denim, Powered by Truckstop.com.",
   "source": "Commercial Carrier Journal",
   "url": "https://www.ccjdigital.com/business/mergers-acquisitions/article/15753580/truckstopcom-acquires-transportation-fintech-company-denim",
-  "pe": false,
-  "sponsors": [],
-  "backfill": true
- },
- {
-  "date": "2025-08-25",
-  "target": "Kandel Transport",
-  "buyer": "Nagle Cos.",
-  "seller": "Jack Daniels (owner)",
-  "type": "Strategic acquisition",
-  "mode": "tl",
-  "value": "",
-  "summary": "Ohio temperature-controlled carrier Nagle bought Akron-based reefer carrier Kandel, giving the combined operation about 115 tractors and roughly $45 million in yearly revenue.",
-  "source": "Trucking Dive",
-  "url": "https://www.truckingdive.com/news/nagle-acquires-kandel-transport/759953/",
   "pe": false,
   "sponsors": [],
   "backfill": true
