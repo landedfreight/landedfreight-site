@@ -308,6 +308,20 @@
   "backfill": true
  },
  {
+  "date": "2026-06-05",
+  "target": "King Courier",
+  "buyer": "Mercury",
+  "seller": "",
+  "type": "Strategic acquisition",
+  "mode": "parcel",
+  "value": "",
+  "summary": "The healthcare-focused courier bought a San Francisco delivery provider serving health care, biotech and legal clients with nearly 30 staff.",
+  "source": "FleetOwner",
+  "url": "https://www.fleetowner.com/refrigerated-transporter/cold-storage-logistics/news/55382173/mercury-acquires-king-courier-to-expand-health-care-logistics-in-northern-california",
+  "pe": false,
+  "backfill": true
+ },
+ {
   "date": "2026-06-08",
   "target": "LG Logistics Solutions",
   "buyer": "Fura",
@@ -364,6 +378,20 @@
   "backfill": true
  },
  {
+  "date": "2026-06-22",
+  "target": "LOGISTEC marine terminal division",
+  "buyer": "Enstructure",
+  "seller": "LOGISTEC (majority owned by Blue Wolf Capital Partners)",
+  "type": "Strategic acquisition",
+  "mode": "port",
+  "value": "",
+  "summary": "Enstructure agreed to buy all of LOGISTEC's marine terminal operations from the Blue Wolf-controlled company, creating a large North American terminal network.",
+  "source": "Willkie Farr & Gallagher",
+  "url": "https://www.willkie.com/news/2026/06/willkie-advises-blue-wolf-capital-on-sale-of-logistecs-marine-terminal-division-to-enstructure",
+  "pe": true,
+  "backfill": true
+ },
+ {
   "date": "2026-06-23",
   "target": "Jose D. Gonzalez, CHB",
   "buyer": "Imperative Logistics",
@@ -417,6 +445,20 @@
   "source": "Business Wire",
   "url": "https://www.businesswire.com/news/home/20260625911146/en/Maxwell-Street-Partners-with-Masterpiece-and-Boxart-Establishing-Vertically-Integrated-Fine-Art-Logistics-Platform",
   "pe": true,
+  "backfill": true
+ },
+ {
+  "date": "2026-06-25",
+  "target": "The AGL Group",
+  "buyer": "PLS Logistics Services",
+  "seller": "",
+  "type": "Strategic acquisition",
+  "mode": "ocean",
+  "value": "",
+  "summary": "PLS added ocean freight forwarding and customs brokerage by buying the Weymouth, Massachusetts, forwarder, which becomes a wholly owned subsidiary.",
+  "source": "Transport Topics",
+  "url": "https://www.ttnews.com/articles/pls-logistics-acquires-agl",
+  "pe": false,
   "backfill": true
  }
 ]
