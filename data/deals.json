@@ -12,6 +12,18 @@
   "first_seen": "2026-12-23"
  },
  {
+  "id": "https://www.freightwaves.com/news/8-trucking-logistics-firms-file-for-bankruptcy-ahead-of-holidays",
+  "kind": "Restructuring",
+  "headline": "13 carriers and logistics firms file for bankruptcy in the first half of December",
+  "source": "FreightWaves",
+  "date": "2026-12-17",
+  "url": "https://www.freightwaves.com/news/8-trucking-logistics-firms-file-for-bankruptcy-ahead-of-holidays",
+  "summary": "FreightWaves roundups count nine Chapter 11 and four Chapter 7 filings from Dec. 1 to 16. The largest fleet is NC produce distributor Foster-Caviness, with 77 power units, and West Virginia's T&S Trucking listed $10M to $50M of liabilities.",
+  "take": "Fleets continue to buckle even with spot rates at 2026 highs. Ongoing cost pressure (drivers, fuel, insurance) persists while \"rainy day\" funds built during the COVID boom wane. Four of the 13 went straight to Chapter 7, which suggests some owners saw no runway left to reorganize.",
+  "ticker": "",
+  "first_seen": "2026-12-24"
+ },
+ {
   "id": "https://www.freightwaves.com/news/freight-tech-shake-up-trimble-sells-logistics-unit-for-2-2b",
   "kind": "M&A",
   "headline": "Trimble sells its transportation and logistics software to Advent, Generation and WCAS for $2.2B",
