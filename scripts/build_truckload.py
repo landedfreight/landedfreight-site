@@ -25,7 +25,7 @@ CSS = """
 .num td.better{color:var(--teal);font-weight:600}.num td.worse{color:var(--neg);font-weight:600}.num td.adj{color:var(--mute)}
 @media(max-width:640px){.ort{font-size:13px}.ort th,.ort td{padding-left:4px!important;padding-right:4px!important}.ort th{font-size:12px}.ort .tkr{display:none}.ort.ops th:nth-child(n+5):not([colspan]),.ort.ops td:nth-child(n+5){display:none}.phone{display:block!important}}
 .sp8{display:inline-block;vertical-align:middle}.sp8 polyline{fill:none;stroke:var(--s1);stroke-width:1.6;stroke-linejoin:round}.sp8 circle{fill:var(--s1)}
-.h8t{font-size:14px}.h8t th,.h8t td{padding-left:5px;padding-right:5px;white-space:nowrap}.h8t th{white-space:normal;vertical-align:bottom}.h8t td:first-child{white-space:normal;min-width:150px}.h8t td.now{font-weight:800}
+.h8t{font-size:14px}.h8t th,.h8t td{padding-left:5px;padding-right:5px;white-space:nowrap}.h8t th{white-space:normal;vertical-align:bottom}.h8t th:nth-child(n+2):nth-child(-n+9){white-space:nowrap}.h8t td:first-child{white-space:normal;min-width:150px}.h8t td.now{font-weight:800}
 .ot{margin:10px 0;font-size:14px;color:var(--mute)}.ot summary{cursor:pointer;font-weight:600;min-height:32px;line-height:32px}h3.sm{margin-top:26px}
 @media(max-width:640px){.h8t td.cadj,.h8t th.adjh{display:none}}
 @media(max-width:860px){.h8t th:first-child,.h8t td:first-child{position:sticky;left:0;background:var(--bg);min-width:122px;max-width:122px;z-index:1}}

@@ -26,7 +26,7 @@ def build(out, cache=None):
     li = lambda rows: "".join(f'<li><b>{e(r["name"])}:</b> {e(r["note"])}</li>' for r in rows if r.get("note"))
     xs = [r["cwty"] for r in L["stats"] if r["cwty"] is not None]
     # The fuel line is the editor's call for late 2026: keep it only while the rise is this large.
-    title = f"LTL prices are up {g * 100:.0f}%, driven primarily by fuel" if g >= .10 else f"LTL prices are {'up' if g > 0 else 'down'} {abs(g) * 100:.0f}% from a year ago"
+    title = f"LTL prices are up {g * 100:.0f}%, driven by fuel" if g >= .10 else f"LTL prices are {'up' if g > 0 else 'down'} {abs(g) * 100:.0f}% from a year ago"
     body = f"""
 <div class="kick">LTL Tracker · Carrier results: {C["quarter"]}</div>
 <h1 class="t">{title}</h1>

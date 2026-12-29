@@ -15,7 +15,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif}
 a{color:inherit}h1,h2,h3{margin:0;line-height:1.2}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px}
 .sitenav{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:4px 18px;font-size:13px;font-weight:600;padding:10px 0 0}
 .sitenav a{text-decoration:none;color:var(--mute)}.sitenav a:hover,.sitenav a[aria-current]{color:var(--teal)}
 header{padding:10px 0 0}
@@ -23,9 +23,9 @@ header{padding:10px 0 0}
 .mini svg{width:40px;height:40px}.mini span{font-size:30px;font-weight:800;letter-spacing:-.03em}
 .dbl{margin-top:12px;border-top:4px solid var(--ink);border-bottom:1px solid var(--ink);height:4px}
 .kick{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--teal);margin:26px 0 4px}
-h1.t{font-size:clamp(30px,5vw,44px);font-weight:800;letter-spacing:-.02em}
+h1.t{font-size:clamp(30px,5vw,44px);font-weight:800;letter-spacing:-.02em;text-wrap:balance}
 .dek{color:var(--mute);margin:6px 0 0;font-size:15px}
-.head{font-size:clamp(18px,2.2vw,21px);line-height:1.45;margin:20px 0 6px;max-width:68ch}
+.head{font-size:clamp(18px,2.2vw,21px);line-height:1.45;margin:20px 0 6px}
 .toc{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;font-weight:600;margin:14px 0 0}.toc a{color:var(--teal);text-decoration:none}.toc a:hover{text-decoration:underline}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:22px 0}
 .stats>div{padding:14px 14px 12px;border-right:1px solid var(--rule)}.stats>div:last-child{border-right:0}
@@ -52,8 +52,8 @@ table{width:100%;border-collapse:collapse;font-size:15px}
 .est{font-size:11px;color:var(--mute);margin-left:3px}
 .scroll{overflow-x:auto}
 .trend{margin:18px 0 28px}.trend h3{margin-bottom:4px}
-.take{font-weight:600;margin:4px 0 6px;max-width:72ch}
-.trend ul{padding-left:20px;margin:4px 0}.trend li{margin:6px 0;max-width:72ch}
+.take{font-weight:600;margin:4px 0 6px}
+.trend ul{padding-left:20px;margin:4px 0}.trend li{margin:6px 0}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
 .cards.two{grid-template-columns:repeat(auto-fit,minmax(380px,1fr))}@media(max-width:640px){.cards.two{grid-template-columns:1fr}}
 .card{background:var(--card);border-top:3px solid var(--teal);padding:14px 16px}
@@ -65,13 +65,13 @@ table{width:100%;border-collapse:collapse;font-size:15px}
 .brief .form{flex:0 1 400px;min-height:50px;position:relative}
 .brief .form iframe{display:block;max-width:100%}
 .brief.top{margin:18px 0 6px;padding:10px 16px}.brief.top p{font-size:15px}
-.note{font-size:14px;color:var(--mute);max-width:80ch}
+.note{font-size:14px;color:var(--mute)}
 h3.sm{font-size:15px;margin:14px 0 4px}ul.src{font-size:14px;color:var(--mute);padding-left:18px;margin:0}ul.src li{margin:3px 0}
-footer{border-top:3px solid var(--ink);margin-top:44px;padding:16px 0 32px;font-size:14px;color:var(--mute)}footer p{margin:4px 0;max-width:80ch}footer .flinks{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0}footer .flinks a{color:var(--ink);font-weight:600;text-decoration:none}footer .flinks a:hover{text-decoration:underline}
+footer{border-top:3px solid var(--ink);margin-top:44px;padding:16px 0 32px;font-size:14px;color:var(--mute)}footer p{margin:4px 0}footer .flinks{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0}footer .flinks a{color:var(--ink);font-weight:600;text-decoration:none}footer .flinks a:hover{text-decoration:underline}
 
 .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 28px}.hd .mini{flex:none}
 .navs{display:flex;flex-direction:column;align-items:flex-end;gap:7px}.hd .sitenav{padding:0;font-size:14px}
-.trk{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 22px;font-size:14px;font-weight:600}
+.trk{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 18px;font-size:14px;font-weight:600}
 .ng{display:flex;gap:2px 10px;align-items:baseline;white-space:nowrap}.ng b{font-weight:800;color:var(--ink)}.ng a{color:var(--mute);text-decoration:none}.ng a:hover,.ng a[aria-current]{color:var(--teal)}.ng a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:860px){.hd{flex-direction:column;align-items:stretch}.navs{align-items:flex-start}.hd .sitenav,.trk{justify-content:flex-start}}
 @media(max-width:640px){.trk{flex-direction:column;gap:6px}.ng b{width:104px}}
@@ -81,7 +81,7 @@ footer{border-top:3px solid var(--ink);margin-top:44px;padding:16px 0 32px;font-
 .num td.better{color:var(--teal);font-weight:600}.num td.worse{color:var(--neg);font-weight:600}.num td.adj{color:var(--mute)}
 @media(max-width:640px){.ort{font-size:13px}.ort th,.ort td{padding-left:4px!important;padding-right:4px!important}.ort th{font-size:12px}.ort .tkr{display:none}.ort.ops th:nth-child(n+5):not([colspan]),.ort.ops td:nth-child(n+5){display:none}.phone{display:block!important}}
 .sp8{display:inline-block;vertical-align:middle}.sp8 polyline{fill:none;stroke:var(--s1);stroke-width:1.6;stroke-linejoin:round}.sp8 circle{fill:var(--s1)}
-.h8t{font-size:14px}.h8t th,.h8t td{padding-left:5px;padding-right:5px;white-space:nowrap}.h8t th{white-space:normal;vertical-align:bottom}.h8t td:first-child{white-space:normal;min-width:150px}.h8t td.now{font-weight:800}
+.h8t{font-size:14px}.h8t th,.h8t td{padding-left:5px;padding-right:5px;white-space:nowrap}.h8t th{white-space:normal;vertical-align:bottom}.h8t th:nth-child(n+2):nth-child(-n+9){white-space:nowrap}.h8t td:first-child{white-space:normal;min-width:150px}.h8t td.now{font-weight:800}
 .ot{margin:10px 0;font-size:14px;color:var(--mute)}.ot summary{cursor:pointer;font-weight:600;min-height:32px;line-height:32px}h3.sm{margin-top:26px}
 @media(max-width:640px){.h8t td.cadj,.h8t th.adjh{display:none}}
 @media(max-width:860px){.h8t th:first-child,.h8t td:first-child{position:sticky;left:0;background:var(--bg);min-width:122px;max-width:122px;z-index:1}}
@@ -106,7 +106,7 @@ footer{border-top:3px solid var(--ink);margin-top:44px;padding:16px 0 32px;font-
 <main class="wrap">
 
 <div class="kick">LTL Tracker · Carrier results: third quarter 2026</div>
-<h1 class="t">LTL prices are up 22%, driven primarily by fuel</h1>
+<h1 class="t">LTL prices are up 22%, driven by fuel</h1>
 <p class="head">The government's LTL price index rose <b>22.0%</b> in the year to November 2026. Before fuel surcharges, revenue per hundredweight at six large carriers moved between <b>−2.2%</b> and <b>+5.1%</b> last quarter.</p>
 <nav class="toc" aria-label="On this page"><a href="#price">Prices</a><a href="#or">Operating ratios</a><a href="#ship">Shipments and yield</a><a href="#method">Method</a></nav>
 <h2 id="price">Prices</h2>
