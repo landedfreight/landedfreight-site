@@ -16,6 +16,7 @@ CARDS = {
     "deals": ("Deals", "Every freight financing, restructuring, M&A and regulatory deal we've covered, with our Take on each."),
     "methods": ("How we calculate our numbers", "What importers pay per container and per kilo, port volume estimates, and where the rest of our data comes from."),
     "about": ("About Landed Freight", "Free U.S. freight news by mode, the deals behind it, and the data underneath."),
+    "ports-congestion": ("Port congestion", "Ships waiting for a berth, how long import boxes sit, and truck times at the largest U.S. container ports."),
 }
 
 LOGO = ('<svg width="64" height="64" viewBox="0 0 60 60"><rect width="60" height="60" rx="4" fill="#0d7680"/>'

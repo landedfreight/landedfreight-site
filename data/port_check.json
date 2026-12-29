@@ -1,0 +1,14 @@
+{
+ "tile": {
+  "v": "6.3",
+  "l": "Days rail boxes sit, Los Angeles",
+  "c": "Up from 3.0 a year ago",
+  "s": "Port check · Port of LA, Dec 28"
+ },
+ "item": "Rail boxes in Los Angeles are sitting 6.3 days, about twice as long as a year ago. More ships are waiting than a month earlier, though fewer than normal; New York/New Jersey is in line with recent months.",
+ "dates": {
+  "ships": "2026-12-15",
+  "los_angeles": "2026-12-28",
+  "ny_nj": "2026-12-20"
+ }
+}

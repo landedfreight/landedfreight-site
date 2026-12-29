@@ -1,11 +1,12 @@
-"""Build the congestion section of the Ports page (landedfreight.com/ports/#congestion).
+"""Build the Port congestion page (landedfreight.com/ports/congestion/), the one line about it on the
+Ports page, and the row of links that joins the pages under /ports/.
 
 Usage:
   python3 scripts/build_congestion.py [SITE_DIR] [--bts ROWS.json] [--la REPORT.json] [--nynj REPORT.json] [--lb_rail TABLE.json]
-  python3 scripts/build_congestion.py [SITE_DIR] --remove      (takes the section off the page; the data stays)
 
-The section sits in ports/index.html between two comment markers and is drawn only from data/congestion.json, so it
-can be refreshed daily without the port tracker. build_trackers.py calls apply() after it rewrites the Ports page.
+Everything is drawn from data/congestion.json. It also writes data/port_check.json: the home page tile and the newsletter item. The page is written whole. The line on the Ports page sits between two
+comment markers, so the page can be refreshed daily without the port tracker, and build_trackers.py calls apply()
+after it rewrites the Ports page.
 
 --bts   records from the BTS dataset y5ut-ibwt as its JSON endpoint returns them (date, indicator, measure1, value1).
 --la    one day from the Port of Los Angeles daily operations report, for example
@@ -21,7 +22,7 @@ can be refreshed daily without the port tracker. build_trackers.py calls apply()
 "lb_rail" is the Port of Long Beach's Rail Dwell Data table: boxes for all terminals together, and those there 9+ days.
 The port's site refuses automated visits, so a person has to read it. The sentence disappears once it is two weeks old.
 "date" is the date printed on the report, never today's date.
-New rows are checked, merged into data/congestion.json and the section is rebuilt. A failed check changes nothing.
+New rows are checked, merged into data/congestion.json and the page is rebuilt. A failed check changes nothing.
 
 Public sources only: BTS (U.S. government work), the ports of Los Angeles and Long Beach, and the Port Authority of NY and NJ. No PMSA dwell averages (licensed).
 """
@@ -35,8 +36,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_trackers as bt  # noqa: E402
 
 START, END = "<!-- congestion:start -->", "<!-- congestion:end -->"
-ANCHOR = '<h2 id="cost">'                     # first build: the section goes in front of this heading
-TOC_AT, TOC_LINK = '<a href="#cost">', '<a href="#congestion">How congested the ports are</a>'
+ANCHOR = '\n<figure><figcaption>Top 10 U.S. ports, loaded TEUs'     # first build: the line goes under the Ports page's headline numbers
 BTS_URL = "https://data.bts.gov/Research-and-Statistics/Supply-Chain-and-Freight-Indicators/y5ut-ibwt/about_data"
 LA_URL = "https://portoflosangeles.org/business/operations"
 LB_URL = "https://polb.com/cargo-nav/port-operations/"
@@ -47,6 +47,7 @@ HAPAG_URL = "https://www.hapag-lloyd.com/en/services-information/operational-upd
 LINK_URL = "https://us.link-trans.com/resources/freight-market-insights/weekly-update-2026-12-02"
 RETOLD = ("Hapag-Lloyd", "Linktrans", "FreightWaves")
 CARA_URL = "https://corporate-america.com/blog/"
+OLD = 21                                       # days after which a reading is called old
 SINCE = "2023-01-01"                           # ships: "normal" is the average since the pandemic backlog cleared
 NY_URL = "https://www.panynj.gov/port/en/our-customers/shippers.html"
 SHIPS = {"LA-LB": 1, "Savannah": 2, "All Other Ports": 3, "All U.S. Container Ports": 4, "West": 5, "East": 6, "Gulf": 7}
@@ -271,7 +272,7 @@ def scores(D):
     now, prev, usual = mean(ships[-4:]), mean(ships[-8:-4]), mean([r[4] for r in C if r[0] >= SINCE])
     out = [(f1(now), "Ships waiting, all U.S. ports", "ships waiting", level(now, usual), trend(now, prev),
             f"Average of last four counts. Average since 2023: {f1(usual)}. Previous four counts: {f1(prev)}", f"BTS · {short(C[-1][0])}")]
-    for k, label, name in (("local_dwell", "Local boxes sit, Los Angeles", "local boxes in Los Angeles"), ("rail_dwell", "Rail boxes sit, Los Angeles", "rail boxes in Los Angeles")):
+    for k, label, name in (("local_dwell", "Boxes wait for a truck, Los Angeles", "boxes waiting for a truck in Los Angeles"), ("rail_dwell", "Boxes wait for a train, Los Angeles", "boxes waiting for a train in Los Angeles")):
         old = next((r for r in reversed(D["la"]) if k in r and 28 <= (day(x["date"]) - day(r["date"])).days <= 100), None)
         yr = year_ago_la(D["la"], k)
         # A clear move from a year ago says more than the last month or two, so it goes first.
@@ -281,7 +282,7 @@ def scores(D):
                     f"Port of LA · {short(x['date'])}"))
     first = bt.mlabel(N[0]["date"][:7]).split()[0]
     for k, label, name, show in (("dwell", "Boxes sit, NY/NJ", "boxes in New York/New Jersey", lambda v: f"{v:.1f} days"),
-                                 ("single", "Truck visit, NY/NJ terminal", "truck visits in New York/New Jersey", lambda v: f"{v:.0f} min")):
+                                 ("single", "One-box truck visit, NY/NJ", "one-box truck visits in New York/New Jersey", lambda v: f"{v:.0f} min")):
         usual, prev = mean([r[k] for r in N]), mean([r[k] for r in N[-5:-1]])
         num = lambda v: show(v).split()[0]
         out.append((show(ny[k]), label, name, RECENT[level(ny[k], usual)], trend(ny[k], prev),
@@ -303,15 +304,70 @@ def scores_html(S):
                                            for a, b, _, lv, tr, why, src in S) + "</div>"
 
 
-def verdict(S):
-    words = ["None", "One", "Two", "Three", "Four", "All five"]
-    say = lambda xs: " and ".join([", ".join(xs[:-1]), xs[-1]] if len(xs) > 1 else xs)
-    be = lambda n: "is" if n < 2 else "are"
-    bad, rising = [r[2] for r in S if r[3] in (WORSE, RECENT[WORSE])], [r[2] for r in S if r[4] == UP]
-    year = [r[2] for r in S if r[4] == YEAR_UP]
-    return (f"{words[len(bad)]} of the five measures {be(len(bad))} worse than usual" + (f": {say(bad)}" + (f", {YEAR_UP}" if bad == year else "") + ". " if bad else ". ")
-            + (f"{say(year)[0].upper() + say(year)[1:]} are {YEAR_UP}. " if year and bad != year else "")
-            + f"{words[len(rising)]} {be(len(rising))} getting worse" + (f": {say(rising)}." if rising else "."))
+def readings(D):
+    """The five headline measures in the order of scores(): latest value, how far it is above its usual level, its date."""
+    C, x, ny, N = counts(D), [r for r in D["la"] if "rail_dwell" in r][-1], D["nynj"][-1], D["nynj"]
+    ships = mean([r[4] for r in C[-4:]])
+    return [(ships, ships / mean([r[4] for r in C if r[0] >= SINCE]), C[-1][0])] + [(x[k], x[k] / LA_NORMAL[k], x["date"]) for k in ("local_dwell", "rail_dwell")] + [
+        (ny[k], ny[k] / mean([r[k] for r in N]), ny["date"]) for k in ("dwell", "single")]
+
+
+def standout(D, S, on):
+    """What is worse than usual, furthest above its usual level first. A reading more than OLD days before `on` goes last."""
+    R = readings(D)
+    return sorted((i for i in range(5) if S[i][3] in (WORSE, RECENT[WORSE])), key=lambda i: ((on - day(R[i][2])).days > OLD, -R[i][1]))
+
+
+def against(now, yr, show=f1):
+    ratio = now / yr
+    return ("about twice as long as a year ago" if 1.8 <= ratio <= 2.2 else f"up from {show(yr)} a year ago" if ratio > 1.05 else
+            f"down from {show(yr)} a year ago" if ratio < .95 else "about the same as a year ago")
+
+
+def southern_california(D):
+    """True while Long Beach's count is recent and its boxes wait for a train at least about as long as those in Los Angeles."""
+    la = [r for r in D["la"] if "rail_9" in r][-1:]
+    lb = D.get("lb_rail", [])[-1:]
+    return bool(long_beach(D) and la and abs((day(la[0]["date"]) - day(lb[0]["date"])).days) <= 14
+                and lb[0]["rail_9"] / lb[0]["rail"] >= .9 * la[0]["rail_9"] / la[0]["rail"])
+
+
+def headline(D, S, dated=False):
+    """(what stands out most, the rest). "Significant" takes twice the usual level for boxes waiting for a train, whose
+    usual level is an old low, and half above it for the rest. dated puts the reading's date after its figure."""
+    R = readings(D)
+    bad = standout(D, S, max(day(r[2]) for r in R))
+    ships = {UP: {BETTER: "More ships are waiting than a month earlier, but still fewer than usual", NORMAL: "More ships are waiting than a month earlier, though no more than usual"}}.get(S[0][4], {}).get(S[0][3])
+    calm = [i for i in range(5) if i not in bad and not (i == 0 and ships)]
+    also = (f"Also worse than usual: {' and '.join(S[i][2] for i in bad[1:])}. " if bad[1:] else "")
+    fine = "close to normal" + (" or better" if any(S[i][3] in (BETTER, RECENT[BETTER]) for i in calm) else "")
+    if not bad:
+        first = "No pinch points stand out right now: ships, boxes and trucks are moving at close to their usual pace" + (" or better" if any(S[i][3] in (BETTER, RECENT[BETTER]) for i in range(5)) else "") + "."
+        return first, ships + "." if ships else ""
+    k = bad[0]
+    now, ratio, date = R[k]
+    yr = {1: "local_dwell", 2: "rail_dwell"}.get(k)
+    # Easing means lower than a month or two ago, whatever a year ago was.
+    ago = next((r[yr] for r in reversed(D["la"]) if yr in r and 28 <= (day(date) - day(r["date"])).days <= 100), None) if yr else None
+    easing = (trend(now, ago) if ago else FLAT) == DOWN if yr else S[k][4] == DOWN
+    word = ("still a " if easing else "a ") + ("significant " if ratio >= (2 if k == 2 else 1.5) else "") + "pinch point" + (", though easing" if easing else "")
+    on = f" ({short(date)})" if dated else ""
+    since = f"on average since {bt.mlabel(D['nynj'][0]['date'][:7]).split()[0]}"
+    old = year_ago_la(D["la"], yr) if yr else None
+    than = against(now, old[yr]) if old else f"against less than {LA_NORMAL[yr]} before the pandemic" if yr else f"against {(f'{now / ratio:.0f}' if k == 4 else f1(now / ratio))} " + (since if k > 2 else "since 2023")
+    first = {0: f"The line of ships waiting for a berth is {word}: an average of {f1(now)}{on}, {than}.",
+             1: f"Truck pickup in Los Angeles is {word}: boxes wait {now:.1f} days{on}, {than}.",
+             2: (f"On-dock rail in Southern California is {word}: boxes in Los Angeles wait {now:.1f} days for a train{on}, {than}." if southern_california(D) else
+                 f"On-dock rail in Los Angeles is {word}: boxes wait {now:.1f} days for a train{on}, {than}."),
+             3: f"Getting boxes out of New York/New Jersey is {word}: they sit {now:.1f} days{on}, {than}.",
+             4: f"Truck visits to New York/New Jersey terminals are {word}: one box takes {now:.0f} minutes{on}, {than}."}[k]
+    if ships and calm:
+        rest = f"{ships}{' and' if ',' not in ships else ', and'} {'everything else is' if len(calm) > 1 or not also else S[calm[0]][2] + ' are'} {fine}."
+    elif calm:
+        rest = f"Elsewhere, conditions are {fine}."
+    else:
+        rest = ships + "." if ships else ""
+    return first, (also + rest).strip()
 
 
 def long_beach(D):
@@ -324,33 +380,58 @@ def long_beach(D):
     return f"In Long Beach, {late[0][1] * 100:.0f}% of boxes waiting for a train had been there nine days or more on {dlabel(late[0][0].isoformat())}{against}. "
 
 
-def la_chart(D):
-    """Every reading of the port's average days since January 2025. Dashed where readings are more than 45 days apart."""
-    L, R, H, T, B = 34, 82, 214, 16, 26
-    rows = [r for r in D["la"] if "rail_dwell" in r]
+def lines(cap, rows, series, tip, show, months, R=82):
+    """Every reading as a dot, joined, with the latest written at the end. Dashed where readings are more than 45 days apart.
+    series: [(name, key, color)]; tip(name, value) is the hover text; an axis label every so many months; R is the room for the names.
+    A name of more than one word goes under its value."""
+    L, H, T, B = 34, 214, 16, 26
     d0, d1 = day(rows[0]["date"]), day(rows[-1]["date"])
     x = lambda d: L + (d - d0).days / (d1 - d0).days * (W - L - R)
-    series = [("Rail", "rail_dwell", "--cw"), ("Local", "local_dwell", "--cg")]
     ticks, y = scale(max(r[k] for r in rows for _, k, _ in series if k in r), H, T, B)
     out = "".join(f'<line class="grid" x1="{L}" x2="{W - R}" y1="{y(t):.1f}" y2="{y(t):.1f}"/><text class="ax" x="{L - 7}" y="{y(t) + 4:.1f}" text-anchor="end">{t:g}</text>' for t in ticks)
-    q = dt.date(d0.year, 7, 1)
-    while q <= d1:
-        out += f'<text class="ax" x="{x(q):.1f}" y="{H - 8}" text-anchor="middle">{q:%b} {q.year}</text>'
-        q = dt.date(q.year + (q.month == 7), 1 if q.month == 7 else 7, 1)
+    for n in range(d0.year * 12 + d0.month, d1.year * 12 + d1.month):          # n counts months; the first full month is d0's next
+        q = dt.date(n // 12, n % 12 + 1, 1)
+        if n % months == 0 and x(q) >= L + 8:
+            out += f'<text class="ax" x="{x(q):.1f}" y="{H - 8}" text-anchor="middle">{q:%b}{f" {q.year}" if months > 1 else ""}</text>'
+    at = {k: y([r[k] for r in rows if k in r][-1]) + 4 for _, k, _ in series}
+    hi, lo = sorted(at, key=at.get)
+    push = max(0, (34 if any(" " in n for n, _, _ in series) else 15) - (at[lo] - at[hi])) / 2
+    at[hi], at[lo] = at[hi] - push, at[lo] + push
     for name, k, color in series:
         pts = [(day(r["date"]), r[k]) for r in rows if k in r]
         for (a, v), (b, w) in zip(pts, pts[1:]):
             dash = ";stroke-dasharray:3 4;opacity:.6" if (b - a).days > 45 else ""
             out += f'<line x1="{x(a):.1f}" y1="{y(v):.1f}" x2="{x(b):.1f}" y2="{y(w):.1f}" style="stroke:var({color});stroke-width:2;stroke-linecap:round{dash}"/>'
-        out += "".join(f'<circle cx="{x(a):.1f}" cy="{y(v):.1f}" r="{4 if a == pts[-1][0] else 2.5}" fill="var({color})"><title>{name} boxes, {dlabel(a.isoformat(), True)}: {v:.1f} days</title></circle>' for a, v in pts)
-        out += f'<text class="dl" x="{x(pts[-1][0]) + 9:.1f}" y="{y(pts[-1][1]) + 4:.1f}">{name} {pts[-1][1]:.1f}</text>'
-    cap = f"Los Angeles: average days a box sits, since {bt.mlabel(rows[0]['date'][:7])}"
+        out += "".join(f'<circle cx="{x(a):.1f}" cy="{y(v):.1f}" r="{4 if a == pts[-1][0] else 2.5}" fill="var({color})"><title>{dlabel(a.isoformat(), True)}: {tip(name, v)}</title></circle>' for a, v in pts)
+        ex, ey = x(pts[-1][0]) + 9, at[k]
+        out += (f'<text class="dl" x="{ex:.1f}" y="{ey:.1f}">{show(pts[-1][1])}</text><text class="ax" x="{ex:.1f}" y="{ey + 15:.1f}">{name}</text>' if " " in name else
+                f'<text class="dl" x="{ex:.1f}" y="{ey:.1f}">{name} {show(pts[-1][1])}</text>')
     return f"<figure><figcaption><strong>{cap}</strong></figcaption>{plain(cap, H, out)}</figure>"
 
 
-# ---------- the section ----------
+def la_chart(D):
+    rows = [r for r in D["la"] if "rail_dwell" in r]
+    return lines(f"Los Angeles: average days a box sits, since {bt.mlabel(rows[0]['date'][:7])}", rows, [("By train", "rail_dwell", "--cw"), ("By truck", "local_dwell", "--cg")],
+                 lambda name, v: f"boxes leaving {name.lower()}, {v:.1f} days", lambda v: f"{v:.1f} days", 6)
 
-def section(D):
+
+def visit_chart(D):
+    """Every weekly reading of a truck's time inside a New York/New Jersey terminal. A label a month, then every third or sixth once there are many."""
+    rows = D["nynj"]
+    span = (day(rows[-1]["date"]) - day(rows[0]["date"])).days / 30
+    return lines(f"Minutes inside the terminal, since {bt.mlabel(rows[0]['date'][:7])}", rows, [("One box", "single", "--ce"), ("Drop-off and pickup", "double", "--cg")],
+                 lambda name, v: f"{name}, {v:.0f} minutes", lambda v: f"{v:.0f} min", 1 if span < 9 else 3 if span < 15 else 6, 128)
+
+
+def trip_chart(t):
+    """What a 10-minute trip needs, latest month only: the source's readings drop by nearly half in June 2026 in both places at once, unexplained."""
+    row = lambda v, color: [("Clear road", 10, "10 min", "--cg", .55, None), ("To be on time", v * 10, f"{v * 10:.0f} min", color, 1, None)]
+    return bars(f"Minutes to allow for a 10-minute drive, {bt.mlabel(t[0])}", [("Near Los Angeles and Long Beach", row(t[1], "--cw")), ("Near New York/New Jersey", row(t[2], "--ce"))])
+
+
+# ---------- the page ----------
+
+def body(D):
     C, x, ny, t = counts(D), D["la"][-1], D["nynj"][-1], D["trucks"][-1]
     last, pk, S = C[-1], max(C, key=lambda r: r[4]), scores(D)
     a, b = f1(mean([r[4] for r in C[-4:]])), f1(mean([r[4] for r in year_ago(C)]))
@@ -358,68 +439,185 @@ def section(D):
     most = f", the most since {dlabel(since[0], True)}" if since and (day(last[0]) - day(since[0])).days >= 56 else ""
     other_east = last[6] - last[2] if None not in last[5:] else None
     share = lambda k, r=x: r[k] / r["imports"]
-    trip = [round(v * 10) for v in t[1:3]]
-    month = bt.mlabel(t[0]).split()[0]
     ships = (f"{last[4]} container ships were waiting for a berth on {dlabel(last[0])}{most}. The last four counts average {a}, against {b} a year earlier."
              + (f" The federal count doesn't list New York/New Jersey by itself; East Coast ports other than Savannah had {other_east} between them." if other_east is not None else ""))
     yr, yc = year_ago_la(D["la"], "rail_dwell"), year_ago_la(D["la"], "imports_9")
     boxes = (f"Rail boxes in Los Angeles sit {x['rail_dwell']:.1f} days on average, against " + (f"{yr['rail_dwell']:.1f} a year earlier and " if yr else "") + f"{ny['rail_dwell']:.1f} in New York/New Jersey. "
              + (f"{share('imports_9') * 100:.0f}% of all import boxes in Los Angeles had been there nine days or more on {dlabel(x['date'])}" + (f", up from {share('imports_9', yc) * 100:.0f}%" if yc and share("imports_9", yc) < share("imports_9") else f", down from {share('imports_9', yc) * 100:.0f}%" if yc else "") + (" a year earlier. " if yc else ". "))
-             + long_beach(D)
-             + (f"Near Los Angeles and New York/New Jersey, a truck trip that takes 10 minutes on a clear road needed about {trip[0]} to be reliably on time in {month}." if trip[0] == trip[1] else
-                f"A truck trip that takes 10 minutes on a clear road needed about {trip[0]} near Los Angeles and {trip[1]} near New York/New Jersey to be reliably on time in {month}."))
+             + long_beach(D)).strip()
+    since_aug, singles = bt.mlabel(D["nynj"][0]["date"][:7]).split()[0], [r["single"] for r in D["nynj"]]
+    usual = mean(singles)
+    against = f"about the same as the {usual:.0f}-minute average" if abs(ny["single"] / usual - 1) < .05 else f"against {usual:.0f} on average"
+    allow = [f"{v * 10:.0f}" for v in t[1:3]]
+    roads = ((f"Near both ports, a truck should allow about {allow[0]} minutes for a drive that takes 10 on a clear road." if allow[0] == allow[1] else
+              f"For a drive that takes 10 minutes on a clear road, a truck should allow about {allow[0]} near Los Angeles and {allow[1]} near New York/New Jersey.")
+             + " That gets it there on time for 19 trips out of 20.")
+    inside = f"A truck dropping off or picking up one box spent {ny['single']:.0f} minutes inside in the week to {dlabel(ny['date'])}, {against} since {since_aug}. Doing both in one visit took {ny['double']:.0f}."
     rail = [r["rail_dwell"] for r in D["nynj"] if "rail_dwell" in r]
     dwell = bars("Average days an import box sits (line = usual)", [
-        ("On the terminal*", [(LA_NAME, x["local_dwell"], f"{x['local_dwell']:.1f} days", "--cw", 1, LA_NORMAL["local_dwell"]),
+        ("Leaving by truck (NY/NJ: all boxes that left)", [(LA_NAME, x["local_dwell"], f"{x['local_dwell']:.1f} days", "--cw", 1, LA_NORMAL["local_dwell"]),
                               (NY_NAME, ny["dwell"], f"{ny['dwell']:.1f} days", "--ce", 1, mean([r["dwell"] for r in D["nynj"]]))]),
-        ("Going out by rail", [(LA_NAME, x["rail_dwell"], f"{x['rail_dwell']:.1f} days", "--cw", 1, LA_NORMAL["rail_dwell"]),
+        ("Leaving by train", [(LA_NAME, x["rail_dwell"], f"{x['rail_dwell']:.1f} days", "--cw", 1, LA_NORMAL["rail_dwell"]),
                                (NY_NAME, ny["rail_dwell"], f"{ny['rail_dwell']:.1f} days", "--ce", 1, mean(rail) if len(rail) >= 8 else None)])])
     link = lambda url, text: f'<a href="{url}" rel="noopener">{text}</a>'
-    note = (f"Normal means the average since 2023 for ships and {link(LA_NORMAL_URL, 'what the port says was usual before the pandemic')} for Los Angeles. New York/New Jersey is judged against its reports since "
-            f"{bt.mlabel(D['nynj'][0]['date'][:7])}, the only ones we have (rail since {bt.mlabel(next(r['date'] for r in D['nynj'] if 'rail_dwell' in r)[:7]).split()[0]}). Within 10% counts as in line, and a change under 5% as steady. "
-            f"Sources: {link(BTS_URL, 'BTS')}, {link(LA_URL, 'Port of Los Angeles')}, " + (f"{link(LB_URL, 'Port of Long Beach')}, " if long_beach(D) else "") + f"and {link(NY_URL, 'Port Authority of New York and New Jersey')}. "
-            f"Older port figures come from archived reports and from {link(HAPAG_URL, 'Hapag-Lloyd')}, {link(LINK_URL, 'Linktrans')} and {link(CARA_URL, 'CARA')}, which pass them on. Some weeks have no ship count, including October to mid-November 2025. "
-            "*Los Angeles gives local cargo, New York/New Jersey gives boxes leaving the terminal. Los Angeles figures don't include Long Beach.")
-    return (f'{START}<h2 id="congestion">How congested the ports are</h2><p class="take">{verdict(S)}</p>' + scores_html(S)
-            + f'<section class="trend" id="ships"><h3>Ships waiting</h3><p>{ships}</p>{DUO}{history_chart(C)}{coast_chart(C)}</div></section>'
-            + f'<section class="trend" id="dwell"><h3>Dwell times</h3><p>{boxes}</p>{DUO}{dwell}{la_chart(D)}</div></section>'
-            + f'<p class="note">{note}</p>' + END)
+    notes = [f"<b>What counts as normal.</b> For ships, the average since 2023. For Los Angeles, {link(LA_NORMAL_URL, 'what the port says was usual before the pandemic')}. New York/New Jersey is judged against its reports since "
+             f"{bt.mlabel(D['nynj'][0]['date'][:7])}, the only ones we have (rail since {bt.mlabel(next(r['date'] for r in D['nynj'] if 'rail_dwell' in r)[:7]).split()[0]}). Within 10% counts as in line, and a change under 5% as steady.",
+             f"<b>Sources.</b> {link(BTS_URL, 'Bureau of Transportation Statistics')} for ships and truck trips, {link(LA_URL, 'Port of Los Angeles')}, " + (f"{link(LB_URL, 'Port of Long Beach')}, " if long_beach(D) else "") + f"and {link(NY_URL, 'Port Authority of New York and New Jersey')}. "
+             f"Older port figures come from archived reports and from {link(HAPAG_URL, 'Hapag-Lloyd')}, {link(LINK_URL, 'Linktrans')} and {link(CARA_URL, 'CARA')}, which pass them on. Some weeks have no ship count, including October to mid-November 2025.",
+             "<b>Truck times.</b> The two charts measure different things: driving near the ports, and time inside the terminal. \"To be on time\" means on time for 19 trips out of 20. The drive readings fell by almost half in June 2026 in both places at once, and the source doesn't say why, so we show only the latest month. "
+             "The Port Authority's labels are \"single move\" for one box and \"double move\" for a drop-off and a pickup in one visit.",
+             "<b>Dwell times.</b> Los Angeles reports boxes leaving by truck (\"local\") apart from those leaving by train. New York/New Jersey gives one figure for boxes leaving the terminal and another for rail. Los Angeles averages don't include Long Beach."]
+    lb = D.get("lb_rail", [])[-1:] if long_beach(D) else []
+    dates = (f"ships {dlabel(last[0])}, Los Angeles {dlabel(x['date'])}, " + (f"Long Beach {dlabel(lb[0]['date'])}, " if lb else "") + f"New York/New Jersey the week to {dlabel(ny['date'])}, truck trips {bt.mlabel(t[0])}")
+    return f"""
+<div class="kick">Port Congestion</div>
+<h1 class="t">How congested U.S. ports are</h1>
+<p class="dek">Ships waiting for a berth, how long import boxes sit, and truck times at the largest container ports. Each source reports on its own schedule. Latest readings: {dates}. For volumes, origins and freight cost, see the <a href="../ports/">Port Volume Tracker</a>.</p>
+<p class="head"><b>{" ".join(headline(D, S)).strip()}</b></p>
+<nav class="toc" aria-label="On this page"><a href="#ships">Ships waiting</a><a href="#dwell">Dwell times</a><a href="#trucks">Truck times</a><a href="#sources">Sources and method</a></nav>
+{scores_html(S)}
+<h2 id="ships">Ships waiting</h2>
+<p>{ships}</p>{DUO}{history_chart(C)}{coast_chart(C)}</div>
+<h2 id="dwell">Dwell times</h2>
+<p>{boxes}</p>{DUO}{dwell}{la_chart(D)}</div>
+<h2 id="trucks">Truck times</h2>
+{DUO.replace('gap:0 36px', 'gap:28px 36px')}<div><h3>On the roads near the ports</h3><p>{roads}</p>{trip_chart(t)}</div>
+<div><h3>Inside New York/New Jersey terminals</h3><p>{inside}</p>{visit_chart(D)}</div></div>
+<div class="brief"><p><b>Get the free weekly.</b> U.S. freight by mode and the deals behind it, in your inbox every Monday.</p><div class="form">{bt.FORM}</div></div>
+<h2 id="sources">Sources and method</h2>
+{"".join(f'<p class="note">{n}</p>' for n in notes)}
+"""
+
+
+def line(D):
+    """The one line on the Ports page: the first sentence of the congestion page's headline, with its date, and the link."""
+    said = headline(D, scores(D), dated=True)[0]
+    return (f'{START}<p id="congestion" style="font-size:15px;margin:0 0 22px"><b>Port congestion.</b> {said} '
+            f'<a href="congestion/" style="color:var(--teal);font-weight:600;white-space:nowrap">See more →</a></p>{END}')
+
+
+# ---------- Port check: the same short reading for the home page tile and the newsletter ----------
+
+S_KEY = {3: "dwell", 4: "single"}
+
+
+def port_check(D, today=None):
+    """{"tile": the home page tile, "item": two sentences for the newsletter}, both led by the measure furthest above normal."""
+    today = today or dt.date.today()
+    S, C, x, ny = scores(D), counts(D), D["la"][-1], D["nynj"][-1]
+    ships, usual = mean([r[4] for r in C[-4:]]), mean([r[4] for r in C if r[0] >= SINCE])
+    dates = [C[-1][0], x["date"], x["date"], ny["date"], ny["date"]]
+    old = lambda i: (today - day(dates[i])).days > OLD
+    bad = standout(D, S, today)
+    lead = bad[0] if bad else 2                # nothing above normal: Los Angeles rail, the one to watch
+    what = {0: "Ships waiting, all U.S. ports", 1: "Days boxes wait for a truck, Los Angeles", 2: "Days rail boxes sit, Los Angeles", 3: "Days boxes sit, NY/NJ", 4: "Minutes per one-box truck visit, NY/NJ"}[lead]
+    k = {1: "local_dwell", 2: "rail_dwell"}.get(lead)
+    yr = year_ago_la(D["la"], k)[k] if k and year_ago_la(D["la"], k) else mean([r[4] for r in year_ago(C)]) if lead == 0 else None
+    now = {0: ships, 1: x["local_dwell"], 2: x["rail_dwell"], 3: ny["dwell"], 4: ny["single"]}[lead]
+    show = (lambda v: f"{v:.0f}") if lead == 4 else f1
+    move = None if yr is None else "Up from" if now > yr * 1.05 else "Down from" if now < yr * .95 else "Level with"
+    tile = {"v": show(now), "l": what, "c": f"{move} {show(yr)} a year ago" if move else S[lead][3],
+            "s": "Port check · " + S[lead][6].replace(" · ", ", ")}
+
+    # Sentence 1: the lead, against a year ago, and whether it moved since last week.
+    who = {0: "An average of {n} ships are waiting at U.S. ports", 1: "Boxes waiting for a truck in Los Angeles {v} {n} days", 2: "Rail boxes in Los Angeles {v} {n} days",
+           3: "Boxes in New York/New Jersey {v} {n} days", 4: "Dropping off or picking up one box at a New York/New Jersey terminal takes a truck {n} minutes"}[lead]
+    ratio = now / yr if yr else 1
+    than = (f", against {show(mean([r[S_KEY[lead]] for r in D['nynj']]))} on average since {bt.mlabel(D['nynj'][0]['date'][:7]).split()[0]}" if lead in S_KEY else "" if not yr else ", about twice as long as a year ago" if k and 1.8 <= ratio <= 2.2 else f", against {show(yr)} a year ago")
+    week = next((r[k] for r in reversed(D["la"]) if k in r and 6 <= (day(x["date"]) - day(r["date"])).days <= 9), None) if k else None
+    # "Little has changed" needs all three to be quiet: the lead, and any ship count or New York/New Jersey report since last week.
+    fresh = lambda d: (day(x["date"]) - day(d)).days <= 7
+    still = (week is not None and trend(now, week) == FLAT and not (fresh(C[-1][0]) and trend(ships, mean([r[4] for r in C[-5:-1]])) != FLAT)
+             and not (fresh(ny["date"]) and trend(ny["dwell"], D["nynj"][-2]["dwell"]) != FLAT))
+    first = who.format(n=show(now), v="still sit" if still else "are sitting") + than + "."
+    if not bad:
+        first = "Nothing we track is worse than usual. " + first
+    if still:
+        first = "Little has changed. " + first
+    if old(lead):
+        first = first[:-1] + f", as of {dlabel(dates[lead])}, the latest reading."
+    # Sentence 2: ships, then New York/New Jersey, whichever is not the lead.
+    before, parts = mean([r[4] for r in C[-8:-4]]), []
+    if lead != 0:
+        way = {UP: "More ships are waiting", DOWN: "Fewer ships are waiting", FLAT: "About as many ships are waiting"}[trend(ships, before)]
+        side = {BETTER: ", though fewer than normal" if trend(ships, before) == UP else "", NORMAL: ", about the normal number", WORSE: ", and more than normal"}[level(ships, usual)]
+        parts.append(way + " than a month earlier".replace("than", "as", trend(ships, before) == FLAT) + side + (f" (last federal count {dlabel(dates[0])})" if old(0) else ""))
+    if lead not in (3, 4):
+        lv = {S[3][3], S[4][3]}
+        parts.append("New York/New Jersey is " + ("in line with recent months" if lv == {RECENT[NORMAL]} else "slower than in recent months" if RECENT[WORSE] in lv else "running faster than in recent months")
+                     + (f" (week to {dlabel(dates[3])})" if old(3) else ""))
+    more = [S[i][2] for i in bad if i != lead and i != 0 and not (i in S_KEY and lead not in S_KEY)]
+    if more:
+        first += f" Also worse than usual: {' and '.join(more)}."
+    joined = parts[0] + (", and " if len(parts) > 1 and "," not in parts[0] else "; " if len(parts) > 1 else "") + (parts[1] if len(parts) > 1 else "")
+    return {"tile": tile, "item": first + " " + joined + ".", "dates": {"ships": dates[0], "los_angeles": dates[1], "ny_nj": dates[3]}}
+
+
+# ---------- the Ports section's own row of links ----------
+
+ROW, ROW_END = "<!-- ports-row:start -->", "<!-- ports-row:end -->"
+ROW_CSS = (".prow{border-bottom:1px solid var(--rule)}.prow .wrap{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline;padding-top:10px;padding-bottom:9px;font-size:15px;font-weight:600}"
+           ".prow b{font-weight:800}.prow a{color:var(--mute);text-decoration:none}.prow a:hover,.prow a[aria-current]{color:var(--teal)}.prow a[aria-current]{text-decoration:underline;text-underline-offset:5px}")
+DRILLS = '<div class="drills">'                # the list of port drill-downs under the port table, once those pages are published
+
+
+def row(here, up, drills):
+    """The row under the masthead. here: overview, congestion or a port's folder. up: the way back to /ports/."""
+    links = [("Overview", up, "overview"), ("Congestion", up + "congestion/", "congestion")] + ([("Port by port", up + "#port-by-port", "port")] if drills else [])
+    at = here if here in ("overview", "congestion") else "port"
+    return (f'{ROW}<style>{ROW_CSS}</style><nav class="prow" aria-label="Ports"><div class="wrap"><b>Ports</b>'
+            + "".join(f'<a href="{u or "./"}"{(" aria-current=" + chr(34) + ("page" if here == k else "true") + chr(34)) if k == at else ""}>{n}</a>' for n, u, k in links) + f"</div></nav>{ROW_END}")
+
+
+def put_rows(site):
+    """Put the row on every page of the Ports section. "Port by port" appears only once the overview lists published drill-downs."""
+    root = os.path.join(site, "ports")
+    read = lambda p: open(p, encoding="utf-8").read()
+    top = os.path.join(root, "index.html")
+    s = read(top).replace(DRILLS, '<div class="drills" id="port-by-port">')
+    drills = 'id="port-by-port"' in s
+    pages = {top: ("overview", "", s)}
+    for d in sorted(os.listdir(root)):
+        p = os.path.join(root, d, "index.html")
+        if os.path.exists(p) and 'content="noindex"' not in read(p):          # the unlisted download page stays as it is
+            pages[p] = (d, "../", read(p))
+    for p, (here, up, s) in pages.items():
+        r = row(here, up, drills)
+        if ROW in s:
+            s = s[:s.index(ROW)] + r + s[s.index(ROW_END) + len(ROW_END):]
+        else:
+            s = s.replace("</header>", "</header>" + r, 1)
+        open(p, "w", encoding="utf-8").write(s)
 
 
 def apply(site):
-    """Put the current section into ports/index.html, replacing the one there."""
+    """Write ports/congestion/index.html, the line on the Ports page and the Ports section's row of links."""
     src = os.path.join(site, "data", "congestion.json")
     path = os.path.join(site, "ports", "index.html")
     if not os.path.exists(src):
         return False
-    sec = section(json.load(open(src, encoding="utf-8")))
+    D = json.load(open(src, encoding="utf-8"))
     page = open(path, encoding="utf-8").read()
     if START in page:
-        page = page[:page.index(START)] + sec + page[page.index(END) + len(END):]
+        page = page[:page.index(START)] + line(D) + page[page.index(END) + len(END):]
     elif page.count(ANCHOR) == 1:
-        page = page.replace(ANCHOR, sec + ANCHOR)
+        page = page.replace(ANCHOR, "\n" + line(D) + ANCHOR)
     else:
-        raise SystemExit("FAIL: no place for the congestion section in ports/index.html")
-    if TOC_LINK not in page:
-        page = page.replace(TOC_AT, TOC_LINK + TOC_AT, 1)
+        raise SystemExit("FAIL: no place for the congestion line in ports/index.html")
+    full = bt.page("Port Congestion", "ports", "Ships waiting for a berth, how long import boxes sit, and truck times at the largest U.S. container ports, each marked against normal.", body(D))
+    # The shared template writes links for a page one level down; this one sits two levels down.
+    full = full.replace('href="../', 'href="../../').replace('aria-current="page"', 'aria-current="true"', 1)
+    full = full.replace('https://landedfreight.com/ports/"', 'https://landedfreight.com/ports/congestion/"', 1).replace("/og/ports.png", "/og/ports-congestion.png", 1)
+    os.makedirs(os.path.join(site, "ports", "congestion"), exist_ok=True)
+    open(os.path.join(site, "ports", "congestion", "index.html"), "w", encoding="utf-8").write(full)
     open(path, "w", encoding="utf-8").write(page)
+    open(os.path.join(site, "data", "port_check.json"), "w", encoding="utf-8").write(json.dumps(port_check(D), ensure_ascii=False, indent=1) + "\n")
+    put_rows(site)
     return True
-
-
-def remove(site):
-    """Take the section out again, e.g. before applying a patch made against the page without it."""
-    path = os.path.join(site, "ports", "index.html")
-    page = open(path, encoding="utf-8").read()
-    if START in page:
-        page = page[:page.index(START)] + page[page.index(END) + len(END):]
-    open(path, "w", encoding="utf-8").write(page.replace(TOC_LINK, "", 1))
 
 
 def main(args):
     opts = {}
-    if "--remove" in args:
-        args.remove("--remove")
-        return remove(args[0] if args else os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
     for k in ("--bts", "--la", "--nynj", "--lb_rail"):
         if k in args:
             i = args.index(k)
@@ -433,7 +631,7 @@ def main(args):
     for k in ("la", "nynj", "lb_rail"):
         if "--" + k in opts:
             D = add_report(D, k, opts["--" + k])
-    section(D)                                 # must draw before anything is saved
+    body(D)                                    # must draw before anything is saved
     save(D, src)
     apply(site)
     print(f"congestion: ships {D['ships'][-1][0]}, Los Angeles {D['la'][-1]['date']}, NY/NJ {D['nynj'][-1]['date']}, trucks {D['trucks'][-1][0]}")

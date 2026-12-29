@@ -406,7 +406,7 @@ def build_ports(p, out):
     os.makedirs(os.path.join(out, "ports"), exist_ok=True)
     open(os.path.join(out, "ports", "index.html"), "w", encoding="utf-8").write(
         page("Port Volume Tracker", "ports", "Loaded container imports and exports at the top 10 U.S. ports, with what's driving them, where they're going and what they cost. Updated monthly.", body))
-    import build_congestion                   # adds the congestion section from data/congestion.json
+    import build_congestion                   # writes ports/congestion/, the line about it here, and the row of links for the Ports section
     build_congestion.apply(out)
 
 
