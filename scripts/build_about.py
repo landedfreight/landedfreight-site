@@ -42,7 +42,6 @@ BODY = f"""
 """
 
 EXTRA_CSS = """
-.about{max-width:68ch}
 .about p{font-size:16px;line-height:1.6;margin:0 0 14px}
 .about h2{margin-top:28px}
 .about .list{padding-left:20px;margin:0 0 14px}

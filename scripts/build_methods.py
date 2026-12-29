@@ -60,7 +60,6 @@ BODY = f"""
 """
 
 CSS = """
-.about{max-width:70ch}
 .about p{font-size:16px;line-height:1.6;margin:0 0 14px}
 .about h2{margin-top:30px;scroll-margin-top:16px}
 .about .list{padding-left:20px;margin:0 0 14px}
