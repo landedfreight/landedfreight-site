@@ -9,7 +9,7 @@ can be refreshed daily without the port tracker. build_trackers.py calls apply()
 
 --bts   records from the BTS dataset y5ut-ibwt as its JSON endpoint returns them (date, indicator, measure1, value1).
 --la    one day from the Port of Los Angeles daily operations report, for example
-        {"date": "2026-12-28", "imports": 61080, "days_0_4": 29408, "days_5_8": 17413, "imports_9": 14259,
+        {"date": "2026-12-28", "imports": 61080, "imports_9": 14259,
          "local_dwell": 3.3, "rail_dwell": 6.3, "rail": 17175, "rail_9": 6104}
 --nynj  one week from the Port Authority of New York and New Jersey's Port Supply Chain Update (a picture on its
         Shippers page under Cargo Visibility Tools, so it has to be read in a browser), for example
@@ -112,8 +112,8 @@ def add_bts(D, recs):
 def add_report(D, key, x):
     if day(x["date"]) > dt.date.today():
         raise SystemExit(f"FAIL: {key} report is dated in the future: {x['date']}")
-    if key == "la" and x["days_0_4"] + x["days_5_8"] + x["imports_9"] != x["imports"]:
-        raise SystemExit("FAIL: Los Angeles boxes by age do not add up to all import boxes")
+    if key == "la" and not 0 < x["imports_9"] < x["imports"]:
+        raise SystemExit("FAIL: Los Angeles boxes at nine days or more do not fit all import boxes")
     if "rail_9" in x and not 0 < x["rail_9"] <= x["rail"]:
         raise SystemExit(f"FAIL: {key} rail boxes at nine days or more exceed all rail boxes")
     if key == "nynj" and not (0 < x["single"] < x["double"] and x["visits"] > 0 and x["containers"] > 0):
