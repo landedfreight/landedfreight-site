@@ -21,5 +21,5 @@
 .wgame:hover b{text-decoration:underline}
 @media(max-width:640px){.wgame{flex-wrap:wrap}.wgame span{flex:1 1 0}.wgame svg{width:82px;height:48px}.wgame i{flex:1 1 100%;text-align:center}}
 </style><a class="wgame" href="/sort-and-seg/"><svg viewBox="0 0 106 62" aria-hidden="true">${load}<path fill="#1a1817" d="M2 35H104L100 48H7Z"/><path fill="#b8325a" d="M7 48H100L97 56H11Z"/><path fill="none" stroke="#2b7580" stroke-width="3" stroke-linecap="round" d="M2 58q8.500 -5 17 0t17 0t17 0t17 0t17 0t17 0"/></svg>
-<span><b>Can you sort this load?</b>Sort &amp; Seg, our freight word puzzle: sixteen trade terms, four hidden groups.</span><i>Play</i></a>`);
+<span><b>How well do you speak freight?</b>16 containers. 4 groups. Can you sort them? Play Sort &amp; Seg, our word puzzle.</span><i>Play</i></a>`);
 })();
