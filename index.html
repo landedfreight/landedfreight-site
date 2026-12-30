@@ -232,9 +232,9 @@ footer .flinks a:hover{text-decoration:underline}
 const IND=[
  {v:"$1,789",l:"Ocean freight paid, per import TEU",c:"+12.8% YoY · LA/LB $1,666",s:"Landed Freight data desk · 3-mo avg to Oct"},
  {v:"974,089",l:"Los Angeles TEU, Nov",c:"+25% YoY, record Nov",s:"Port of Los Angeles · Dec 17"},
+ {v:"6.3",l:"Days rail boxes sit, Los Angeles",c:"Up from 3.0 a year ago",s:"Port check · Port of LA, Dec 28"},
  {v:"+3.1%",l:"Air cargo demand, 2027F",c:"Down from +5.3% in 2026",s:"IATA · Dec 8"},
  {v:"$3.83",l:"Truckload spot, per mile",c:"A new record, up about 5 cents on the week",s:"SONAR NTI · Dec 23"},
- {v:"$3.64",l:"Reefer spot, 7-day avg",c:"Linehaul at a 2026 high",s:"DAT · week to Dec 18"},
  {v:"+22.0%",l:"LTL prices, Nov vs. year ago",c:"Incl. fuel · up 0.5% from Oct",s:"BLS PPI via FRED · Nov"},
  {v:"307,988",l:"U.S. rail intermodal units",c:"+9.8% YoY",s:"AAR · week to Dec 19"},
  {v:"82.2",l:"LMI warehousing prices",c:"Highest since summer 2022",s:"LMI · Dec 1"},
@@ -306,7 +306,7 @@ const W=[
 const SC=[];
 const TRACK=["Truckload & brokerage: KNX, WERN, SNDR, HTLD, CHRW, RXO, LSTR","LTL: ODFL, SAIA, XPO, ARCB, TFII","Intermodal & rail: JBHT, HUBG, UNP, NSC, CSX, CP, CNI","Parcel & air: FDX, UPS, ATSG","Ocean & forwarding: MATX, ZIM, EXPD","Warehousing & 3PL: GXO, PLD, COLD, LINE, ULH","Equipment: PCAR, WNC, GBX"];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-document.getElementById("ind").innerHTML=IND.map(i=>`<div><b>${esc(i.v)}</b><div class="l">${esc(i.l)}</div><div class="c">${esc(i.c)}</div><div class="s">${/^Landed Freight data desk/.test(i.s)?`<a href="methods/#ocean">${esc(i.s)}</a>`:esc(i.s)}</div></div>`).join("");
+document.getElementById("ind").innerHTML=IND.map(i=>`<div><b>${esc(i.v)}</b><div class="l">${esc(i.l)}</div><div class="c">${esc(i.c)}</div><div class="s">${/^Landed Freight data desk/.test(i.s)?`<a href="methods/#ocean">${esc(i.s)}</a>`:/^Port check/.test(i.s)?`<a href="ports/congestion/">${esc(i.s)}</a>`:esc(i.s)}</div></div>`).join("");
 document.getElementById("deals").innerHTML=D.map(d=>`<div class="deal"><div class="k">${d[7]?`<span class="tk" style="color:#fff">${esc(d[7])}</span>`:""}${esc(d[0])} · ${esc(d[2])} · ${esc(d[3])}</div><h3><a href="${esc(d[4])}" target="_blank" rel="noopener">${esc(d[1])}</a></h3><p>${esc(d[5])}</p><div class="take"><em>Take:</em> ${esc(d[6])}</div></div>`).join("");
 const dmore=document.getElementById("dmore"),dpanel=document.querySelector(".deals");
 if(D.length>3){dmore.hidden=false;dmore.textContent=`Show all ${D.length} deals`;dmore.addEventListener("click",()=>{const o=dpanel.classList.toggle("open");dmore.setAttribute("aria-expanded",o);dmore.textContent=o?"Show fewer deals":`Show all ${D.length} deals`;if(!o)dmore.scrollIntoView({block:"center"})})}
