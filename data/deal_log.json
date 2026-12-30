@@ -13,7 +13,8 @@
   "pe": false,
   "backfill": false,
   "id": "https://www.supplychaindive.com/news/uniuni-placed-in-receivership-as-brands-3pls-navigate-us-pickup-halt/886561/",
-  "first_seen": "2026-12-23"
+  "first_seen": "2026-12-23",
+  "sponsors": []
  },
  {
   "date": "2026-12-22",
@@ -29,7 +30,11 @@
   "pe": true,
   "backfill": false,
   "id": "https://finance.yahoo.com/small-business/articles/davidson-kempner-announces-strategic-investment-140000846.html",
-  "first_seen": "2026-12-23"
+  "first_seen": "2026-12-23",
+  "sponsors": [
+   "Davidson Kempner Capital Management",
+   "Olympus Partners"
+  ]
  },
  {
   "date": "2026-12-18",
@@ -45,7 +50,12 @@
   "pe": true,
   "backfill": false,
   "id": "https://pulse2.com/p5-infra-acquires-hudson-tank-terminal-a-port-newark-bulk-liquid-storage-provider/",
-  "first_seen": "2026-12-20"
+  "first_seen": "2026-12-20",
+  "sponsors": [
+   "P5 Infra",
+   "Horizon Capital Holdings",
+   "Société Financière Bourgie"
+  ]
  },
  {
   "date": "2026-12-17",
@@ -61,7 +71,11 @@
   "pe": true,
   "backfill": false,
   "id": "https://www.freightwaves.com/news/moodys-lifts-ps-logistics-outlook-to-positive-on-flatbed-rate-strength",
-  "first_seen": "2026-12-20"
+  "first_seen": "2026-12-20",
+  "sponsors": [
+   "Gamut Capital Management",
+   "British Columbia Investment Management Corporation"
+  ]
  },
  {
   "date": "2026-12-17",
@@ -77,7 +91,8 @@
   "pe": false,
   "backfill": false,
   "id": "https://www.truckingdive.com/news/3-trucking-business-file-year-end-bankruptcies-in-california-illinois-and/877370/",
-  "first_seen": "2026-12-20"
+  "first_seen": "2026-12-20",
+  "sponsors": []
  },
  {
   "date": "2026-12-15",
@@ -93,7 +108,12 @@
   "pe": true,
   "backfill": false,
   "id": "https://www.freightwaves.com/news/freight-tech-shake-up-trimble-sells-logistics-unit-for-2-2b",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "Advent International",
+   "Generation Investment Management",
+   "Welsh, Carson, Anderson & Stowe"
+  ]
  },
  {
   "date": "2026-12-15",
@@ -109,7 +129,11 @@
   "pe": true,
   "backfill": false,
   "id": "https://finance.yahoo.com/small-business/articles/tjc-acquires-majority-stake-otr-141500957.html",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "The Jordan Company",
+   "Summit Partners"
+  ]
  },
  {
   "date": "2026-12-15",
@@ -125,7 +149,8 @@
   "pe": false,
   "backfill": false,
   "id": "https://prnewswire.com/news-releases/freight-company-launches-from-stealth-with-20-million-to-let-shippers-effortlessly-expand-their-carrier-networks-302967233.html",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-12-11",
@@ -141,7 +166,8 @@
   "pe": false,
   "backfill": false,
   "id": "https://www.freightwaves.com/news/8-trucking-logistics-firms-file-for-bankruptcy-ahead-of-holidays",
-  "first_seen": "2026-12-18"
+  "first_seen": "2026-12-18",
+  "sponsors": []
  },
  {
   "date": "2026-12-10",
@@ -157,7 +183,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://pulse2.com/zoomlogi-raises-28-million-seed-and-series-a-funding-for-ai-powered-healthcare-logistics/",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-12-08",
@@ -173,7 +200,10 @@
   "pe": true,
   "backfill": true,
   "id": "https://www.financialcontent.com/article/bizwire-2026-12-8-tallvine-partners-completes-acquisition-of-lgt-transport",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "Tallvine Partners"
+  ]
  },
  {
   "date": "2026-12-08",
@@ -189,7 +219,10 @@
   "pe": true,
   "backfill": true,
   "id": "https://www.trucknews.com/business-management/case-study-capital-partners-acquires-majority-stake-in-gallaher-fleet-solutions/1003225903/",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "Case Study Capital Partners"
+  ]
  },
  {
   "date": "2026-12-07",
@@ -205,7 +238,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://www.gurufocus.com/news/9243459/ch-robinson-chrw-raises-3-billion-in-senior-notes-to-fund-rxo-acquisition",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-12-02",
@@ -221,12 +255,15 @@
   "pe": true,
   "backfill": true,
   "id": "https://freightwaves.com/news/east-coast-warehouse-distribution-grows-to-14-locations-adds-5m-sf-after-acquiring-trucker-p-judge-port-warehouser",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "Equity Group Investments"
+  ]
  },
  {
   "date": "2026-12-02",
   "target": "Great Western Trailer (seven service locations)",
-  "buyer": "Transportation Equipment Network (TEN)",
+  "buyer": "Transportation Equipment Network (TEN) (backed by I Squared Capital)",
   "seller": "Great Western Trailer",
   "type": "Strategic acquisition",
   "mode": "equip",
@@ -234,10 +271,13 @@
   "summary": "The trailer lessor took over seven repair sites in five states, adding 73 service bays and about 50 technicians.",
   "source": "Truck News",
   "url": "https://www.trucknews.com/equipment/ten-acquires-seven-great-western-trailer-service-locations/1003225595/",
-  "pe": false,
+  "pe": true,
   "backfill": true,
   "id": "https://www.trucknews.com/equipment/ten-acquires-seven-great-western-trailer-service-locations/1003225595/",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "I Squared Capital"
+  ]
  },
  {
   "date": "2026-12-02",
@@ -253,7 +293,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://www.freightwaves.com/news/six-transportation-firms-file-for-bankruptcy-as-year-end-nears",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-12-01",
@@ -269,7 +310,10 @@
   "pe": true,
   "backfill": true,
   "id": "https://dallasinnovates.com/lewisvilles-your-logistics-gets-cash-infusion-from-private-equity-firm/",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "Maxwell Street Capital Partners"
+  ]
  },
  {
   "date": "2026-12-01",
@@ -285,7 +329,10 @@
   "pe": true,
   "backfill": false,
   "id": "https://dealroom.co/news/177593-cargosprint-buys-mycartage-to-close-air-cargo-s-last-mile-gap/",
-  "first_seen": "2026-12-20"
+  "first_seen": "2026-12-20",
+  "sponsors": [
+   "Lone View Capital"
+  ]
  },
  {
   "date": "2026-12-01",
@@ -301,7 +348,8 @@
   "pe": false,
   "backfill": false,
   "id": "https://www.companieshistory.com/augment-raises-100-million-series-b-to-expand-ai-agents-across-freight-logistics",
-  "first_seen": "2026-12-22"
+  "first_seen": "2026-12-22",
+  "sponsors": []
  },
  {
   "date": "2026-11-30",
@@ -317,7 +365,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://ir.powerfleet.com/press-releases/detail/528/powerfleet-closes-330-million-refinancing-extending",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-11-24",
@@ -333,7 +382,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://www.financialcontent.com/article/gnwcq-2026-11-24-proficient-auto-logistics-secures-new-asset-based-lending-facility",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-11-23",
@@ -349,7 +399,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://www.trucknews.com/business-management/alta-equipment-group-to-acquire-jackson-group-peterbilt-for-399-million/1003225299/",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-11-19",
@@ -365,7 +416,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://www.tmv.vc/news/nodal-networks-raises-usd11-3m-to-facilitate-cargo-fast-lanes",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-11-18",
@@ -381,7 +433,13 @@
   "pe": true,
   "backfill": true,
   "id": "https://theloadstar.com/sale-of-neovia-in-the-us-and-turkeys-ekol-marks-return-of-ma-to-logistics/",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "KKR",
+   "Oaktree Capital Management",
+   "Ares Management",
+   "Vector Capital"
+  ]
  },
  {
   "date": "2026-11-18",
@@ -397,12 +455,13 @@
   "pe": false,
   "backfill": true,
   "id": "https://www.sec.gov/archives/edgar/data/0002083002/000110465926129352/tm2629912d1_8k.htm",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-11-17",
   "target": "Bonded Logistics",
-  "buyer": "Derby Supply Chain Solutions",
+  "buyer": "Derby Supply Chain Solutions (backed by Hyde Park Holdings)",
   "seller": "",
   "type": "Strategic acquisition",
   "mode": "wh",
@@ -410,10 +469,13 @@
   "summary": "The Louisville 3PL bought a Charlotte warehousing, transportation and contract packaging company that had been family-owned for nearly 55 years.",
   "source": "PRWeb",
   "url": "https://www.prweb.com/releases/derby-supply-chain-solutions-acquires-charlotte-north-carolna-based-bonded-logistics-302942324.html",
-  "pe": false,
+  "pe": true,
   "backfill": true,
   "id": "https://www.prweb.com/releases/derby-supply-chain-solutions-acquires-charlotte-north-carolna-based-bonded-logistics-302942324.html",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "Hyde Park Holdings"
+  ]
  },
  {
   "date": "2026-11-16",
@@ -429,7 +491,11 @@
   "pe": true,
   "backfill": true,
   "id": "https://www.freightwaves.com/news/bluegrace-logistics-secures-littlejohn-as-new-private-equity-partner",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "Littlejohn & Co.",
+   "Warburg Pincus"
+  ]
  },
  {
   "date": "2026-11-10",
@@ -445,12 +511,16 @@
   "pe": true,
   "backfill": true,
   "id": "https://www.southfieldcapital.com/southfield-capital-announces-the-sale-of-tfs",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "AEA Investors",
+   "Southfield Capital"
+  ]
  },
  {
   "date": "2026-11-09",
   "target": "Founders Logistics",
-  "buyer": "B&H Worldwide",
+  "buyer": "B&H Worldwide (backed by Sun European Partners)",
   "seller": "",
   "type": "Strategic acquisition",
   "mode": "air",
@@ -458,15 +528,18 @@
   "summary": "The aviation logistics group bought a U.S. specialist in moving aircraft engines by air and ground.",
   "source": "AJOT",
   "url": "https://www.ajot.com/news/bh-worldwide-acquires-founders-logistics",
-  "pe": false,
+  "pe": true,
   "backfill": true,
   "id": "https://www.ajot.com/news/bh-worldwide-acquires-founders-logistics",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "Sun European Partners"
+  ]
  },
  {
   "date": "2026-11-06",
   "target": "Roane Transportation Services",
-  "buyer": "Loudon County Trucking (part of PS Logistics)",
+  "buyer": "Loudon County Trucking (part of PS Logistics, backed by Gamut Capital Management and British Columbia Investment Management Corporation)",
   "seller": "",
   "type": "Strategic acquisition",
   "mode": "tl",
@@ -474,10 +547,14 @@
   "summary": "PS Logistics bought substantially all assets of the Tennessee flatbed carrier, which works with more than 170 drivers, plus its brokerage and leasing arms.",
   "source": "Truck News",
   "url": "https://www.trucknews.com/business-management/ps-logistics-acquires-tennessee-based-roane-transportation/1003224638/",
-  "pe": false,
+  "pe": true,
   "backfill": true,
   "id": "https://www.trucknews.com/business-management/ps-logistics-acquires-tennessee-based-roane-transportation/1003224638/",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "Gamut Capital Management",
+   "British Columbia Investment Management Corporation"
+  ]
  },
  {
   "date": "2026-11-05",
@@ -493,7 +570,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://www.mobihealthnews.com/news/zipline-raises-15b-215b-autonomous-drone-delivery",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-11-05",
@@ -509,7 +587,11 @@
   "pe": true,
   "backfill": true,
   "id": "https://hl.com/about-us/transactions/hoover-circular-solutions-first-reserve-riverside-company/",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "The Riverside Company",
+   "First Reserve"
+  ]
  },
  {
   "date": "2026-11-02",
@@ -525,7 +607,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://www.trucknews.com/equipment/ryder-acquires-efficiency-enterprises-adds-six-east-coast-locations/1003224419/",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-10-28",
@@ -541,7 +624,11 @@
   "pe": true,
   "backfill": true,
   "id": "https://aircargoweek.com/oia-global-set-to-be-acquired-by-scan-global-logistics/",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "CVC Capital Partners",
+   "LDI"
+  ]
  },
  {
   "date": "2026-10-22",
@@ -557,12 +644,15 @@
   "pe": true,
   "backfill": true,
   "id": "https://www.morningstar.com/news/business-wire/20261022674325",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "Maxwell Street Capital Partners"
+  ]
  },
  {
   "date": "2026-10-21",
   "target": "Kankakee, Beaverville & Southern Railroad",
-  "buyer": "Pinsly Railroad Company",
+  "buyer": "Pinsly Railroad Company (backed by Macquarie Infrastructure Partners)",
   "seller": "",
   "type": "Strategic acquisition",
   "mode": "rail",
@@ -570,10 +660,13 @@
   "summary": "Pinsly's tenth railroad is an Illinois and Indiana short line that moves about 10,000 carloads a year, largely for grain and farm-supply shippers.",
   "source": "Railway Gazette",
   "url": "https://www.railwaygazette.com/usa/2026/10/21/pinsly-railroad-co-acquires-kankakee-beaverville-southern-railroad/",
-  "pe": false,
+  "pe": true,
   "backfill": true,
   "id": "https://www.railwaygazette.com/usa/2026/10/21/pinsly-railroad-co-acquires-kankakee-beaverville-southern-railroad/",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "Macquarie Infrastructure Partners"
+  ]
  },
  {
   "date": "2026-10-21",
@@ -589,7 +682,10 @@
   "pe": true,
   "backfill": true,
   "id": "https://www.dcvelocity.com/logistics/third-party-logistics/stord-makes-12th-acquisition-buying-the-3pl-ams-fulfillment",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "Fort Point Capital"
+  ]
  },
  {
   "date": "2026-10-20",
@@ -605,7 +701,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://fura.com/newsroom/fura-road-dog-logistics-acquisition-2026-10-20",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-10-19",
@@ -621,7 +718,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://www.sec.gov/archives/edgar/data/0000099780/000009978026000131/trn-20261019.htm",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-10-19",
@@ -637,7 +735,11 @@
   "pe": true,
   "backfill": true,
   "id": "https://www.kirkland.com/news/press-release/2026/10/kirkland-advises-ares-on-acquisition-of-infinity-transportation-from-kkr",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "Ares Management",
+   "KKR"
+  ]
  },
  {
   "date": "2026-10-14",
@@ -653,7 +755,10 @@
   "pe": true,
   "backfill": true,
   "id": "https://www.truckpartsandservice.com/business/mergers-acquisitions/article/15837430/eagle-leasing-acquires-rhode-island-storage-operation",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "Kinderhook Industries"
+  ]
  },
  {
   "date": "2026-10-07",
@@ -669,12 +774,13 @@
   "pe": false,
   "backfill": true,
   "id": "https://www.trucknews.com/business-management/radiant-logistics-acquires-whitacres-dallas-operations/1003222902/",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-10-07",
   "target": "Carmen Pacheco Transportation and Interload Forwarding",
-  "buyer": "TA Services",
+  "buyer": "TA Services (part of PS Logistics, backed by Gamut Capital Management and British Columbia Investment Management Corporation)",
   "seller": "",
   "type": "Strategic acquisition",
   "mode": "xb",
@@ -682,10 +788,14 @@
   "summary": "TA Services added two family-owned cross-border businesses with trucks, a yard and five warehouses in El Paso and Laredo.",
   "source": "Truck News",
   "url": "https://www.trucknews.com/business-management/ta-services-expands-cross-border-reach-with-cpt-interload-acquisitions/1003222912/",
-  "pe": false,
+  "pe": true,
   "backfill": true,
   "id": "https://www.trucknews.com/business-management/ta-services-expands-cross-border-reach-with-cpt-interload-acquisitions/1003222912/",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "Gamut Capital Management",
+   "British Columbia Investment Management Corporation"
+  ]
  },
  {
   "date": "2026-10-05",
@@ -701,7 +811,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://www.sec.gov/archives/edgar/data/0001929561/000114036126038548/ef20083265_ex99-1.htm",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-10-01",
@@ -717,7 +828,10 @@
   "pe": true,
   "backfill": true,
   "id": "https://www.ajot.com/news/redwood-logistics-launches-redwood-advisory-with-acquisition-of-jbf-consulting",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "AEA Investors"
+  ]
  },
  {
   "date": "2026-09-21",
@@ -733,7 +847,11 @@
   "pe": true,
   "backfill": true,
   "id": "https://www.freightwaves.com/news/another-aspect-of-montgomery-it-might-make-human-brokers-more-valuable",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "EVE Partners",
+   "Clarendon Capital"
+  ]
  },
  {
   "date": "2026-09-16",
@@ -749,7 +867,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://truckingdive.com/news/texas-carrier-files-for-chapter-11-bankruptcy/830783",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-09-15",
@@ -765,7 +884,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://www.freightwaves.com/news/16-trucking-companies-hit-bankruptcy-court-in-less-than-a-month",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-09-10",
@@ -781,7 +901,11 @@
   "pe": true,
   "backfill": true,
   "id": "https://www.freightwaves.com/news/pe-firms-buy-3pl-navajo-expedited-target-other-acquisitions",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "Centre Partners",
+   "Altivare Capital Partners"
+  ]
  },
  {
   "date": "2026-09-03",
@@ -797,7 +921,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://www.truckingdive.com/news/plusai-plans-merger-with-texas-ventures-acquisition/829637/",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-09-03",
@@ -813,7 +938,10 @@
   "pe": true,
   "backfill": true,
   "id": "https://www.businesswire.com/news/home/20260903873795/en/one-equity-partners-invests-in-rail-services-provider-metro-east-industries",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "One Equity Partners"
+  ]
  },
  {
   "date": "2026-09-02",
@@ -829,7 +957,10 @@
   "pe": true,
   "backfill": true,
   "id": "https://www.freightwaves.com/news/fitzmarks-latest-broker-acquisition-adds-trade-show-logistics-capabilities",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "Calera Capital"
+  ]
  },
  {
   "date": "2026-09-01",
@@ -842,15 +973,18 @@
   "summary": "Descartes used cash on hand to buy the California warehouse management software provider for 3PLs.",
   "source": "FreightWaves",
   "url": "https://www.freightwaves.com/news/descartes-acquires-extensiv-for-120m",
-  "pe": false,
+  "pe": true,
   "backfill": true,
   "id": "https://www.freightwaves.com/news/descartes-acquires-extensiv-for-120m",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "Mainsail Partners"
+  ]
  },
  {
   "date": "2026-08-28",
   "target": "INPAX Shipping Solutions",
-  "buyer": "Priority Courier Experts",
+  "buyer": "Priority Courier Experts (backed by Trident and Bluejay Capital)",
   "seller": "",
   "type": "Strategic acquisition",
   "mode": "parcel",
@@ -858,10 +992,14 @@
   "summary": "The Minneapolis same-day provider entered the Southeast through an Atlanta courier with more than 335 contracted drivers.",
   "source": "CCJ",
   "url": "https://www.ccjdigital.com/business/article/15833561/priority-courier-experts-acquires-inpax-shipping-solutions",
-  "pe": false,
+  "pe": true,
   "backfill": true,
   "id": "https://www.ccjdigital.com/business/article/15833561/priority-courier-experts-acquires-inpax-shipping-solutions",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "Trident",
+   "Bluejay Capital"
+  ]
  },
  {
   "date": "2026-08-27",
@@ -877,7 +1015,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://www.prweb.com/releases/optym-acquires-fleetline-expanding-its-truckload-planning-technology-302861368.html",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-08-27",
@@ -893,7 +1032,12 @@
   "pe": true,
   "backfill": true,
   "id": "https://www.ajot.com/news/mubadala-capital-to-acquire-majority-equity-interest-in-arrive-logistics",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "Mubadala Capital",
+   "ATL Partners",
+   "Lead Edge Capital"
+  ]
  },
  {
   "date": "2026-08-27",
@@ -909,7 +1053,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://www.truckingdive.com/news/a-real-foothold-in-the-southeast-behnke-dedicated-logistics-buys-ag-fr/828766/",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-08-25",
@@ -925,7 +1070,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://www.freightwaves.com/news/freight-bankruptcies-pile-up-as-carriers-logistics-firms-seek-court-protection",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-08-24",
@@ -938,10 +1084,13 @@
   "summary": "Descartes paid cash for the California maker of transportation management software for freight brokers.",
   "source": "GlobeNewswire",
   "url": "https://www.globenewswire.com/news-release/2026/08/24/3349604/0/en/Descartes-Acquires-Tai.html",
-  "pe": false,
+  "pe": true,
   "backfill": true,
   "id": "https://www.globenewswire.com/news-release/2026/08/24/3349604/0/en/descartes-acquires-tai.html",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "Accel-KKR"
+  ]
  },
  {
   "date": "2026-08-21",
@@ -957,7 +1106,11 @@
   "pe": true,
   "backfill": true,
   "id": "https://www.freightwaves.com/news/roadone-expands-port-of-charleston-operations-with-acquisition",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "Ridgemont Equity Partners",
+   "Nonantum Capital Partners"
+  ]
  },
  {
   "date": "2026-08-20",
@@ -973,7 +1126,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://www.freightwaves.com/news/xpo-upgraded-by-sp-just-one-notch-below-investment-grade",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-08-12",
@@ -989,7 +1143,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://news.crunchbase.com/transportation/clearjet-raises-25m-logistics-ai-seriesb/",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-08-11",
@@ -1005,7 +1160,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://www.freightwaves.com/news/fura-acquires-pacific-northwest-freight-broker",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-08-10",
@@ -1021,7 +1177,11 @@
   "pe": true,
   "backfill": true,
   "id": "https://www.apax.com/news-views/apax-funds-sign-agreement-to-sell-tosca/",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "Goldman Sachs Alternatives",
+   "Apax Partners"
+  ]
  },
  {
   "date": "2026-08-10",
@@ -1037,7 +1197,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://finance.yahoo.com/markets/stocks/articles/radiant-logistics-announces-amended-restated-200500718.html",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-08-10",
@@ -1053,7 +1214,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://www.ccjdigital.com/business/mergers-acquisitions/article/15832102/proficient-auto-logistics-acquires-hansen-adkins-in-130m-deal",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-08-07",
@@ -1069,7 +1231,10 @@
   "pe": true,
   "backfill": true,
   "id": "https://www.freightwaves.com/news/bluegrace-logistics-acquires-idaho-3pl-truk-tms",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "Warburg Pincus"
+  ]
  },
  {
   "date": "2026-08-04",
@@ -1085,7 +1250,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://www.freightwaves.com/news/happyrobot-series-c-freighttech-unicorn",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-08-04",
@@ -1101,7 +1267,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://www.truckingdive.com/news/trimac-acquires-california-freight/827112/",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-08-03",
@@ -1117,7 +1284,10 @@
   "pe": true,
   "backfill": true,
   "id": "https://www.3i.com/media/news/2026/regional-rail-expands-northeast-network-with-the-acquisition-of-the-massachusetts-central-railroad/",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "3i"
+  ]
  },
  {
   "date": "2026-07-22",
@@ -1133,7 +1303,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://www.businesswire.com/news/home/20260722491907/en/",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-07-21",
@@ -1149,7 +1320,10 @@
   "pe": true,
   "backfill": true,
   "id": "https://www.prnewswire.com/news-releases/medspeed-joins-forces-with-am-tran-strengthening-presence-across-california-302829972.html",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "Water Street Healthcare Partners"
+  ]
  },
  {
   "date": "2026-07-09",
@@ -1165,7 +1339,12 @@
   "pe": true,
   "backfill": true,
   "id": "https://www.ttnews.com/articles/stg-exits-chapter-11",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "Fortress Investment Group",
+   "Fidelity Management & Research",
+   "Invesco Senior Secured Management"
+  ]
  },
  {
   "date": "2026-07-08",
@@ -1181,7 +1360,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://www.ccjdigital.com/business/mergers-acquisitions/article/15829461/fleet-safety-tech-merger-nauto-nexar-unite",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-07-06",
@@ -1197,7 +1377,10 @@
   "pe": true,
   "backfill": true,
   "id": "https://www.freightwaves.com/news/private-equity-firm-acquires-kl-freight-management",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "Argosy Private Equity"
+  ]
  },
  {
   "date": "2026-07-03",
@@ -1213,7 +1396,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://www.essers.com/news/article/5283/",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-07-01",
@@ -1229,7 +1413,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://www.ccjdigital.com/business/mergers-acquisitions/article/15829051/ceva-logistics-acquiring-fedex-supply-chain-for-14b",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-06-25",
@@ -1245,7 +1430,11 @@
   "pe": true,
   "backfill": true,
   "id": "https://www.businesswire.com/news/home/20260625911146/en/maxwell-street-partners-with-masterpiece-and-boxart-establishing-vertically-integrated-fine-art-logistics-platform",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "Maxwell Street Capital Partners",
+   "Littlejohn & Co."
+  ]
  },
  {
   "date": "2026-06-24",
@@ -1261,7 +1450,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://www.freightwaves.com/news/from-trucks-to-trade-compliance-logistics-firms-make-strategic-buys",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-06-24",
@@ -1277,7 +1467,11 @@
   "pe": true,
   "backfill": true,
   "id": "https://www.freightwaves.com/news/quad-c-backs-fast-growing-north-carolina-transport-group-with-investment",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "Quad-C Management",
+   "Carousel Capital"
+  ]
  },
  {
   "date": "2026-06-23",
@@ -1293,7 +1487,10 @@
   "pe": true,
   "backfill": true,
   "id": "https://airfreight.news/articles/full/imperative-logistics-acquires-jose-d-gonzalez-chbstrengthening-customs-brokerage-trade-compliance-and-cross-border-capabilities",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "Littlejohn & Co."
+  ]
  },
  {
   "date": "2026-06-22",
@@ -1309,7 +1506,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://www.freightwaves.com/news/after-a-five-year-wait-c-h-robinson-makes-an-acquisition",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-06-18",
@@ -1325,7 +1523,10 @@
   "pe": true,
   "backfill": true,
   "id": "https://www.freightwaves.com/news/rbw-logistics-acquires-warehousing-unit-from-world-group",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "LongueVue Capital"
+  ]
  },
  {
   "date": "2026-06-15",
@@ -1341,7 +1542,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://www.freightwaves.com/news/lrt-group-acquires-f2f-transport",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-06-08",
@@ -1357,7 +1559,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://www.freightwaves.com/news/ai-powered-broker-fura-announces-latest-acquisition",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-06-04",
@@ -1373,7 +1576,10 @@
   "pe": true,
   "backfill": true,
   "id": "https://www.freightwaves.com/news/sp-global-warns-of-looming-problems-at-odyssey-as-it-cuts-rating",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "The Jordan Company"
+  ]
  },
  {
   "date": "2026-06-02",
@@ -1389,12 +1595,15 @@
   "pe": true,
   "backfill": true,
   "id": "https://www.freightwaves.com/news/pe-firm-open-road-ventures-acquires-intermodal-3pl-double-stack",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "Open Road Ventures"
+  ]
  },
  {
   "date": "2026-05-27",
   "target": "SCL Cold Chain",
-  "buyer": "RealCold",
+  "buyer": "RealCold (backed by Related Fund Management)",
   "seller": "",
   "type": "Strategic acquisition",
   "mode": "wh",
@@ -1402,10 +1611,13 @@
   "summary": "The Florida cold storage operator bought an Irving, Texas, provider of temperature-controlled logistics, mainly for drug makers.",
   "source": "Dallas Innovates",
   "url": "https://dallasinnovates.com/irving-based-scl-cold-chain-acquired-by-floridas-realcold/",
-  "pe": false,
+  "pe": true,
   "backfill": true,
   "id": "https://dallasinnovates.com/irving-based-scl-cold-chain-acquired-by-floridas-realcold/",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "Related Fund Management"
+  ]
  },
  {
   "date": "2026-05-26",
@@ -1421,7 +1633,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://nasdaq.com/press-release/global-e-enhance-logistics-offering-acquisition-passport-us-based-e-commerce",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-05-13",
@@ -1437,7 +1650,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://www.freightwaves.com/news/freight-market-pushes-another-wave-of-trucking-firms-into-bankruptcy",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-05-11",
@@ -1453,7 +1667,10 @@
   "pe": true,
   "backfill": true,
   "id": "https://stonepeak.com/news/stonepeak-to-acquire-bmo-transportation-and-vendor-finance",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "Stonepeak"
+  ]
  },
  {
   "date": "2026-04-24",
@@ -1469,7 +1686,10 @@
   "pe": true,
   "backfill": false,
   "id": "https://www.trucknews.com/business-management/dynamic-connections-buys-safe-transportation/1003213748/",
-  "first_seen": "2026-12-18"
+  "first_seen": "2026-12-18",
+  "sponsors": [
+   "Shore Capital Partners"
+  ]
  },
  {
   "date": "2026-04-23",
@@ -1485,7 +1705,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://www.globenewswire.com/news-release/2026/04/23/3279731/0/en/descartes-acquires-idelic.html",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-04-23",
@@ -1501,7 +1722,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://www.prnewswire.com/news-releases/metro-supply-chain-group-inc-acquires-warehousing-assets-in-the-southern-us-from-br-williams-302751918.html",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-04-22",
@@ -1517,7 +1739,10 @@
   "pe": true,
   "backfill": true,
   "id": "https://www.einpresswire.com/article/907358164/tti-logistics-acquires-fry-wagner-logistics",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "LongueVue Capital"
+  ]
  },
  {
   "date": "2026-04-22",
@@ -1533,7 +1758,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://www.newsfilecorp.com/release/291019/dqs-solutions-staffing-announces-strategic-acquisition-of-comprehensive-logistics-creating-an-integrated-north-american-logistics-powerhouse",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-04-17",
@@ -1549,7 +1775,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://www.businesswire.com/news/home/20260417578056/en/loop-raises-$95m-series-c-to-scale-its-ai-platform-across-the-supply-chain",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-04-17",
@@ -1565,7 +1792,11 @@
   "pe": true,
   "backfill": true,
   "id": "https://octus.com/resources/articles/americas-leveraged-finance-weekly-primary-market-deal-flow-picks-up-as-geopolitical-fears-wane/",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "Greenbriar Equity Group",
+   "The Jordan Company"
+  ]
  },
  {
   "date": "2026-04-15",
@@ -1581,7 +1812,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://www.fleetowner.com/news/mergers-acquistions/news/55371107/acquisitions-partnerships-carrier-logistics-truckstop-and-ta-dedicated-deals-drive-ai-and-freight-expansion",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-04-15",
@@ -1597,7 +1829,10 @@
   "pe": true,
   "backfill": true,
   "id": "https://www.freightwaves.com/news/mudflap-parade",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "I Squared Capital"
+  ]
  },
  {
   "date": "2026-04-13",
@@ -1613,7 +1848,10 @@
   "pe": true,
   "backfill": true,
   "id": "https://www.ccjdigital.com/technology/article/15822084/stg-acquires-carrier-logistics-inc-to-launch-ainative-ltl-platform",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "Symphony Technology Group"
+  ]
  },
  {
   "date": "2026-04-10",
@@ -1629,7 +1867,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://www.accessnewswire.com/newsroom/en/sports-leisure-and-entertainment/the-brandpoint-platform-launches-with-acquisition-of-franklin-logi-1156654",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-04-09",
@@ -1645,7 +1884,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://www.supplychain247.com/article/project44-lunapath-ai-execution-acquisition",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-04-09",
@@ -1661,12 +1901,13 @@
   "pe": false,
   "backfill": true,
   "id": "https://www.railwayage.com/freight/short-lines-regionals/omnitrax-expands-national-rail-network-into-arkansas/?rachannel=news",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-04-07",
   "target": "Wize Load",
-  "buyer": "Truckstop.com",
+  "buyer": "Truckstop.com (majority owned by ICONIQ Capital)",
   "seller": "",
   "type": "Strategic acquisition",
   "mode": "tech",
@@ -1674,10 +1915,13 @@
   "summary": "The load board operator bought a pricing tool for heavy and oversized freight and renamed it Truckstop Heavy Haul Rates.",
   "source": "TheTrucker.com",
   "url": "https://www.thetrucker.com/trucking-news/business/truckstop-com-acquires-wize-load",
-  "pe": false,
+  "pe": true,
   "backfill": true,
   "id": "https://www.thetrucker.com/trucking-news/business/truckstop-com-acquires-wize-load",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "ICONIQ Capital"
+  ]
  },
  {
   "date": "2026-04-07",
@@ -1693,7 +1937,10 @@
   "pe": true,
   "backfill": true,
   "id": "https://airfreight.news/articles/full/oia-global-acquires-cargo-services-inc",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "LDI"
+  ]
  },
  {
   "date": "2026-04-06",
@@ -1709,7 +1956,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://finance.yahoo.com/economy/policy/articles/california-drayage-carrier-enters-bankruptcy-114500160.html",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-04-06",
@@ -1725,7 +1973,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://www.trucknews.com/business-management/groundlinx-logistics-buys-global-net-logistics/1003212269",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-04-03",
@@ -1741,7 +1990,10 @@
   "pe": true,
   "backfill": true,
   "id": "https://irei.com/news/igneo-infrastructure-partners-announces-establishment-of-cold-storage-platform-with-acquisition-of-mattingly-cold-storage/",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "Igneo Infrastructure Partners"
+  ]
  },
  {
   "date": "2026-03-24",
@@ -1757,7 +2009,10 @@
   "pe": true,
   "backfill": true,
   "id": "https://www.cahill.com/news/firm-news/2026-03-24-cahill-represents-lead-arrangers-in-echo-103-billion-credit-facility",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "The Jordan Company"
+  ]
  },
  {
   "date": "2026-03-19",
@@ -1773,7 +2028,10 @@
   "pe": true,
   "backfill": true,
   "id": "https://www.businesswire.com/news/home/20260319652607/en/allstates-worldcargo-acquires-elitexpo-expanding-tradeshow-logistics-capabilities",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "Clarendon Capital"
+  ]
  },
  {
   "date": "2026-03-10",
@@ -1789,7 +2047,10 @@
   "pe": true,
   "backfill": true,
   "id": "https://www.freightwaves.com/news/latest-deal-bolsters-redwoods-managed-transportation-offering",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "AEA Investors"
+  ]
  },
  {
   "date": "2026-03-06",
@@ -1805,7 +2066,10 @@
   "pe": true,
   "backfill": true,
   "id": "https://www.freightwaves.com/news/redwood-logistics-acquires-laredo-customs-broker-eelco",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "AEA Investors"
+  ]
  },
  {
   "date": "2026-03-03",
@@ -1821,7 +2085,14 @@
   "pe": true,
   "backfill": true,
   "id": "https://www.freightwaves.com/news/thoma-bravo-to-acquire-wwex-group-combine-with-auctane",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "Thoma Bravo",
+   "CVC Capital Partners",
+   "Providence Equity Partners",
+   "Ridgemont Equity Partners",
+   "PSG"
+  ]
  },
  {
   "date": "2026-03-03",
@@ -1837,7 +2108,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://www.truckingdive.com/news/ace-doran-adds-nhh-services-equipment-staff-as-new-division/813760/",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-02-24",
@@ -1853,7 +2125,10 @@
   "pe": true,
   "backfill": true,
   "id": "https://finance.yahoo.com/news/velocity-vehicles-debt-rating-slashed-120000988.html",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "Cranemere"
+  ]
  },
  {
   "date": "2026-02-23",
@@ -1869,7 +2144,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://www.freightwaves.com/?p=570867",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-02-17",
@@ -1885,7 +2161,10 @@
   "pe": true,
   "backfill": true,
   "id": "https://www.prnewswire.com/news-releases/diverse-logistics-and-pulse-final-mile-merge-to-create-scaled-big--bulky-final-mile-logistics-company-302689770.html",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "Argosy Private Equity"
+  ]
  },
  {
   "date": "2026-02-17",
@@ -1901,7 +2180,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://www.truckingdive.com/news/estes-logistics-acquires-key-trucking-kent-washington/812337/",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-02-16",
@@ -1917,7 +2197,10 @@
   "pe": true,
   "backfill": true,
   "id": "https://www.hapag-lloyd.com/en/company/ir/financial-news/financial-news.iry-2026.irid-1618896611.html",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "FIMI Opportunity Funds"
+  ]
  },
  {
   "date": "2026-02-16",
@@ -1933,7 +2216,11 @@
   "pe": true,
   "backfill": true,
   "id": "https://www.aitworldwide.com/newsroom/strategic-partnership-with-greenbriar-equity-group/",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "Greenbriar Equity Group",
+   "The Jordan Company"
+  ]
  },
  {
   "date": "2026-02-11",
@@ -1949,7 +2236,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://finance.yahoo.com/news/startup-courier-gofo-acquires-cirro-141919720.html",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-02-10",
@@ -1965,7 +2253,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://www.freightwaves.com/news/new-territory-rxo-debt-rating-from-moodys-now-below-investment-grade-cutoff",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-02-04",
@@ -1981,7 +2270,10 @@
   "pe": true,
   "backfill": true,
   "id": "https://www.freightwaves.com/news/allstates-worldcargo-acquires-customs-broker-promptus",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "Clarendon Capital"
+  ]
  },
  {
   "date": "2026-02-02",
@@ -1997,7 +2289,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://www.freightwaves.com/news/genlogs-raises-60m-series-b-to-enhance-supply-chain-intelligence-and-security",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-01-28",
@@ -2013,7 +2306,10 @@
   "pe": true,
   "backfill": true,
   "id": "https://www.freightwaves.com/news/cma-cgm-in-joint-venture-for-us-global-container-terminals",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "Stonepeak"
+  ]
  },
  {
   "date": "2026-01-28",
@@ -2029,7 +2325,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://www.ccjdigital.com/business/article/15815768/werner-enterprises-acquires-firstfleet-for-245m",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-01-28",
@@ -2045,7 +2342,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://www.freightwaves.com/news/datatruck-raises-12m-to-build-the-ai-native-operating-system-for-long-haul",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-01-27",
@@ -2061,7 +2359,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://investors.fedex.com/news-and-events/investor-news/investor-news-details/2026/fedex-announces-pricing-of-fedex-freights-3-7-billion-offering-of-senior-notes-in-connection-with-planned-spin-off/default.aspx",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-01-26",
@@ -2077,7 +2376,10 @@
   "pe": true,
   "backfill": true,
   "id": "https://finance.yahoo.com/news/paladin-capital-files-chapter-11-224301716.html",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "Paladin Capital"
+  ]
  },
  {
   "date": "2026-01-21",
@@ -2093,7 +2395,11 @@
   "pe": true,
   "backfill": true,
   "id": "https://www.ttnews.com/articles/echo-acquires-its-logistics",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "The Jordan Company",
+   "GHK Capital Partners"
+  ]
  },
  {
   "date": "2026-01-21",
@@ -2109,7 +2415,12 @@
   "pe": true,
   "backfill": true,
   "id": "https://www.businesswire.com/news/home/20260121652454/en/lone-star-acquires-alliance-ground-international",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "Lone Star Funds",
+   "Greenbriar Equity Group",
+   "Audax Private Equity"
+  ]
  },
  {
   "date": "2026-01-20",
@@ -2125,7 +2436,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://www.globenewswire.com/news-release/2026/01/20/3221802/0/en/d-h-acquires-fulfillment-com-expanding-its-third-party-logistics-capabilities.html",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-01-16",
@@ -2141,7 +2453,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://www.stb.gov/news-communications/latest-news/pr-26-02/",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-01-12",
@@ -2157,7 +2470,12 @@
   "pe": true,
   "backfill": true,
   "id": "https://www.truckingdive.com/news/stg-logistics-chapter-11-bankruptcy/809392/",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "Wind Point Partners",
+   "Oaktree Capital Management",
+   "Duration Capital Partners"
+  ]
  },
  {
   "date": "2026-01-09",
@@ -2173,7 +2491,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://www.ccjdigital.com/business/mergers-acquisitions/article/15814385/dsv-divests-usa-truck-to-private-arkansasbased-ownership-group",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2026-01-08",
@@ -2189,7 +2508,10 @@
   "pe": true,
   "backfill": true,
   "id": "https://www.ccjdigital.com/business/mergers-acquisitions/article/15814295/dart-transit-acquired",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": [
+   "Avkha Equity Holdings"
+  ]
  },
  {
   "date": "2026-01-05",
@@ -2205,7 +2527,8 @@
   "pe": false,
   "backfill": true,
   "id": "https://www.prnewswire.com/news-releases/stord-acquires-shipwire-from-ceva-logistics-extending-nationwide-and-global-coverage-302652820.html",
-  "first_seen": "2026-12-15"
+  "first_seen": "2026-12-15",
+  "sponsors": []
  },
  {
   "date": "2025-12-22",
@@ -2775,7 +3098,7 @@
  {
   "date": "2025-09-05",
   "target": "Three Notch Railway",
-  "buyer": "Pinsly Railroad Co.",
+  "buyer": "Pinsly Railroad Co. (backed by Macquarie Infrastructure Partners)",
   "seller": "Genesee & Wyoming",
   "type": "Strategic acquisition",
   "mode": "rail",
@@ -2783,8 +3106,10 @@
   "summary": "Pinsly agreed to buy a 36-mile Alabama short line interchanging with CSX at Georgiana from Genesee & Wyoming, subject to an STB exemption.",
   "source": "Trains",
   "url": "https://www.trains.com/?p=237810",
-  "pe": false,
-  "sponsors": [],
+  "pe": true,
+  "sponsors": [
+   "Macquarie Infrastructure Partners"
+  ],
   "backfill": true,
   "id": "https://www.trains.com/?p=237810",
   "first_seen": "2026-12-24"
@@ -2829,7 +3154,7 @@
  {
   "date": "2025-08-21",
   "target": "Denim",
-  "buyer": "Truckstop.com",
+  "buyer": "Truckstop.com (majority owned by ICONIQ Capital)",
   "seller": "",
   "type": "Strategic acquisition",
   "mode": "tech",
@@ -2837,8 +3162,10 @@
   "summary": "Truckstop.com bought a freight fintech offering invoicing automation, factoring and payments for carriers and brokers, rebranding it Denim, Powered by Truckstop.com.",
   "source": "Commercial Carrier Journal",
   "url": "https://www.ccjdigital.com/business/mergers-acquisitions/article/15753580/truckstopcom-acquires-transportation-fintech-company-denim",
-  "pe": false,
-  "sponsors": [],
+  "pe": true,
+  "sponsors": [
+   "ICONIQ Capital"
+  ],
   "backfill": true,
   "id": "https://www.ccjdigital.com/business/mergers-acquisitions/article/15753580/truckstopcom-acquires-transportation-fintech-company-denim",
   "first_seen": "2026-12-24"
