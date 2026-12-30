@@ -370,6 +370,28 @@ def headline(D, S, dated=False):
     return first, (also + rest).strip()
 
 
+def page_title(D, S):
+    """(the page's headline, the bold line under it). The headline names what stands out most; the line gives its figure and the rest."""
+    first, rest = headline(D, S)
+    detail = first.split(": ", 1)[1]
+    bad = standout(D, S, max(day(r[2]) for r in readings(D)))
+    if not bad:
+        return "No pinch points stand out at U.S. ports right now", f"{detail[0].upper()}{detail[1:]} {rest}".strip()
+    if bad[0] == 0:                                              # "an average of 19.3" needs its ships back
+        detail = "the line averages " + detail.removeprefix("an average of ").replace(",", " ships,", 1)
+    if bad[0] == 1:
+        detail = detail.replace(" days", " days for a truck", 1)
+    if bad[0] == 3:
+        detail = detail.replace("they sit", "boxes sit", 1)
+    what, where = {0: ("The line of ships waiting for a berth", "at U.S. ports"),
+                   1: ("Truck pickup", "at the Port of Los Angeles"),
+                   2: ("On-dock rail", "at Southern California ports" if southern_california(D) else "at the Port of Los Angeles"),
+                   3: ("Getting boxes out", "at the Port of New York and New Jersey"),
+                   4: ("Terminal time for trucks", "at the Port of New York and New Jersey")}[bad[0]]
+    still, easing = ("still ", ", though easing") if ", though easing:" in first else ("", "")
+    return f"{what} is {still}the {'main ' if bad[1:] else ''}pinch point {where}{easing}", f"{detail[0].upper()}{detail[1:]} {rest}".strip()
+
+
 def long_beach(D):
     """The port's count of boxes waiting for a train. Left out once it is more than two weeks behind Los Angeles."""
     late = [(day(r["date"]), r["rail_9"] / r["rail"]) for r in D.get("lb_rail", [])[-1:]]
@@ -469,11 +491,12 @@ def body(D):
              "<b>Dwell times.</b> Los Angeles reports boxes leaving by truck (\"local\") apart from those leaving by train. New York/New Jersey gives one figure for boxes leaving the terminal and another for rail. Los Angeles averages don't include Long Beach."]
     lb = D.get("lb_rail", [])[-1:] if long_beach(D) else []
     dates = (f"ships {dlabel(last[0])}, Los Angeles {dlabel(x['date'])}, " + (f"Long Beach {dlabel(lb[0]['date'])}, " if lb else "") + f"New York/New Jersey the week to {dlabel(ny['date'])}, truck trips {bt.mlabel(t[0])}")
+    title, under = page_title(D, S)
     return f"""
 <div class="kick">Port Congestion</div>
-<h1 class="t">How congested U.S. ports are</h1>
+<h1 class="t">{title}</h1>
 <p class="dek">Ships waiting for a berth, how long import boxes sit, and truck times at the largest container ports. Each source reports on its own schedule. Latest readings: {dates}. For volumes, origins and freight cost, see the <a href="../ports/">Port Tracker</a>.</p>
-<p class="head"><b>{" ".join(headline(D, S)).strip()}</b></p>
+<p class="head"><b>{under}</b></p>
 <nav class="toc" aria-label="On this page"><a href="#ships">Ships waiting</a><a href="#dwell">Dwell times</a><a href="#trucks">Truck times</a><a href="#sources">Sources and method</a></nav>
 {scores_html(S)}
 <h2 id="ships">Ships waiting</h2>
