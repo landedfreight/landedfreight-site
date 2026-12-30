@@ -1,6 +1,7 @@
 """Build the Macro tracker page (landedfreight.com/macro).
 
 Usage: python3 scripts/build_macro.py [SITE_DIR] [--cache DIR]
+       python3 scripts/build_macro.py [SITE_DIR] --tracker-only   (no FRED: only the parts below that use the port tracker)
 
 Pulls public U.S. government series from FRED (St. Louis Fed), no key needed:
 Census retail sales, durable goods orders, inventories-to-sales ratios, housing
@@ -10,13 +11,16 @@ and the long-distance truckload producer price index; EIA on-highway diesel.
 
 Tariff and import data, and the editor's read on demand, inventories and
 tariffs, come from data/econ_tracker.json, which build_trackers.py writes from
-the port tracker each month. If that file is missing, those parts are skipped.
+the port tracker whenever it builds the Ports page. If that file is missing, those
+parts are skipped. The build stops if the file and the Ports page show different
+12-month import growth, so the two pages can't drift apart.
 """
 import csv
 import html
 import io
 import json
 import os
+import re
 import sys
 import urllib.request
 
@@ -177,16 +181,27 @@ SPARK_JS = """<script>
 """
 
 
-def build(out, cache=None):
-    data = {sid: fetch(sid, cache) for sid in SERIES}
-    econ_path = os.path.join(out, "data", "econ_tracker.json")
-    econ = json.load(open(econ_path)) if os.path.exists(econ_path) else {}
+def load_econ(out):
+    path = os.path.join(out, "data", "econ_tracker.json")
+    return json.load(open(path)) if os.path.exists(path) else {}
 
-    sections = []
-    for key, title, sids in GROUPS:
-        cards = "".join(card(s, data[s]) for s in sids)
-        sections.append(f'<h2 id="{key}">{title}</h2><div class="inds">{cards}</div>')
 
+def check_ports_match(out, econ):
+    """Stop if the Ports page shows a different 12-month import growth from data/econ_tracker.json."""
+    path = os.path.join(out, "ports", "index.html")
+    yoy = [v for v in (econ.get("inventory") or {}).get("imports_yoy") or [] if v is not None]
+    if not yoy or not os.path.exists(path):
+        return
+    m = re.search(r'<b>([^<]+)</b><div class="l">Imports, last 12 months</div>', open(path, encoding="utf-8").read())
+    if not m:
+        print("WARN: no 12-month import figure found on the Ports page to compare with")
+    elif m.group(1) != bt.pct(yoy[-1]):
+        sys.exit(f"FAIL: Ports shows Top 10 imports {m.group(1)} over 12 months but data/econ_tracker.json has {bt.pct(yoy[-1])}. "
+                 "Rerun scripts/build_trackers.py with the current port tracker data, which updates both pages.")
+
+
+def tracker_parts(econ):
+    """The parts of the page that come from the port tracker: the "Our read" box, and the trade and tariffs section."""
     charts = []
     inv = econ.get("inventory") or {}
     if inv.get("months"):
@@ -208,7 +223,38 @@ def build(out, cache=None):
                 for g in tar.get("groups", [])]
         tariff_html = tchart + bt.num_table(["Origin", f"Rate, {bt.mlabel(tar['rm'])}", "Last 12 months"], rows)
 
-    read = bt.glance("Our read", econ.get("drivers_rows", []))
+    return bt.glance("Our read", econ.get("drivers_rows", [])), f"{''.join(charts)}\n{tariff_html}\n"
+
+
+def refresh_tracker_parts(out):
+    """Bring an already built Macro page in line with data/econ_tracker.json, leaving the FRED indicators as they are."""
+    path = os.path.join(out, "macro", "index.html")
+    if not os.path.exists(path):
+        return
+    econ = load_econ(out)
+    check_ports_match(out, econ)
+    read, trade = tracker_parts(econ)
+    page = open(path, encoding="utf-8").read()
+    for pattern, new in ((r'(<a href="#trade">Trade and tariffs</a></nav>\n).*?(\n<h2 id="demand">)', read),
+                         (r'(<h2 id="trade">Trade and tariffs</h2>\n).*?(<div class="brief">)', trade)):
+        page, n = re.subn(pattern, lambda m: m.group(1) + new + m.group(2), page, flags=re.S)
+        if n != 1:
+            sys.exit(f"FAIL: could not place the port tracker parts on the Macro page ({pattern[:40]}…)")
+    open(path, "w", encoding="utf-8").write(page)
+    print("updated the port tracker parts of macro/")
+
+
+def build(out, cache=None):
+    econ = load_econ(out)
+    check_ports_match(out, econ)
+    data = {sid: fetch(sid, cache) for sid in SERIES}
+
+    sections = []
+    for key, title, sids in GROUPS:
+        cards = "".join(card(s, data[s]) for s in sids)
+        sections.append(f'<h2 id="{key}">{title}</h2><div class="inds">{cards}</div>')
+
+    read, trade = tracker_parts(econ)
     latest = max(rows[-1][0] for sid, rows in data.items() if sid != "GASDESW")
     body = f"""
 <div class="kick">Macro Tracker · Updated as data is released</div>
@@ -218,9 +264,7 @@ def build(out, cache=None):
 {read}
 {''.join(sections)}
 <h2 id="trade">Trade and tariffs</h2>
-{''.join(charts)}
-{tariff_html}
-<div class="brief"><p><b>Get the Landed Freight weekly.</b> Every Monday: the freight stories that mattered, the deals behind them, and what to watch next. Free.</p><div class="form">{bt.FORM}</div></div>
+{trade}<div class="brief"><p><b>Get the Landed Freight weekly.</b> Every Monday: the freight stories that mattered, the deals behind them, and what to watch next. Free.</p><div class="form">{bt.FORM}</div></div>
 <h2>Sources and method</h2>
 <p class="note">All indicators except existing home sales and the Cass Freight Index are public U.S. government data, retrieved from FRED (Federal Reserve Bank of St. Louis): Census Bureau retail sales, durable goods orders, inventories-to-sales ratios, housing starts, permits and new home sales; Federal Reserve industrial production; Bureau of Labor Statistics employment and the producer price index for long-distance general-freight truckload; Energy Information Administration on-highway diesel. Existing home sales are copyrighted data from the National Association of Realtors, reprinted with permission via FRED, which provides the latest 13 months. The Cass Freight Index (shipments and expenditures) is copyrighted by Cass Information Systems, Inc., retrieved from FRED; it covers North American for-hire freight paid through Cass and is not seasonally adjusted, so compare it with the same month a year earlier. Changes compare the latest reading with the same month (or week) a year earlier. Container imports are loaded TEUs at the top 10 U.S. ports from our Port Tracker; effective tariff rates are Census calculated duties divided by imports for consumption.</p>
 """
@@ -253,4 +297,7 @@ if __name__ == "__main__":
         i = args.index("--cache")
         cache = args[i + 1]
         del args[i:i + 2]
-    build(args[0] if args else os.path.join(os.path.dirname(__file__), ".."), cache)
+    only = "--tracker-only" in args
+    args = [a for a in args if a != "--tracker-only"]
+    site = args[0] if args else os.path.join(os.path.dirname(__file__), "..")
+    refresh_tracker_parts(site) if only else build(site, cache)

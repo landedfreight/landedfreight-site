@@ -491,4 +491,6 @@ if __name__ == "__main__":
     build_ports(port, out)
     build_air(air, out)
     write_econ(port, out)
+    import build_macro  # here, because build_macro imports this file
+    build_macro.refresh_tracker_parts(out)
     print("built ports/ and air/ for", port["rm"], air["rm"])
