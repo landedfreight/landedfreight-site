@@ -97,7 +97,6 @@ background-image:repeating-linear-gradient(90deg,#00000014 0,#00000014 4px,#ffff
 .sns .won{grid-column:1/-1;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:0 10px;line-height:1.15}
 .sns .won b{font-size:clamp(20px,5.6vw,28px);font-weight:800}
 .sns .won span{font-size:clamp(15px,4.3vw,21px);font-weight:600}
-.sns .won u{font-weight:800;text-decoration-thickness:2px;text-underline-offset:3px}
 .sns .g0{background-color:#f3922b;color:#17202b}
 .sns .g1{background-color:#2257a6;color:#fff}
 .sns .g2{background-color:#bf2f1d;color:#fff}
@@ -198,10 +197,10 @@ hit.addEventListener("pointerleave",()=>{tip.style.display="none";cr.setAttribut
 <script defer src="/sort-and-seg/links.js"></script>
 <script>
 {
-const PUZZLE={"no": 1, "groups": [{"name": "Trailer types", "words": ["CONESTOGA", "FLATBED", "LOWBOY", "REEFER"]}, {"name": "Extra lines on the invoice", "words": ["DETENTION", "LAYOVER", "LUMPER", "PER DIEM"]}, {"name": "Double ___", "words": ["BROKER", "CLUTCH", "DROP", "STACK"]}, {"name": "Hiding an animal", "words": ["CH^ASS^IS", "D^EMU^RRAGE", "D^RAY^AGE", "G^ANT^RY"]}], "first": ["CHASSIS", "LUMPER", "STACK", "DEMURRAGE", "REEFER", "DRAYAGE", "BROKER", "DETENTION", "PER DIEM", "GANTRY", "LOWBOY", "CLUTCH", "DROP", "LAYOVER", "CONESTOGA", "FLATBED"]},SHARE='landedfreight.com/sort-and-seg';
-const SQ=['🟧','🟦','🟥','⬜'],MAX=4,KEY='sort-and-seg-'+PUZZLE.no;
-const $=i=>document.getElementById(i),plain=w=>w.replaceAll('^','');
-const groupOf={};PUZZLE.groups.forEach((g,i)=>g.words.forEach(w=>groupOf[plain(w)]=i));
+const PUZZLE={"no": 1, "rev": 2, "groups": [{"name": "Extra lines on the invoice", "words": ["DETENTION", "LAYOVER", "LUMPER", "PER DIEM"]}, {"name": "Trailer types", "words": ["CONESTOGA", "FLATBED", "LOWBOY", "REEFER"]}, {"name": "Freight animals", "words": ["GOOSENECK", "PIGGYBACK", "PUP", "YARD GOAT"]}, {"name": "Double ___", "words": ["BROKER", "CLUTCH", "DROP", "STACK"]}], "first": ["GOOSENECK", "LUMPER", "STACK", "LOWBOY", "REEFER", "YARD GOAT", "BROKER", "DETENTION", "PER DIEM", "PUP", "FLATBED", "CLUTCH", "DROP", "LAYOVER", "CONESTOGA", "PIGGYBACK"]},SHARE='landedfreight.com/sort-and-seg';
+const SQ=['🟧','🟦','🟥','⬜'],MAX=4,KEY='sort-and-seg-'+PUZZLE.no+'.'+PUZZLE.rev;
+const $=i=>document.getElementById(i);
+const groupOf={};PUZZLE.groups.forEach((g,i)=>g.words.forEach(w=>groupOf[w]=i));
 const fresh=()=>({order:[...PUZZLE.first],found:[],tries:[],sel:[]});
 let S=fresh();
 
@@ -219,7 +218,7 @@ function valid(d){
 }
 
 function wonRow(g,isNew){
-  const G=PUZZLE.groups[g],words=G.words.map(w=>w.replace(/\^(.+)\^/,'<u>$1</u>')).join(', ');
+  const G=PUZZLE.groups[g],words=G.words.join(', ');
   return `<div class="won g${g}${isNew?' new':''}"><b>${G.name}</b><span>${words}</span></div>`;
 }
 

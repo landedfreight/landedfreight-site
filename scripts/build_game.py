@@ -1,8 +1,8 @@
 """Build sort-and-seg/index.html: Sort & Seg, the freight word puzzle.
 
 Usage: python3 scripts/build_game.py [SITE_DIR]
-The puzzle is data/puzzle.json: groups run easiest to hardest, ^letters^ are underlined once solved, "first" is the opening order.
-A new puzzle needs a new "no", or returning players see their old game.
+The puzzle is data/puzzle.json: groups run easiest to hardest, "first" is the opening order.
+Raise "no" for a new puzzle, and "rev" when words in the same puzzle change, so that a game saved on a phone starts fresh.
 """
 import json
 import os
@@ -33,7 +33,6 @@ background-image:repeating-linear-gradient(90deg,#00000014 0,#00000014 4px,#ffff
 .sns .won{grid-column:1/-1;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:0 10px;line-height:1.15}
 .sns .won b{font-size:clamp(20px,5.6vw,28px);font-weight:800}
 .sns .won span{font-size:clamp(15px,4.3vw,21px);font-weight:600}
-.sns .won u{font-weight:800;text-decoration-thickness:2px;text-underline-offset:3px}
 .sns .g0{background-color:#f3922b;color:#17202b}
 .sns .g1{background-color:#2257a6;color:#fff}
 .sns .g2{background-color:#bf2f1d;color:#fff}
@@ -107,9 +106,9 @@ GAME = r"""
 JS = r"""
 {
 const PUZZLE=__PUZZLE__,SHARE='__SHARE__';
-const SQ=['🟧','🟦','🟥','⬜'],MAX=4,KEY='sort-and-seg-'+PUZZLE.no;
-const $=i=>document.getElementById(i),plain=w=>w.replaceAll('^','');
-const groupOf={};PUZZLE.groups.forEach((g,i)=>g.words.forEach(w=>groupOf[plain(w)]=i));
+const SQ=['🟧','🟦','🟥','⬜'],MAX=4,KEY='sort-and-seg-'+PUZZLE.no+'.'+PUZZLE.rev;
+const $=i=>document.getElementById(i);
+const groupOf={};PUZZLE.groups.forEach((g,i)=>g.words.forEach(w=>groupOf[w]=i));
 const fresh=()=>({order:[...PUZZLE.first],found:[],tries:[],sel:[]});
 let S=fresh();
 
@@ -127,7 +126,7 @@ function valid(d){
 }
 
 function wonRow(g,isNew){
-  const G=PUZZLE.groups[g],words=G.words.map(w=>w.replace(/\^(.+)\^/,'<u>$1</u>')).join(', ');
+  const G=PUZZLE.groups[g],words=G.words.join(', ');
   return `<div class="won g${g}${isNew?' new':''}"><b>${G.name}</b><span>${words}</span></div>`;
 }
 
@@ -232,7 +231,7 @@ SIGNUP = ('<div class="brief" id="signup"><p><b>Get the Landed Freight weekly.</
 
 
 def html(puzzle, share="landedfreight.com/sort-and-seg"):
-    words = [w.replace("^", "") for g in puzzle["groups"] for w in g["words"]]
+    words = [w for g in puzzle["groups"] for w in g["words"]]
     assert len(set(words)) == 16 and sorted(words) == sorted(puzzle["first"]), "the opening order must hold the same 16 words"
     body = f"""
 <h1 class="t">Sort &amp; Seg</h1>
