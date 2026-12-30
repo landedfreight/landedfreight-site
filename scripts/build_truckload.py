@@ -286,6 +286,8 @@ def performance(C, M, mk):
         mv = bm_["b"] - bm_["a"]
         t += (f" {big['name'].replace(' intermodal', '')}, the largest of them, moved {abs(big['vy']):.1f}% {'more' if big['vy'] > 0 else 'fewer'} loads and "
               + ("kept about the same share of revenue." if abs(mv) < .3 else f"kept {'more' if mv > 0 else 'less'} of each dollar."))
+    if grow and mk["pm"] < "2027-04":  # the editor's own call (Dec 30, 2026); drops off once second-quarter 2027 prices are in
+        t += " Intermodal moves mostly on contract, not spot rates, so a meaningful turn in prices likely won't show up until the second quarter of 2027."
     li.append(("Intermodal is gaining freight faster than price." if grow else "Intermodal is improving." if bet(I) == len(I) else "Intermodal is weaker." if not bet(I) else "Intermodal is mixed.", t))
     # brokers
     G = [r for r in C["brokers"] if r["gmh"]]
@@ -403,7 +405,7 @@ def build(out, cache=None):
     M = margins(C)
     qy, qn = C["quarters"][-1][:4], int(C["quarters"][-1][-1])
     dsl = lambda y: (lambda v: sum(v) / len(v) if v else None)([v for d, v in F["GASDESW"] if d[:4] == str(y) and (int(d[5:7]) - 1) // 3 + 1 == qn])
-    lead, why = performance(C, M, dict(tl=tl, im=im, iu=iu, tt=tt, trucks=ty, net=run, asof=last, lost=lost, dq=dsl(qy), dq0=dsl(int(qy) - 1), dn=F["GASDESW"][-1][1]))
+    lead, why = performance(C, M, dict(pm=F[ids[1]][-1][0][:7], tl=tl, im=im, iu=iu, tt=tt, trucks=ty, net=run, asof=last, lost=lost, dq=dsl(qy), dq0=dsl(int(qy) - 1), dn=F["GASDESW"][-1][1]))
     med = lambda k: statistics.median(r[k] for r in M["tl"])
     verdict = re.search(r'class="vd">(.*?)</p>', lead)[1]
     links = {}
