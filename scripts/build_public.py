@@ -43,8 +43,16 @@ def chart_of_week(s, site):
     return s[:a] + block + s[b:]
 
 
+def game_links(s):
+    """Load the word game's links (home page box and footer link). They show themselves from the date in sort-and-seg/links.js."""
+    if "/sort-and-seg/links.js" in s or "</body>" not in s:
+        return s
+    i = s.rindex("</body>")
+    return s[:i] + '<script defer src="/sort-and-seg/links.js"></script>\n' + s[i:]
+
+
 def build(src, dst):
-    s = unwrap(open(src, encoding="utf-8").read())
+    s = game_links(unwrap(open(src, encoding="utf-8").read()))
     s = chart_of_week(s, os.path.dirname(os.path.abspath(dst)))
     start = s.index("const D=[\n") + len("const D=[\n")
     end = s.index("\n];", start)

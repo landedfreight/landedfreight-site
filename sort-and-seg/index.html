@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sort &amp; Seg · Landed Freight</title>
+<meta name="description" content="A freight word puzzle: sixteen trade terms, four hidden groups, four mistakes allowed.">
+<meta property="og:title" content="Sort &amp; Seg · Landed Freight"><meta property="og:description" content="A freight word puzzle: sixteen trade terms, four hidden groups, four mistakes allowed.">
+<meta property="og:url" content="https://landedfreight.com/sort-and-seg/"><meta property="og:type" content="website"><meta property="og:site_name" content="Landed Freight">
+<meta property="og:image" content="https://landedfreight.com/og/sort-and-seg.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sort &amp; Seg · Landed Freight"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="32x32"><link rel="icon" type="image/svg+xml" href="../favicon.svg"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7ece6,#1c1512);--card:light-dark(#fbf5f1,#261c18);--ink:light-dark(#1a1817,#f3e9e4);--mute:light-dark(#5c534e,#b9aaa2);--rule:light-dark(#e2d0c6,#3d2e28);--teal:light-dark(#0d7680,#3fb3bd);--s1:light-dark(#0d7680,#2a9ca6);--s2:light-dark(#b8325a,#e0638d);--neg:light-dark(#b23a2e,#e07a6e)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif}
+a{color:inherit}h1,h2,h3{margin:0;line-height:1.2}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px}
+.sitenav{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:4px 18px;font-size:13px;font-weight:600;padding:10px 0 0}
+.sitenav a{text-decoration:none;color:var(--mute)}.sitenav a:hover,.sitenav a[aria-current]{color:var(--teal)}
+header{padding:10px 0 0}
+.mini{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.mini svg{width:40px;height:40px}.mini span{font-size:30px;font-weight:800;letter-spacing:-.03em}
+.dbl{margin-top:12px;border-top:4px solid var(--ink);border-bottom:1px solid var(--ink);height:4px}
+.kick{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--teal);margin:26px 0 4px}
+h1.t{font-size:clamp(30px,5vw,44px);font-weight:800;letter-spacing:-.02em}
+.dek{color:var(--mute);margin:6px 0 0;font-size:15px}
+.head{font-size:clamp(18px,2.2vw,21px);line-height:1.45;margin:20px 0 6px}
+.toc{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;font-weight:600;margin:14px 0 0}.toc a{color:var(--teal);text-decoration:none}.toc a:hover{text-decoration:underline}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:22px 0}
+.stats>div{padding:14px 14px 12px;border-right:1px solid var(--rule)}.stats>div:last-child{border-right:0}
+.stats b{display:block;font-size:26px;font-weight:800;line-height:1.1}
+.stats .l{font-size:14px;font-weight:600}.stats .c{font-size:13px;color:var(--teal);font-weight:600}.stats .s{font-size:13px;color:var(--mute)}
+h2{font-size:24px;font-weight:800;padding-bottom:6px;border-bottom:2px solid var(--ink);margin:40px 0 12px;scroll-margin-top:12px}
+h3{font-size:18px;font-weight:700}
+.cap,figcaption{font-size:14px;color:var(--mute);margin:0 0 8px}
+figure{margin:16px 0 4px}
+.chart{width:100%;height:auto;display:block}.chart.m{display:none}@media(max-width:640px){.chart.d{display:none}.chart.m{display:block}}
+.chart .grid{stroke:var(--rule);stroke-width:1}.chart .ax{font-size:12px;fill:var(--mute)}.chart .dl{font-size:13px;font-weight:600;fill:var(--ink)}
+.chart .cross{stroke:var(--mute);stroke-width:1}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:4px;line-height:1.4;display:none;z-index:9}
+.glance{margin:22px 0}.glance h3{font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:var(--teal);margin-bottom:4px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+.gt th,.gt td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--rule)}
+.gt thead th{font-size:13px;color:var(--mute);font-weight:600;border-bottom:1px solid var(--ink)}
+.gt tbody th{font-weight:700;width:16%}.gt td{width:46%}.gt td.read{color:var(--mute);width:38%}
+@media(max-width:640px){.gt thead{display:none}.gt tr{display:block;border-bottom:1px solid var(--rule);padding:8px 0}.gt th,.gt td{display:block;width:auto!important;border:0;padding:2px 0}.gt td.read::before{content:"Our read: ";font-weight:600}}
+.num{margin-top:14px}.num th{text-align:right;font-size:13px;color:var(--mute);font-weight:600;padding:8px 8px 6px;border-bottom:1px solid var(--ink)}
+.num th:first-child,.num td:first-child{text-align:left;padding-left:0}
+.num td{text-align:right;padding:8px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
+.num tr.tot td{font-weight:700;border-top:1px solid var(--ink)}.num td.neg{color:var(--neg)}
+.est{font-size:11px;color:var(--mute);margin-left:3px}
+.scroll{overflow-x:auto}
+.trend{margin:18px 0 28px}.trend h3{margin-bottom:4px}
+.take{font-weight:600;margin:4px 0 6px}
+.trend ul{padding-left:20px;margin:4px 0}.trend li{margin:6px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.cards.two{grid-template-columns:repeat(auto-fit,minmax(380px,1fr))}@media(max-width:640px){.cards.two{grid-template-columns:1fr}}
+.card{background:var(--card);border-top:3px solid var(--teal);padding:14px 16px}
+.card .tag{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--teal);margin-bottom:2px}
+.card h3{font-size:17px;margin-bottom:6px}.card p{margin:0;font-size:15px}
+.card ul{padding-left:18px;margin:0}.card li{margin:6px 0;font-size:15px}.card li span{color:var(--mute)}
+.brief{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;margin:40px 0 0;padding:16px 18px;background:var(--card);border-left:5px solid var(--teal)}
+.brief p{margin:0;font-size:15px;flex:1 1 340px}.brief p b{font-weight:800}
+.brief .form{flex:0 1 400px;min-height:50px;position:relative}
+.brief .form iframe{display:block;max-width:100%}
+.brief.top{margin:18px 0 6px;padding:10px 16px}.brief.top p{font-size:15px}
+.note{font-size:14px;color:var(--mute)}
+h3.sm{font-size:15px;margin:14px 0 4px}ul.src{font-size:14px;color:var(--mute);padding-left:18px;margin:0}ul.src li{margin:3px 0}
+footer{border-top:3px solid var(--ink);margin-top:44px;padding:16px 0 32px;font-size:14px;color:var(--mute)}footer p{margin:4px 0}footer .flinks{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0}footer .flinks a{color:var(--ink);font-weight:600;text-decoration:none}footer .flinks a:hover{text-decoration:underline}
+
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 28px}.hd .mini{flex:none}
+.navs{display:flex;flex-direction:column;align-items:flex-end;gap:7px}.hd .sitenav{padding:0;font-size:14px}
+.trk{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 18px;font-size:14px;font-weight:600}
+.ng{display:flex;gap:2px 10px;align-items:baseline;white-space:nowrap}.ng b{font-weight:800;color:var(--ink)}.ng a{color:var(--mute);text-decoration:none}.ng a:hover,.ng a[aria-current]{color:var(--teal)}.ng a[aria-current]{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:860px){.hd{flex-direction:column;align-items:stretch}.navs{align-items:flex-start}.hd .sitenav,.trk{justify-content:flex-start}}
+@media(max-width:640px){.trk{flex-direction:column;gap:6px}.ng b{width:104px}}
+
+:root{--sky:light-dark(#ffc9a6,#2a1b3d);--low:light-dark(#ffe9d2,#5a3350);--sun:light-dark(#fff4dc,#f6e3c5);--far:light-dark(#efa98c,#3d2549);--sea:light-dark(#0a4a54,#082630);--crest:light-dark(#2b7580,#17444f);--hull:light-dark(#1a1817,#0f0d0c);--rail:light-dark(#5c534e,#6b5f59);--keel:light-dark(#b8325a,#8f2646);--box:light-dark(#0d7680,#1c7f89)}
+h1.t{margin-top:22px}.sns{margin:16px 0 0}
+@media(max-width:640px){.trk{display:none!important}.sns{margin-inline:-20px}h1.t{margin-top:14px}.dek{margin-top:2px!important}}
+.sns .scene{position:relative;overflow:hidden;padding:22px 16px 0;background:linear-gradient(var(--sky),var(--low))}
+.sns .sun,.sns .far,.sns .crane{position:absolute;pointer-events:none}
+.sns .sun{width:150px;height:150px;top:14px;right:20px}
+@media(max-width:640px){.sns .sun{top:-40px;right:-40px}}
+.sns .crane{width:150px;height:143px;bottom:12px;display:none}
+@media(min-width:860px){.sns .crane{display:block}}
+.sns .far{left:0;bottom:0;width:100%;height:190px}
+.sns .ship{position:relative;max-width:600px;margin:0 auto}
+.sns .ship{transition:transform .7s ease-out}
+.sns #board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:0 6px}
+.sns #board>*{height:clamp(62px,17vw,92px);border-radius:3px;font-family:"Barlow Condensed","Arial Narrow",sans-serif;
+border:3px solid #0003;border-width:4px 3px;
+background-image:repeating-linear-gradient(90deg,#00000014 0,#00000014 4px,#ffffff0d 4px,#ffffff0d 6px,#0000 6px,#0000 12px)}
+.sns #board button{margin:0;padding:0 1px;background-color:var(--box);color:#fff;font-size:clamp(15px,4.2vw,27px);font-weight:700;line-height:1;white-space:nowrap;overflow:hidden;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .12s,background-color .12s}
+.sns #board button[aria-pressed=true]{background-color:#ffd447;color:#17202b;transform:translateY(-4px)}
+.sns .won{grid-column:1/-1;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:0 10px;line-height:1.15}
+.sns .won b{font-size:clamp(20px,5.6vw,28px);font-weight:800}
+.sns .won span{font-size:clamp(15px,4.3vw,21px);font-weight:600}
+.sns .won u{font-weight:800;text-decoration-thickness:2px;text-underline-offset:3px}
+.sns .g0{background-color:#f3922b;color:#17202b}
+.sns .g1{background-color:#2257a6;color:#fff}
+.sns .g2{background-color:#bf2f1d;color:#fff}
+.sns .g3{background-color:#fffdf7;color:#17202b}
+.sns .new{animation:sns-load .45s ease-out}
+@keyframes sns-load{from{transform:translateY(-22px);opacity:0}}
+.sns .hull{position:relative;margin-top:5px;color:#fff}
+.sns .hull>svg{position:absolute;left:0;width:100%}
+.sns .side{top:0;height:calc(100% - 64px)}
+.sns .keel{bottom:0;height:64px}
+.sns .in{position:relative;padding:12px 26px 80px}
+.sns #msg{min-height:26px;margin:0 0 8px;text-align:center;font-weight:700;font-size:17px}
+.sns .left{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:12px}
+.sns .left svg{width:22px;height:22px;flex:none}
+.sns .left .gone{opacity:.22}
+.sns .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.sns .row button{height:48px;padding:0 4px;border-radius:4px;border:2px solid #ffffff8c;background:#0000;color:#fff;font:700 15px "Libre Franklin",system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+.sns .row button[aria-disabled=true]{opacity:.5}
+.sns .row .go{background:#fff;border-color:#fff;color:#17202b}
+.sns #end{text-align:center}
+.sns #end h2{font-size:clamp(23px,6.2vw,28px);font-weight:800;letter-spacing:-.02em;border:0;margin:0;padding:0;color:#fff}
+.sns #end p{margin:4px 0 10px}
+.sns #squares{margin:0 0 14px;font:24px/1.2 system-ui,sans-serif;letter-spacing:2px;-webkit-user-select:text;user-select:text}
+.sns #end .row{grid-template-columns:1fr 1fr}
+.sns .join{margin:14px 0 0!important;font-size:15px}
+.sns .join a{display:inline-block;padding:10px 2px;font-weight:700;color:#fff;text-underline-offset:3px}
+.sns [hidden]{display:none!important}
+.sns button:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 7px #17202b}
+.sns .sea{position:relative;height:64px;margin-top:-16px;background:var(--sea)}
+.sns .sea svg{display:block;position:absolute;left:0;width:100%}
+@media(hover:hover){.sns #board button:hover{filter:brightness(1.12)}
+.sns .row button:hover{border-color:#fff;filter:brightness(1.1)}}
+@media(prefers-reduced-motion:reduce){.sns *{transition:none!important;animation:none!important}}
+</style></head>
+<body>
+<header><div class="wrap">
+  <div class="hd"><a class="mini" href="../" aria-label="Landed Freight home"><svg viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" rx="4" fill="#0d7680"/><rect x="11" y="17" width="38" height="19" fill="#fff"/><g stroke="#0d7680" stroke-width="2.4"><line x1="18.5" y1="20" x2="18.5" y2="33"/><line x1="26" y1="20" x2="26" y2="33"/><line x1="33.5" y1="20" x2="33.5" y2="33"/><line x1="41" y1="20" x2="41" y2="33"/></g><rect x="7" y="39" width="46" height="4" fill="#fff"/></svg><span>Landed Freight</span></a>
+  <div class="navs"><nav class="sitenav" aria-label="Site"><a href="../">Home</a><a href="../deals/">Deals</a><a href="https://landedfreight.beehiiv.com/">Newsletter</a><a href="../about/">About</a></nav>
+  <nav class="trk" aria-label="Trackers"><span class="ng"><b>International</b><a href="../ports/">Ports</a><a href="../air/">Air</a></span><span class="ng"><b>Domestic</b><a href="../truckload/">Truckload &amp; intermodal</a><a href="../ltl/">LTL</a></span><span class="ng"><b>Economy</b><a href="../macro/">Macro</a></span></nav></div></div>
+  <div class="dbl"></div>
+</div></header>
+<main class="wrap">
+
+<h1 class="t">Sort &amp; Seg</h1>
+<p class="dek">The freight word puzzle. Sixteen containers, four groups of four: tap the four that belong together.</p>
+<div class="sns">
+<div class="scene">
+<svg class="sun" viewBox="0 0 190 190" aria-hidden="true"><circle cx="95" cy="95" r="95" fill="var(--sun)" opacity=".35"/><circle cx="95" cy="95" r="66" fill="var(--sun)"/></svg>
+<svg class="far" viewBox="0 0 1600 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="var(--far)" d="M0 190V132Q120 92 250 128T520 118T800 134T1080 112T1360 130T1600 108V190Z"/></svg>
+<svg class="crane" style="left:4px" viewBox="0 0 220 210" aria-hidden="true"><path fill="var(--far)" d="M78 210V62H0V52H78L104 8L130 52H220V62H130V210H120V130H88V210ZM88 120H120V62H88ZM92 52H117L104 28ZM30 62H34V92H46V104H18V92H30Z"/></svg>
+<svg class="crane" style="right:4px" viewBox="0 0 220 210" aria-hidden="true"><path fill="var(--far)" d="M78 210V62H0V52H78L104 8L130 52H220V62H130V210H120V130H88V210ZM88 120H120V62H88ZM92 52H117L104 28ZM30 62H34V92H46V104H18V92H30Z"/></svg>
+<div class="ship" id="ship">
+<div id="board" role="group" aria-label="Containers"></div>
+<div class="hull">
+<svg class="side" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--hull)" d="M0 0H100L97.5 100H2Z"/><path fill="var(--rail)" d="M0 0H100V3H0Z"/></svg>
+<svg class="keel" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--keel)" d="M2 0H97.5L93 100H5Z"/><path fill="#fff" opacity=".8" d="M2 0H97.5V5H2.2Z"/></svg>
+<div class="in">
+<p id="msg" role="status"></p>
+<div id="play">
+<div class="left" id="left"></div>
+<div class="row"><button id="shuffle">Shuffle</button><button id="clear">Deselect</button><button id="submit" class="go">Submit</button></div>
+</div>
+<div id="end" hidden>
+<h2 id="head" tabindex="-1"></h2><p id="sum"></p>
+<div id="squares"></div>
+<div class="row"><button id="again">Play again</button><button id="copy" class="go">Copy result</button></div>
+<p class="join">Free freight news every Monday. <a href="#signup">Subscribe</a></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sea" aria-hidden="true">
+<svg style="top:-9px;height:10px"><defs><pattern id="w1" width="48" height="10" patternUnits="userSpaceOnUse"><path fill="var(--sea)" d="M0 10V6Q12 -3 24 4T48 6V10Z"/></pattern></defs><rect width="100%" height="10" fill="url(#w1)"/></svg>
+<svg style="top:20px;height:46px"><defs><pattern id="w2" width="150" height="46" patternUnits="userSpaceOnUse"><path fill="none" stroke="var(--crest)" stroke-width="3" stroke-linecap="round" d="M10 8q10 -7 20 0t20 0M88 32q10 -7 20 0t20 0"/></pattern></defs><rect width="100%" height="46" fill="url(#w2)"/></svg>
+</div>
+</div>
+<noscript><p>The puzzle needs JavaScript to run.</p></noscript>
+<div class="brief" id="signup"><p><b>Get the Landed Freight weekly.</b> Every Monday: the freight stories that mattered, the deals behind them, and what to watch next. Free.</p><div class="form"><script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="413a8439-6584-4d7b-87b8-288c96a850b9"></script></div></div>
+
+</main>
+<footer><div class="wrap">
+  <p>Landed Freight is edited by Geoff Anderman, former CEO of a leading multimodal transportation and logistics provider.</p>
+  <p class="flinks"><a href="../about/">About</a><a href="../methods/">How we calculate our numbers</a><a href="../deals/">Deals archive</a><a href="../#signup">Free newsletter</a><a href="mailto:geoff@landedfreight.com">Contact</a></p>
+  <p>Research and information only, not investment advice.</p>
+</div></footer>
+<div class="tip" id="tip"></div>
+<script>
+document.querySelectorAll(".chart").forEach(function(svg){const D=JSON.parse(svg.dataset.d);
+const tip=document.getElementById("tip"),hit=svg.querySelector(".hit"),cr=svg.querySelector(".cross"),n=D.m.length;
+const fmt=v=>v==null?"–":D.f[0]==="pct"?(v*100).toFixed(1)+"%":D.f[0]==="usd"?"$"+Math.round(v).toLocaleString()+(D.f[1]?" "+D.f[1]:""):D.f[0]==="usdkg"?"$"+v.toFixed(2)+"/kg":Math.round(v).toLocaleString()+" "+D.f[1];
+function at(e){const r=svg.getBoundingClientRect(),sx=(e.clientX-r.left)*D.W/r.width,i=Math.max(0,Math.min(n-1,Math.round((sx-D.L)/((D.W-D.L-D.R)/(n-1)))));return [i,D.L+i*(D.W-D.L-D.R)/(n-1)]}
+hit.addEventListener("pointermove",e=>{const [i,x]=at(e);cr.setAttribute("x1",x);cr.setAttribute("x2",x);cr.setAttribute("visibility","visible");
+tip.innerHTML="<b>"+D.m[i]+"</b>"+D.s.map(s=>"<br>"+s[0]+": "+fmt(s[1][i])).join("");
+tip.style.display="block";tip.style.left=Math.min(e.clientX+14,innerWidth-220)+"px";tip.style.top=(e.clientY-10)+"px"});
+hit.addEventListener("pointerleave",()=>{tip.style.display="none";cr.setAttribute("visibility","hidden")});});
+</script>
+<script defer src="/sort-and-seg/links.js"></script>
+<script>
+{
+const PUZZLE={"no": 1, "groups": [{"name": "Trailer types", "words": ["CONESTOGA", "FLATBED", "LOWBOY", "REEFER"]}, {"name": "Extra lines on the invoice", "words": ["DETENTION", "LAYOVER", "LUMPER", "PER DIEM"]}, {"name": "Double ___", "words": ["BROKER", "CLUTCH", "DROP", "STACK"]}, {"name": "Hiding an animal", "words": ["CH^ASS^IS", "D^EMU^RRAGE", "D^RAY^AGE", "G^ANT^RY"]}], "first": ["CHASSIS", "LUMPER", "STACK", "DEMURRAGE", "REEFER", "DRAYAGE", "BROKER", "DETENTION", "PER DIEM", "GANTRY", "LOWBOY", "CLUTCH", "DROP", "LAYOVER", "CONESTOGA", "FLATBED"]},SHARE='landedfreight.com/sort-and-seg';
+const SQ=['🟧','🟦','🟥','⬜'],MAX=4,KEY='sort-and-seg-'+PUZZLE.no;
+const $=i=>document.getElementById(i),plain=w=>w.replaceAll('^','');
+const groupOf={};PUZZLE.groups.forEach((g,i)=>g.words.forEach(w=>groupOf[plain(w)]=i));
+const fresh=()=>({order:[...PUZZLE.first],found:[],tries:[],sel:[]});
+let S=fresh();
+
+const missed=()=>S.tries.filter(t=>!hit(t)).length;
+const hit=t=>t.every(w=>groupOf[w]===groupOf[t[0]]);
+const over=()=>S.found.length===4||missed()>=MAX;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const say=t=>{$('msg').textContent=t};
+
+function valid(d){
+  const known=a=>Array.isArray(a)&&a.every(w=>w in groupOf);
+  return d&&known(d.order)&&known(d.sel)&&d.sel.length<=4&&Array.isArray(d.found)&&d.found.every(g=>g in SQ)
+    &&d.order.length===16-4*d.found.length&&Array.isArray(d.tries)&&d.tries.every(t=>known(t)&&t.length===4);
+}
+
+function wonRow(g,isNew){
+  const G=PUZZLE.groups[g],words=G.words.map(w=>w.replace(/\^(.+)\^/,'<u>$1</u>')).join(', ');
+  return `<div class="won g${g}${isNew?' new':''}"><b>${G.name}</b><span>${words}</span></div>`;
+}
+
+function draw(newest=[]){
+  const done=over(),rest=done?[0,1,2,3].filter(g=>!S.found.includes(g)):[];
+  $('board').innerHTML=[...S.found,...rest].map(g=>wonRow(g,newest.includes(g)||rest.includes(g)&&newest.length)).join('')
+    +(done?'':S.order.map(w=>`<button data-w="${w}" aria-pressed="${S.sel.includes(w)}">${w}</button>`).join(''));
+  fit();state();
+  $('play').hidden=done;$('end').hidden=!done;$('msg').hidden=done;
+  if(done)finish();
+}
+
+function state(){
+  const m=missed();
+  $('ship').style.transform=`translateY(${m*9}px)`;
+  document.querySelectorAll('#board button').forEach(b=>b.setAttribute('aria-pressed',S.sel.includes(b.dataset.w)));
+  $('left').innerHTML='<span>Mistakes left: '+(MAX-m)+'</span>'+[0,1,2,3].map(i=>`<svg viewBox="0 0 22 22" aria-hidden="true"${i<MAX-m?'':' class="gone"'}><circle cx="11" cy="11" r="7.5" fill="none" stroke="#fff" stroke-width="6"/><circle cx="11" cy="11" r="7.5" fill="none" stroke="#f0522f" stroke-width="6" stroke-dasharray="5.89 5.89"/></svg>`).join('');
+  $('submit').setAttribute('aria-disabled',S.sel.length!==4);
+  $('clear').setAttribute('aria-disabled',!S.sel.length);
+  save();
+}
+
+// Shrinks a label only where a fallback font would overflow its container.
+function fit(){
+  document.querySelectorAll('#board button').forEach(b=>{b.style.fontSize='';let s=parseFloat(getComputedStyle(b).fontSize);
+    while(b.scrollWidth>b.clientWidth&&s>10)b.style.fontSize=(s-=.5)+'px'});
+}
+
+const squares=()=>S.tries.map(t=>t.map(w=>SQ[groupOf[w]]).join('')).join('\n');
+
+function finish(){
+  const m=missed(),won=S.found.length===4;
+  $('head').textContent=!won?'Refused at the dock':m===0?'Clean bill of lading':m===1?'Delivered, one exception':'Delivered with exceptions';
+  $('sum').textContent=!won?'That was your fourth mistake. The answers are above.':'All four groups sorted with '+(m===0?'no mistakes':m===1?'one mistake':m+' mistakes')+'.';
+  $('squares').innerHTML=squares().replaceAll('\n','<br>');
+  $('copy').textContent='Copy result';
+}
+
+function toggle(w){
+  const i=S.sel.indexOf(w);
+  if(i>=0)S.sel.splice(i,1);
+  else if(S.sel.length<4)S.sel.push(w);
+  else return say('Four is a full load. Drop one first.');
+  say('');state();
+}
+
+function submit(){
+  if(over())return;
+  if(S.sel.length!==4)return say('Pick four containers first.');
+  const t=S.order.filter(w=>S.sel.includes(w)),id=a=>[...a].sort().join();
+  if(S.tries.some(x=>id(x)===id(t)))return say('You already tried those four.');
+  S.tries.push(t);
+  if(hit(t)){
+    const g=groupOf[t[0]];
+    S.found.push(g);S.order=S.order.filter(w=>!t.includes(w));S.sel=[];
+    say('Loaded.');draw([g]);
+  }else{
+    const n=Math.max(...[0,1,2,3].map(g=>t.filter(w=>groupOf[w]===g).length));
+    if(over()){S.sel=[];draw([9])}
+    else{
+      say(n===3?'One away!':'Not a group.');state();
+      if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('#board [aria-pressed=true]').forEach(b=>
+        b.animate?.([0,-5,5,-4,4,0].map(x=>({transform:`translate(${x}px,-4px)`})),380));
+    }
+  }
+  if(over())$('head').focus({preventScroll:true});
+}
+
+async function copy(){
+  const m=missed(),won=S.found.length===4;
+  const text=`Sort & Seg No. ${PUZZLE.no}\n${won?(m?m+(m===1?' mistake':' mistakes'):'No mistakes'):'Refused at the dock'}\n${squares()}`+(SHARE?'\n'+SHARE:'');
+  let ok=false;
+  try{await navigator.clipboard.writeText(text);ok=true}catch(e){
+    const a=document.createElement('textarea');a.value=text;a.readOnly=true;a.style.cssText='position:fixed;top:0;opacity:0;font-size:16px';
+    document.body.append(a);a.select();a.setSelectionRange(0,text.length);
+    try{ok=document.execCommand('copy')}catch(e){}a.remove();
+  }
+  $('copy').textContent=ok?'Copied':'Copy result';
+  if(!ok)$('sum').textContent="Your browser wouldn't copy. Press and hold the squares to select them.";
+}
+
+function start(d){
+  if(!valid(d)){try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){d=null}}
+  S=valid(d)?d:fresh();
+  say('');draw();
+}
+
+$('board').addEventListener('click',e=>{const b=e.target.closest('button');if(b)toggle(b.dataset.w)});
+$('shuffle').onclick=()=>{mix(S.order);say('');draw()};
+$('clear').onclick=()=>{S.sel=[];say('');state()};
+$('submit').onclick=submit;
+$('copy').onclick=copy;
+$('again').onclick=()=>{S=fresh();mix(S.order);say('');draw()};
+addEventListener('resize',fit);
+document.fonts?.ready.then(fit);
+start();/*PREVIEW*/
+}
+</script>
+<script data-goatcounter="https://landedfreight.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>

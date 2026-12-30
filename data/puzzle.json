@@ -1,0 +1,7 @@
+{"no": 1,
+ "groups": [
+  {"name": "Trailer types", "words": ["CONESTOGA", "FLATBED", "LOWBOY", "REEFER"]},
+  {"name": "Extra lines on the invoice", "words": ["DETENTION", "LAYOVER", "LUMPER", "PER DIEM"]},
+  {"name": "Double ___", "words": ["BROKER", "CLUTCH", "DROP", "STACK"]},
+  {"name": "Hiding an animal", "words": ["CH^ASS^IS", "D^EMU^RRAGE", "D^RAY^AGE", "G^ANT^RY"]}],
+ "first": ["CHASSIS", "LUMPER", "STACK", "DEMURRAGE", "REEFER", "DRAYAGE", "BROKER", "DETENTION", "PER DIEM", "GANTRY", "LOWBOY", "CLUTCH", "DROP", "LAYOVER", "CONESTOGA", "FLATBED"]}
