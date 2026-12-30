@@ -387,7 +387,7 @@ def build_ports(p, out):
         c = dict(c, notes=[n.replace("(freight cost, ", "(") for n in c.get("notes", [])]
                  + [f"**Freight cost.** The freight cost figures, chart and table run through {mlabel(cost_rm)}; the text about them still covers {mlabel(census_rm)} until the next monthly update."])
     body = f"""
-<div class="kick">Port Volume Tracker · Monthly</div>
+<div class="kick">Port Tracker · Monthly</div>
 <h1 class="t">U.S. container imports and exports</h1>
 <p class="dek">Loaded containers (TEUs) at the ten largest U.S. container ports. Port volumes through {mlabel(rm)}; {through}.</p>
 <p class="head">{md(c.get('headline', ''))}</p>
@@ -405,7 +405,7 @@ def build_ports(p, out):
 """
     os.makedirs(os.path.join(out, "ports"), exist_ok=True)
     open(os.path.join(out, "ports", "index.html"), "w", encoding="utf-8").write(
-        page("Port Volume Tracker", "ports", "Loaded container imports and exports at the top 10 U.S. ports, with what's driving them, where they're going and what they cost. Updated monthly.", body))
+        page("Port Tracker", "ports", "Loaded container imports and exports at the top 10 U.S. ports, with what's driving them, where they're going and what they cost. Updated monthly.", body))
     import build_congestion                   # writes ports/congestion/, the line about it here, and the row of links for the Ports section
     build_congestion.apply(out)
 

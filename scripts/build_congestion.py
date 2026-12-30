@@ -472,7 +472,7 @@ def body(D):
     return f"""
 <div class="kick">Port Congestion</div>
 <h1 class="t">How congested U.S. ports are</h1>
-<p class="dek">Ships waiting for a berth, how long import boxes sit, and truck times at the largest container ports. Each source reports on its own schedule. Latest readings: {dates}. For volumes, origins and freight cost, see the <a href="../ports/">Port Volume Tracker</a>.</p>
+<p class="dek">Ships waiting for a berth, how long import boxes sit, and truck times at the largest container ports. Each source reports on its own schedule. Latest readings: {dates}. For volumes, origins and freight cost, see the <a href="../ports/">Port Tracker</a>.</p>
 <p class="head"><b>{" ".join(headline(D, S)).strip()}</b></p>
 <nav class="toc" aria-label="On this page"><a href="#ships">Ships waiting</a><a href="#dwell">Dwell times</a><a href="#trucks">Truck times</a><a href="#sources">Sources and method</a></nav>
 {scores_html(S)}
