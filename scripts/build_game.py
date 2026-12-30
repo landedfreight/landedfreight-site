@@ -56,7 +56,7 @@ background-image:repeating-linear-gradient(90deg,#00000014 0,#00000014 4px,#ffff
 .sns #end{text-align:center}
 .sns #end h2{font-size:clamp(23px,6.2vw,28px);font-weight:800;letter-spacing:-.02em;border:0;margin:0;padding:0;color:#fff}
 .sns #end p{margin:4px 0 10px}
-.sns #squares{margin:0 0 14px;font:24px/1.2 system-ui,sans-serif;letter-spacing:2px;-webkit-user-select:text;user-select:text}
+.sns #squares{margin:0 0 14px;font:24px/1.2 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",system-ui,sans-serif;letter-spacing:2px;-webkit-user-select:text;user-select:text}
 .sns #end .row{grid-template-columns:1fr 1fr}
 .sns .join{margin:14px 0 0!important;font-size:15px}
 .sns .join a{display:inline-block;padding:10px 2px;font-weight:700;color:#fff;text-underline-offset:3px}
