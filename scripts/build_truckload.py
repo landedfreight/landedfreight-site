@@ -88,7 +88,7 @@ def fleet_chart(K):
          + f'<line class="zero" x1="{x0 - 16}" x2="{x1 + bw + 16}" y1="{y(0)}" y2="{y(0)}"/>'
          + f'<text class="fy" x="{x0 + bw / 2}" y="{y(0) + 24}" text-anchor="middle">{e(K["periods"][0])}</text>'
          + f'<text class="fy" x="{x1 + bw / 2}" y="{y(0) + 24}" text-anchor="middle">Mid-{K["periods"][1][-4:]}</text>'
-         + f'<text class="fk pv" x="{x1 + bw + 14}" y="{y(p1 / 2) - 4:.1f}">Private owners</text><text class="fc pv" x="{x1 + bw + 14}" y="{y(p1 / 2) + 16:.1f}">about {pc(p1, p0)}</text>'
+         + f'<text class="fk pv" x="{x1 + bw + 14}" y="{y(p1 / 2) - 4:.1f}">Private owners</text><text class="fc pv" x="{x1 + bw + 14}" y="{y(p1 / 2) + 16:.1f}">{pc(p1, p0)}</text>'
          + f'<text class="fk rl" x="{x1 + bw + 14}" y="{y((p1 + t1) / 2) - 4:.1f}">Railroads</text><text class="fc rl" x="{x1 + bw + 14}" y="{y((p1 + t1) / 2) + 16:.1f}">{"down" if r1 <= r0 else "up"}</text>')
     lab = (f"Domestic container fleet, {K['periods'][0]}: {p0:,} private and {r0:,} railroad, {t0:,} in all. "
            f"{K['periods'][1]}: about {round(p1, -2):,} private and under {r1:,} railroad, about {round(t1, -2):,} in all.")
