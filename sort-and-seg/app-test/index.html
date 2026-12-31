@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinkedIn app test</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:linear-gradient(#ffc9a6,#ffe9d2 420px);color:#1a1817;font:17px/1.5 "Libre Franklin",system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:26px 20px 48px}
+h1{margin:0 0 10px;font-size:34px;line-height:1.05;font-weight:800;letter-spacing:-.025em}
+p{margin:0 0 12px}.stop{margin:16px 0;padding:12px 14px;background:#a3180b;color:#fff;border-radius:6px;font-weight:600}
+nav{display:grid;gap:14px;margin:18px 0 24px}
+nav button{border:0;text-align:left;width:100%;font-family:inherit;cursor:pointer;display:flex;align-items:center;gap:16px;min-height:72px;padding:10px 18px;border-radius:6px;background:#ffd447;color:#17202b;box-shadow:0 5px 0 #b98a00;text-decoration:none;font-weight:800;font-size:20px;touch-action:manipulation}
+nav button:active{transform:translateY(4px);box-shadow:0 1px 0 #b98a00}nav button:focus-visible{outline:3px solid #17202b;outline-offset:3px}
+nav b{font-size:40px;line-height:1}nav small{margin-left:auto;font-size:15px;font-weight:600}
+h2{margin:0 0 8px;font-size:20px;font-weight:800}
+pre{margin:0;padding:14px 16px;background:#fff;border-radius:6px;font:16px/1.45 system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+</style></head><body><main>
+<h1>Which button opens the app with the post?</h1>
+<p>Tap 1, then pick LinkedIn in your phone's share menu. Look at the box, close it, and come back here for the next one.</p>
+<p class="stop">Please don't press Post. Close the box each time.</p>
+<nav id="ways"></nav>
+<h2>What a good one looks like</h2>
+<p>The box starts with "Test" and the number you tapped, then these words. Button 3 should add the score picture. If LinkedIn isn't in the menu at all, note that too.</p>
+<pre id="post"></pre>
+</main><script>
+{
+const LINK='https://landedfreight.com/sort-and-seg/',E=encodeURIComponent;
+const post=`I sorted 16 freight terms into 4 hidden groups with 2 mistakes. Work in freight? I dare you to beat that.\n\nPlay Sort & Seg No. 1: ${LINK}\n\n🟧🟦🟧🟧\n🟥⬜⬜🟥\n🟧🟧🟧🟧\n🟦🟦🟦🟦\n🟥🟥🟥🟥\n⬜⬜⬜⬜`;
+let pic=null;
+fetch('/og/sort-and-seg-2-mistakes.png').then(r=>r.blob()).then(b=>{pic=new File([b],'sort-and-seg.png',{type:'image/png'})}).catch(()=>{});
+const NAMES=['The words','The words and the link','The words and the picture'];
+const WAYS=[t=>({text:t}),t=>({text:t.replace(LINK,'').replace(': \n','\n'),url:LINK}),t=>({text:t,files:[pic]})];
+document.getElementById('post').textContent=post;
+document.getElementById('ways').innerHTML=NAMES.map((n,i)=>`<button id="way-${i+1}" data-i="${i}"><b>${i+1}</b>${n}<small></small></button>`).join('');
+document.getElementById('ways').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  const i=+b.dataset.i,note=t=>b.querySelector('small').textContent=t;
+  if(!navigator.share)return note('No share menu here');
+  if(i===2&&!pic)return note('Wait, then tap again');
+  note('Tapped');navigator.share(WAYS[i](`Test ${i+1}. ${post}`)).catch(x=>{if(x.name!=='AbortError')note('Did not open')});
+});
+}
+</script></body></html>
