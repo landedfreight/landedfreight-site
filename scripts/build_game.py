@@ -6,8 +6,15 @@ puzzle goes up each Monday. The coming ones are kept in the editor's private dra
 the nightly refresh runs build_public.py, which copies each one into the home page (the "word-game" block) once it is due.
 The game page reads that block and opens on the newest puzzle whose Monday has started, midnight Central. The earlier ones stay
 playable from the numbers under the ship, and the last one stays up until another is due. Raise "rev" when words in a puzzle change, so that a game saved on a phone starts fresh.
+
+The share button on the results never posts anything. It opens LinkedIn with the post written, in the way that works on each device:
+its computer address on a computer, its share-a-link address with the whole post in place of the link on an iPhone (it worked on a real
+one on Dec 31, 2026), and the phone's share menu on Android. The post is always copied as well, to paste. Each result has a small
+page (RESULTS, below) that gives LinkedIn a preview card with the score and sends people on to the puzzle that was played.
+Those pages say nothing about any one puzzle, so a new puzzle needs no new page or picture.
 """
 import datetime
+import html as h
 import json
 import os
 import sys
@@ -17,6 +24,15 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_trackers as bt  # noqa: E402
 
 WEEKLY = datetime.datetime(2027, 1, 18, tzinfo=ZoneInfo("America/Chicago"))
+
+# What a player's network sees on the card under a shared result: heading for LinkedIn. The pictures are og/sort-and-seg-<key>.png.
+RESULTS = {
+    "clean": "No mistakes on Sort & Seg, the freight word puzzle. Can you match it?",
+    "1-mistake": "1 mistake on Sort & Seg, the freight word puzzle. Can you beat it?",
+    "2-mistakes": "2 mistakes on Sort & Seg, the freight word puzzle. Can you beat it?",
+    "3-mistakes": "3 mistakes on Sort & Seg, the freight word puzzle. Can you beat it?",
+    "refused": "Sort & Seg, the freight word puzzle, won this one. Can you do better?",
+}
 
 CSS = r"""
 :root{--sky:light-dark(#ffc9a6,#2a1b3d);--low:light-dark(#ffe9d2,#5a3350);--sun:light-dark(#fff4dc,#f6e3c5);--far:light-dark(#efa98c,#3d2549);--sea:light-dark(#0a4a54,#082630);--crest:light-dark(#2b7580,#17444f);--hull:light-dark(#1a1817,#0f0d0c);--rail:light-dark(#5c534e,#6b5f59);--keel:light-dark(#b8325a,#8f2646);--box:light-dark(#0d7680,#1c7f89)}
@@ -64,11 +80,18 @@ background-image:repeating-linear-gradient(90deg,#00000014 0,#00000014 4px,#ffff
 .sns .row button{height:48px;padding:0 4px;border-radius:4px;border:2px solid #ffffff8c;background:#0000;color:#fff;font:700 15px "Libre Franklin",system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
 .sns .row button[aria-disabled=true]{opacity:.5}
 .sns .row .go{background:#fff;border-color:#fff;color:#17202b}
-.sns #end{text-align:center}
+.sns #end{text-align:center;padding-top:10px}
 .sns #end h2{font-size:clamp(23px,6.2vw,28px);font-weight:800;letter-spacing:-.02em;border:0;margin:0;padding:0;color:#fff}
 .sns #end p{margin:4px 0 10px}
 .sns #squares{margin:0 0 14px;font:24px/1.2 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",system-ui,sans-serif;letter-spacing:2px;-webkit-user-select:text;user-select:text}
 .sns #end .row{grid-template-columns:1fr 1fr}
+.sns .share,.sns #tip{scroll-margin-bottom:18px}
+.sns .share{display:block;margin:0 0 12px;padding:15px 12px 14px;border-radius:6px;background:#ffd447;color:#17202b;text-decoration:none;cursor:pointer;touch-action:manipulation;box-shadow:0 5px 0 #b98a00}
+.sns .share b{display:block;font-size:clamp(21px,5.9vw,27px);font-weight:800;line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+.sns .share span{display:block;margin-top:4px;font-size:15px;font-weight:600}
+.sns .share:active{transform:translateY(4px);box-shadow:0 1px 0 #b98a00}
+.sns .share:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.sns #tip{margin:14px 0;font-size:15px;line-height:1.45}.sns #tip:empty{display:none}.sns #tip a{display:inline-block;padding:6px 2px;color:#fff;font-weight:700;text-underline-offset:3px}
 .sns .join{margin:14px 0 0!important;font-size:15px}
 .sns .join a{display:inline-block;padding:10px 2px;font-weight:700;color:#fff;text-underline-offset:3px}
 .sns [hidden]{display:none!important}
@@ -76,7 +99,7 @@ background-image:repeating-linear-gradient(90deg,#00000014 0,#00000014 4px,#ffff
 .sns .sea{position:relative;height:64px;margin-top:-16px;background:var(--sea)}
 .sns .sea svg{display:block;position:absolute;left:0;width:100%}
 @media(hover:hover){.sns #board button:hover{filter:brightness(1.12)}
-.sns .row button:hover{border-color:#fff;filter:brightness(1.1)}}
+.sns .row button:hover{border-color:#fff;filter:brightness(1.1)}.sns .share:hover{background:#ffe07a}}
 @media(prefers-reduced-motion:reduce){.sns *{transition:none!important;animation:none!important}}
 """
 
@@ -101,7 +124,9 @@ GAME = r"""
 <div id="end" hidden>
 <h2 id="head" tabindex="-1"></h2><p id="sum"></p>
 <div id="squares"></div>
-<div class="row"><button id="again">Play again</button><button id="copy" class="go">Copy result</button></div>
+<a class="share" id="share" target="_blank" rel="noopener"><b></b><span></span></a>
+<p id="tip" role="status"></p>
+<div class="row"><button id="again">Play again</button><button id="copy">Copy result</button></div>
 <p class="join">Free freight news every Monday. <a href="#signup">Subscribe</a></p>
 </div>
 </div>
@@ -118,6 +143,14 @@ GAME = r"""
 JS = r"""
 {
 const FIRST=__PUZZLE__,SHARE='__SHARE__',WEEKLY=__WEEKLY__;
+const LINK='https://landedfreight.com/sort-and-seg/';
+// The share button and the post, for a game with no mistakes, a win with some, and a loss. {m} is "one mistake", "2 mistakes" and so on.
+const WORDS={
+  button:['Dare LinkedIn to match it','Dare LinkedIn to beat it','Dare LinkedIn to do better'],
+  post:['I sorted 16 freight terms into 4 hidden groups with zero mistakes. Work in freight? I dare you to match that.',
+    'I sorted 16 freight terms into 4 hidden groups with {m}. Work in freight? I dare you to beat that.',
+    '16 freight terms, 4 hidden groups, and this puzzle beat me. Work in freight? I dare you to do better.']};
+const IPHONE=/iPhone|iPod|iPad/.test(navigator.userAgent),ANDROID=/Android/.test(navigator.userAgent);
 const SQ=['🟧','🟦','🟥','⬜'],MAX=4;
 const $=i=>document.getElementById(i);
 let PUZZLE,KEY,groupOf;
@@ -177,6 +210,7 @@ function finish(){
   $('sum').textContent=!won?'That was your fourth mistake. The answers are above.':'All four groups sorted with '+(m===0?'no mistakes':m===1?'one mistake':m+' mistakes')+'.';
   $('squares').innerHTML=squares().replaceAll('\n','<br>');
   $('copy').textContent='Copy result';
+  dare();
 }
 
 function toggle(w){
@@ -206,21 +240,50 @@ function submit(){
         b.animate?.([0,-5,5,-4,4,0].map(x=>({transform:`translate(${x}px,-4px)`})),380));
     }
   }
-  if(over())$('head').focus({preventScroll:true});
+  if(over()){$('head').focus({preventScroll:true});$('share').scrollIntoView?.({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+}
+
+// Copies at once, inside the tap, because the page may lose focus to LinkedIn right after.
+async function put(text){
+  const was=document.activeElement,a=document.createElement('textarea');a.value=text;a.readOnly=true;a.style.cssText='position:fixed;top:0;opacity:0;font-size:16px';
+  document.body.append(a);a.select();a.setSelectionRange(0,text.length);
+  let ok=false;try{ok=document.execCommand('copy')}catch(e){}
+  a.remove();was?.focus?.({preventScroll:true});
+  if(!ok)try{await navigator.clipboard.writeText(text);ok=true}catch(e){}
+  return ok;
 }
 
 async function copy(){
   const m=missed(),won=S.found.length===4;
-  const text=`Sort & Seg No. ${PUZZLE.no}\n${won?(m?m+(m===1?' mistake':' mistakes'):'No mistakes'):'Refused at the dock'}\n${squares()}`+(SHARE?'\n'+SHARE:'');
-  let ok=false;
-  try{await navigator.clipboard.writeText(text);ok=true}catch(e){
-    const a=document.createElement('textarea');a.value=text;a.readOnly=true;a.style.cssText='position:fixed;top:0;opacity:0;font-size:16px';
-    document.body.append(a);a.select();a.setSelectionRange(0,text.length);
-    try{ok=document.execCommand('copy')}catch(e){}a.remove();
-  }
+  const ok=await put(`Sort & Seg No. ${PUZZLE.no}\n${won?(m?m+(m===1?' mistake':' mistakes'):'No mistakes'):'Refused at the dock'}\n${squares()}`+(SHARE?'\n'+SHARE:''));
   $('copy').textContent=ok?'Copied':'Copy result';
   if(!ok)$('sum').textContent="Your browser wouldn't copy. Press and hold the squares to select them.";
 }
+
+const kind=()=>S.found.length<4?2:missed()?1:0;
+const page=()=>{const m=missed();return LINK+['clean',m+(m===1?'-mistake':'-mistakes'),'refused'][kind()]+'/?no='+PUZZLE.no};
+const post=(link=page())=>{const m=missed();return WORDS.post[kind()].replace('{m}',m===1?'one mistake':m+' mistakes')+`\n\nPlay Sort & Seg No. ${PUZZLE.no}: ${link}\n\n${squares()}`};
+// Neither address is one LinkedIn documents for a written post, so the button also copies it.
+const linkedin=()=>IPHONE||ANDROID?'https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(post()):'https://www.linkedin.com/feed/?shareActive=true&text='+encodeURIComponent(post());
+function dare(){
+  $('share').querySelector('b').textContent=WORDS.button[kind()];
+  $('share').querySelector('span').textContent=IPHONE||ANDROID?'Your post is written. If LinkedIn opens empty, just paste it in.':'Your post is already written';
+  $('share').href=linkedin();
+  $('tip').textContent='';
+}
+$('share').onclick=async e=>{
+  const text=post(),sheet=ANDROID&&navigator.share;
+  const copied=put(text);
+  let menu=null;
+  if(sheet){e.preventDefault();try{menu=navigator.share({text})}catch(x){menu=Promise.reject(x)}menu.catch(()=>{})}
+  const paste=await copied?'If LinkedIn opens an empty post, paste. Yours is copied.':'';
+  const show=()=>$('tip').scrollIntoView?.({block:'nearest'});
+  $('tip').textContent=paste;
+  if(!sheet)return show();
+  const other=t=>{$('tip').innerHTML=(paste?paste+'<br>':'')+t+` <a href="${linkedin()}" target="_blank" rel="noopener">Open LinkedIn</a>`;show()};
+  other('LinkedIn not in the list?');
+  menu.catch(x=>{if(x?.name!=='AbortError')other('No share menu here?')});
+};
 
 function start(d){
   if(!valid(d)){try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){d=null}}
@@ -260,7 +323,7 @@ async function boot(){
   if(Date.now()>=WEEKLY){
     $('play').style.visibility='hidden';$('board').innerHTML='<div style="background:var(--box)"></div>'.repeat(16);
     const l=(await out()).filter(p=>p.at<=Date.now()).sort((a,b)=>a.no-b.no);
-    ALL=[FIRST,...l.filter(p=>p.no!==FIRST.no)];use(ALL[ALL.length-1]);
+    ALL=[FIRST,...l.filter(p=>p.no!==FIRST.no)];const asked=+(location.hash.match(/^#no-(\d+)$/)||[])[1];use(ALL.find(p=>p.no===asked)||ALL[ALL.length-1]);
     $('play').style.visibility='';
   }
   start();
@@ -294,11 +357,31 @@ def html(puzzle, share="landedfreight.com/sort-and-seg"):
     return page.replace("<script data-goatcounter", f"<script>{js}</script>\n<script data-goatcounter", 1)
 
 
+def result_page(key, title):
+    """A page that only LinkedIn and other preview readers stay on. People go straight to the puzzle in the link (?no=3)."""
+    url, desc = f"https://landedfreight.com/sort-and-seg/{key}/", "Sixteen freight terms, four hidden groups, four mistakes allowed. Free to play."
+    return f"""<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>{h.escape(title)}</title>
+<meta name="description" content="{desc}">
+<meta property="og:title" content="{h.escape(title)}"><meta property="og:description" content="{desc}">
+<meta property="og:url" content="{url}"><meta property="og:type" content="website"><meta property="og:site_name" content="Landed Freight">
+<meta property="og:image" content="https://landedfreight.com/og/sort-and-seg-{key}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{h.escape(title)}"><meta name="twitter:card" content="summary_large_image">
+<script>var n=new URLSearchParams(location.search).get('no');location.replace('/sort-and-seg/?ref=shared-score'+(/^[0-9]+$/.test(n)?'#no-'+n:''))</script>
+</head><body><p><a href="/sort-and-seg/">Play Sort &amp; Seg, the freight word puzzle</a></p></body></html>
+"""
+
+
 def build(site):
     page = html(json.load(open(os.path.join(site, "data", "puzzle.json"), encoding="utf-8")))
     os.makedirs(os.path.join(site, "sort-and-seg"), exist_ok=True)
     open(os.path.join(site, "sort-and-seg", "index.html"), "w", encoding="utf-8").write(page)
-    print("built sort-and-seg/")
+    for key, title in RESULTS.items():
+        os.makedirs(os.path.join(site, "sort-and-seg", key), exist_ok=True)
+        open(os.path.join(site, "sort-and-seg", key, "index.html"), "w", encoding="utf-8").write(result_page(key, title))
+    print("built sort-and-seg/ and its result pages")
 
 
 if __name__ == "__main__":
