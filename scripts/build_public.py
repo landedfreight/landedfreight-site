@@ -4,11 +4,15 @@ Usage: python3 scripts/build_public.py DRAFT.html index.html
 
 Deals rows (the D array) carry a 9th element "ok" once the editor has
 approved the Take. Rows without it are drafts and are left off the public page.
+The word game's coming puzzles wait in the draft too (see word_game) and are left off until they are due.
 Everything else is copied as is.
 """
+import datetime
 import json
 import os
+import re
 import sys
+from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -51,8 +55,56 @@ def game_links(s):
     return s[:i] + '<script defer src="/sort-and-seg/links.js"></script>\n' + s[i:]
 
 
+GAME = re.compile(r'(?:<!--word-game[^>]*-->\s*)?<script\b[^>]*\bword-game\b[^>]*>(.*?)</script>\s*', re.S)
+
+
+def puzzle(p):
+    """Unpack one puzzle from the draft: {"no", "rev", "from": Monday, "groups": [[name, "A, B, C, D"], ...], "first": 16 hex digits}."""
+    groups = [{"name": n, "words": [w.strip() for w in ws.split(",")]} for n, ws in p["groups"]]
+    words = [w for g in groups for w in g["words"]]
+    if len(groups) != 4 or len(set(words)) != 16 or sorted(p["first"]) != list("0123456789abcdef"):
+        raise ValueError("needs four groups of four different words and an opening order")
+    day = datetime.datetime.fromisoformat(p["from"]).replace(tzinfo=ZoneInfo("America/Chicago"))
+    return {"no": int(p["no"]), "rev": int(p["rev"]), "at": int(day.timestamp() * 1000), "groups": groups, "first": [words[int(c, 16)] for c in p["first"]]}
+
+
+def word_game(s, old, now=None):
+    """Keep the coming Sort & Seg puzzles off the public page. The draft holds one per Monday in its "word-game" block. A puzzle goes
+    into the public block when its Monday is under 12 hours away, so Sunday evening's build carries it, and the game page shows it from
+    midnight Central. Puzzles already out stay, even if the draft loses its block. A bad entry is held back and never stops the build."""
+    due = (now or datetime.datetime.now(datetime.timezone.utc)).timestamp() * 1000 + 12 * 36e5
+    m, before, out, held = GAME.search(s), GAME.search(old), {}, 0
+    try:
+        out = {p["no"]: p for p in json.loads(before.group(1))} if before else {}
+    except ValueError:
+        print("WARN: word game: could not read the puzzles already out")
+    try:
+        coming = json.loads(m.group(1)) if m else []
+    except ValueError:
+        coming = []
+        print("WARN: word game: the draft's word-game block does not parse; nothing new goes out")
+    for p in coming:
+        try:
+            q = puzzle(p)
+        except (ValueError, KeyError, TypeError) as e:
+            print(f"WARN: word game: a puzzle in the draft is damaged and held back ({type(e).__name__})")
+            continue
+        if q["at"] <= due:
+            out[q["no"]] = q
+        else:
+            held += 1
+    s = GAME.sub("", s)
+    if m or before:
+        print(f"word game: newest out is No. {max(out, default=1)}, {held} held back for later Mondays")
+    if out and "</head>" in s:
+        block = json.dumps([out[k] for k in sorted(out)], ensure_ascii=False).replace("</", "<\\/")
+        s = s.replace("</head>", f'<script type="application/json" id="word-game">{block}</script>\n</head>', 1)
+    return s
+
+
 def build(src, dst):
     s = game_links(unwrap(open(src, encoding="utf-8").read()))
+    s = word_game(s, open(dst, encoding="utf-8").read() if os.path.exists(dst) else "")
     s = chart_of_week(s, os.path.dirname(os.path.abspath(dst)))
     start = s.index("const D=[\n") + len("const D=[\n")
     end = s.index("\n];", start)

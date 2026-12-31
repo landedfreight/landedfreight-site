@@ -1,19 +1,31 @@
 """Build sort-and-seg/index.html: Sort & Seg, the freight word puzzle.
 
 Usage: python3 scripts/build_game.py [SITE_DIR]
-The puzzle is data/puzzle.json: groups run easiest to hardest, "first" is the opening order.
-Raise "no" for a new puzzle, and "rev" when words in the same puzzle change, so that a game saved on a phone starts fresh.
+data/puzzle.json is the first puzzle: groups run easiest to hardest, "first" is the opening order. From WEEKLY on, a new
+puzzle goes up each Monday. The coming ones are kept in the editor's private draft dashboard, never in this public repository:
+the nightly refresh runs build_public.py, which copies each one into the home page (the "word-game" block) once it is due.
+The game page reads that block and opens on the newest puzzle whose Monday has started, midnight Central. The earlier ones stay
+playable from the numbers under the ship, and the last one stays up until another is due. Raise "rev" when words in a puzzle change, so that a game saved on a phone starts fresh.
 """
+import datetime
 import json
 import os
 import sys
+from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_trackers as bt  # noqa: E402
 
+WEEKLY = datetime.datetime(2027, 1, 18, tzinfo=ZoneInfo("America/Chicago"))
+
 CSS = r"""
 :root{--sky:light-dark(#ffc9a6,#2a1b3d);--low:light-dark(#ffe9d2,#5a3350);--sun:light-dark(#fff4dc,#f6e3c5);--far:light-dark(#efa98c,#3d2549);--sea:light-dark(#0a4a54,#082630);--crest:light-dark(#2b7580,#17444f);--hull:light-dark(#1a1817,#0f0d0c);--rail:light-dark(#5c534e,#6b5f59);--keel:light-dark(#b8325a,#8f2646);--box:light-dark(#0d7680,#1c7f89)}
 h1.t{margin-top:22px}.sns{margin:16px 0 0}
+.past{margin:18px 0 0}.past h2{font-size:17px;font-weight:700;border:0;margin:0 0 8px;padding:0}
+.past div{display:flex;flex-wrap:wrap;gap:8px}
+.past button{min-width:64px;height:44px;padding:0 12px;border:2px solid var(--teal);border-radius:4px;background:#0000;color:var(--ink);font:700 15px "Libre Franklin",system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+.past button[aria-current=true]{background:var(--teal);color:var(--bg)}
+.past button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 @media(max-width:640px){.trk{display:none!important}.sns{margin-inline:-20px}h1.t{margin-top:14px}.dek{margin-top:2px!important}}
 .sns .scene{position:relative;overflow:hidden;padding:22px 16px 0;background:linear-gradient(var(--sky),var(--low))}
 .sns .sun,.sns .far,.sns .crane{position:absolute;pointer-events:none}
@@ -105,10 +117,12 @@ GAME = r"""
 
 JS = r"""
 {
-const PUZZLE=__PUZZLE__,SHARE='__SHARE__';
-const SQ=['🟧','🟦','🟥','⬜'],MAX=4,KEY='sort-and-seg-'+PUZZLE.no+'.'+PUZZLE.rev;
+const FIRST=__PUZZLE__,SHARE='__SHARE__',WEEKLY=__WEEKLY__;
+const SQ=['🟧','🟦','🟥','⬜'],MAX=4;
 const $=i=>document.getElementById(i);
-const groupOf={};PUZZLE.groups.forEach((g,i)=>g.words.forEach(w=>groupOf[w]=i));
+let PUZZLE,KEY,groupOf;
+const use=p=>{PUZZLE=p;KEY='sort-and-seg-'+p.no+'.'+p.rev;groupOf={};p.groups.forEach((g,i)=>g.words.forEach(w=>groupOf[w]=i))};
+use(FIRST);
 const fresh=()=>({order:[...PUZZLE.first],found:[],tries:[],sel:[]});
 let S=fresh();
 
@@ -134,7 +148,7 @@ function draw(newest=[]){
   const done=over(),rest=done?[0,1,2,3].filter(g=>!S.found.includes(g)):[];
   $('board').innerHTML=[...S.found,...rest].map(g=>wonRow(g,newest.includes(g)||rest.includes(g)&&newest.length)).join('')
     +(done?'':S.order.map(w=>`<button data-w="${w}" aria-pressed="${S.sel.includes(w)}">${w}</button>`).join(''));
-  fit();state();
+  fit();state();past();
   $('play').hidden=done;$('end').hidden=!done;$('msg').hidden=done;
   if(done)finish();
 }
@@ -222,7 +236,39 @@ $('copy').onclick=copy;
 $('again').onclick=()=>{S=fresh();mix(S.order);say('');draw()};
 addEventListener('resize',fit);
 document.fonts?.ready.then(fit);
-start();/*PREVIEW*/
+
+// From WEEKLY on, the puzzles that are out come from the block that the nightly build puts in the home page.
+const sound=p=>{try{const w=p.groups.flatMap(g=>g.words);return p.no>0&&p.groups.length===4&&new Set(w).size===16&&[...w].sort().join()===[...p.first].sort().join()}catch(e){return false}};
+const read=t=>JSON.parse(t).filter(sound),LIST='sort-and-seg-list';
+async function out(){
+  try{
+    const r=await Promise.race([fetch('/',{cache:'no-cache'}),new Promise((_,no)=>setTimeout(no,4000))]);
+    const t=new DOMParser().parseFromString(await r.text(),'text/html').getElementById('word-game').textContent,l=read(t);
+    try{localStorage.setItem(LIST,t)}catch(e){}
+    return l;
+  }catch(e){try{return read(localStorage.getItem(LIST))}catch(e){return[]}}
+}
+let ALL=[FIRST];
+// The numbers under the ship: this week's puzzle first, then every earlier one. Hidden while there is only one.
+function past(){
+  $('past').hidden=ALL.length<2;
+  $('past').querySelector('div').innerHTML=[...ALL].reverse().map(p=>{let d;try{d=JSON.parse(localStorage.getItem('sort-and-seg-'+p.no+'.'+p.rev))}catch(e){}
+    const won=d?.found?.length===4;return `<button data-no="${p.no}" aria-current="${p===PUZZLE}"${won?` aria-label="No. ${p.no}, solved"`:''}>No. ${p.no}${won?' ✓':''}</button>`}).join('');
+}
+$('past').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;use(ALL.find(p=>p.no===+b.dataset.no));start();$('ship').scrollIntoView({block:'center'})});
+async function boot(){
+  if(Date.now()>=WEEKLY){
+    $('play').style.visibility='hidden';$('board').innerHTML='<div style="background:var(--box)"></div>'.repeat(16);
+    const l=(await out()).filter(p=>p.at<=Date.now()).sort((a,b)=>a.no-b.no);
+    ALL=[FIRST,...l.filter(p=>p.no!==FIRST.no)];use(ALL[ALL.length-1]);
+    $('play').style.visibility='';
+  }
+  start();
+}
+// A tab left open for an hour or more looks for a new puzzle, unless a game is under way.
+const opened=Date.now();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()>=WEEKLY&&Date.now()-opened>36e5&&(over()||!S.tries.length))location.reload()});
+boot();/*PREVIEW*/
 }
 """
 
@@ -237,13 +283,14 @@ def html(puzzle, share="landedfreight.com/sort-and-seg"):
 <h1 class="t">Sort &amp; Seg</h1>
 <p class="dek">The freight word puzzle. Sixteen containers, four groups of four: tap the four that belong together.</p>
 {GAME.strip()}
+<nav class="past" id="past" aria-labelledby="past-h" hidden><h2 id="past-h">Every puzzle so far</h2><div></div></nav>
 <noscript><p>The puzzle needs JavaScript to run.</p></noscript>
 {SIGNUP}
 """
     page = bt.page("Sort & Seg", "sort-and-seg", "A freight word puzzle: sixteen trade terms, four hidden groups, four mistakes allowed.", body)
     page = page.replace("Libre+Franklin:wght@400;500;600;700;800&display", "Libre+Franklin:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700;800&display", 1)
     page = page.replace("</style></head>", CSS + "</style></head>", 1)
-    js = JS.replace("__PUZZLE__", json.dumps(puzzle).replace("</", "<\\/")).replace("__SHARE__", share)
+    js = JS.replace("__PUZZLE__", json.dumps(puzzle).replace("</", "<\\/")).replace("__SHARE__", share).replace("__WEEKLY__", str(int(WEEKLY.timestamp() * 1000)))
     return page.replace("<script data-goatcounter", f"<script>{js}</script>\n<script data-goatcounter", 1)
 
 

@@ -106,6 +106,13 @@ def main(path, today):
             errs.append(f"nav link missing: {n}")
     if 'property="og:image"' not in html:
         errs.append("link-preview (og:image) tag missing")
+    blocks = re.findall(r"<script\b[^>]*\bword-game\b[^>]*>(.*?)</script>", html, re.S)
+    late = dt.datetime.now(dt.timezone.utc).timestamp() * 1000 + 12 * 36e5
+    try:
+        if len(blocks) > 1 or any(p["at"] > late for b in blocks for p in json.loads(b)):
+            errs.append("a word game puzzle that is not due yet is on the public page")
+    except (ValueError, KeyError, TypeError):
+        errs.append("the word-game block is the draft's own or does not parse; build_public.py should have replaced it")
     m = re.search(r'id="hdate">([^<]*)', html)
     if not m:
         errs.append("dateline missing")

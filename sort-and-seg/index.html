@@ -78,6 +78,11 @@ footer{border-top:3px solid var(--ink);margin-top:44px;padding:16px 0 32px;font-
 
 :root{--sky:light-dark(#ffc9a6,#2a1b3d);--low:light-dark(#ffe9d2,#5a3350);--sun:light-dark(#fff4dc,#f6e3c5);--far:light-dark(#efa98c,#3d2549);--sea:light-dark(#0a4a54,#082630);--crest:light-dark(#2b7580,#17444f);--hull:light-dark(#1a1817,#0f0d0c);--rail:light-dark(#5c534e,#6b5f59);--keel:light-dark(#b8325a,#8f2646);--box:light-dark(#0d7680,#1c7f89)}
 h1.t{margin-top:22px}.sns{margin:16px 0 0}
+.past{margin:18px 0 0}.past h2{font-size:17px;font-weight:700;border:0;margin:0 0 8px;padding:0}
+.past div{display:flex;flex-wrap:wrap;gap:8px}
+.past button{min-width:64px;height:44px;padding:0 12px;border:2px solid var(--teal);border-radius:4px;background:#0000;color:var(--ink);font:700 15px "Libre Franklin",system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+.past button[aria-current=true]{background:var(--teal);color:var(--bg)}
+.past button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 @media(max-width:640px){.trk{display:none!important}.sns{margin-inline:-20px}h1.t{margin-top:14px}.dek{margin-top:2px!important}}
 .sns .scene{position:relative;overflow:hidden;padding:22px 16px 0;background:linear-gradient(var(--sky),var(--low))}
 .sns .sun,.sns .far,.sns .crane{position:absolute;pointer-events:none}
@@ -174,6 +179,7 @@ background-image:repeating-linear-gradient(90deg,#00000014 0,#00000014 4px,#ffff
 <svg style="top:20px;height:46px"><defs><pattern id="w2" width="150" height="46" patternUnits="userSpaceOnUse"><path fill="none" stroke="var(--crest)" stroke-width="3" stroke-linecap="round" d="M10 8q10 -7 20 0t20 0M88 32q10 -7 20 0t20 0"/></pattern></defs><rect width="100%" height="46" fill="url(#w2)"/></svg>
 </div>
 </div>
+<nav class="past" id="past" aria-labelledby="past-h" hidden><h2 id="past-h">Every puzzle so far</h2><div></div></nav>
 <noscript><p>The puzzle needs JavaScript to run.</p></noscript>
 <div class="brief" id="signup"><p><b>Get the Landed Freight weekly.</b> Every Monday: the freight stories that mattered, the deals behind them, and what to watch next. Free.</p><div class="form"><script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="413a8439-6584-4d7b-87b8-288c96a850b9"></script></div></div>
 
@@ -197,10 +203,12 @@ hit.addEventListener("pointerleave",()=>{tip.style.display="none";cr.setAttribut
 <script defer src="/sort-and-seg/links.js"></script>
 <script>
 {
-const PUZZLE={"no": 1, "rev": 2, "groups": [{"name": "Extra lines on the invoice", "words": ["DETENTION", "LAYOVER", "LUMPER", "PER DIEM"]}, {"name": "Trailer types", "words": ["CONESTOGA", "FLATBED", "LOWBOY", "REEFER"]}, {"name": "Freight animals", "words": ["GOOSENECK", "PIGGYBACK", "PUP", "YARD GOAT"]}, {"name": "Double ___", "words": ["BROKER", "CLUTCH", "DROP", "STACK"]}], "first": ["GOOSENECK", "LUMPER", "STACK", "LOWBOY", "REEFER", "YARD GOAT", "BROKER", "DETENTION", "PER DIEM", "PUP", "FLATBED", "CLUTCH", "DROP", "LAYOVER", "CONESTOGA", "PIGGYBACK"]},SHARE='landedfreight.com/sort-and-seg';
-const SQ=['🟧','🟦','🟥','⬜'],MAX=4,KEY='sort-and-seg-'+PUZZLE.no+'.'+PUZZLE.rev;
+const FIRST={"no": 1, "rev": 2, "groups": [{"name": "Extra lines on the invoice", "words": ["DETENTION", "LAYOVER", "LUMPER", "PER DIEM"]}, {"name": "Trailer types", "words": ["CONESTOGA", "FLATBED", "LOWBOY", "REEFER"]}, {"name": "Freight animals", "words": ["GOOSENECK", "PIGGYBACK", "PUP", "YARD GOAT"]}, {"name": "Double ___", "words": ["BROKER", "CLUTCH", "DROP", "STACK"]}], "first": ["GOOSENECK", "LUMPER", "STACK", "LOWBOY", "REEFER", "YARD GOAT", "BROKER", "DETENTION", "PER DIEM", "PUP", "FLATBED", "CLUTCH", "DROP", "LAYOVER", "CONESTOGA", "PIGGYBACK"]},SHARE='landedfreight.com/sort-and-seg',WEEKLY=1800252000000;
+const SQ=['🟧','🟦','🟥','⬜'],MAX=4;
 const $=i=>document.getElementById(i);
-const groupOf={};PUZZLE.groups.forEach((g,i)=>g.words.forEach(w=>groupOf[w]=i));
+let PUZZLE,KEY,groupOf;
+const use=p=>{PUZZLE=p;KEY='sort-and-seg-'+p.no+'.'+p.rev;groupOf={};p.groups.forEach((g,i)=>g.words.forEach(w=>groupOf[w]=i))};
+use(FIRST);
 const fresh=()=>({order:[...PUZZLE.first],found:[],tries:[],sel:[]});
 let S=fresh();
 
@@ -226,7 +234,7 @@ function draw(newest=[]){
   const done=over(),rest=done?[0,1,2,3].filter(g=>!S.found.includes(g)):[];
   $('board').innerHTML=[...S.found,...rest].map(g=>wonRow(g,newest.includes(g)||rest.includes(g)&&newest.length)).join('')
     +(done?'':S.order.map(w=>`<button data-w="${w}" aria-pressed="${S.sel.includes(w)}">${w}</button>`).join(''));
-  fit();state();
+  fit();state();past();
   $('play').hidden=done;$('end').hidden=!done;$('msg').hidden=done;
   if(done)finish();
 }
@@ -314,7 +322,39 @@ $('copy').onclick=copy;
 $('again').onclick=()=>{S=fresh();mix(S.order);say('');draw()};
 addEventListener('resize',fit);
 document.fonts?.ready.then(fit);
-start();/*PREVIEW*/
+
+// From WEEKLY on, the puzzles that are out come from the block that the nightly build puts in the home page.
+const sound=p=>{try{const w=p.groups.flatMap(g=>g.words);return p.no>0&&p.groups.length===4&&new Set(w).size===16&&[...w].sort().join()===[...p.first].sort().join()}catch(e){return false}};
+const read=t=>JSON.parse(t).filter(sound),LIST='sort-and-seg-list';
+async function out(){
+  try{
+    const r=await Promise.race([fetch('/',{cache:'no-cache'}),new Promise((_,no)=>setTimeout(no,4000))]);
+    const t=new DOMParser().parseFromString(await r.text(),'text/html').getElementById('word-game').textContent,l=read(t);
+    try{localStorage.setItem(LIST,t)}catch(e){}
+    return l;
+  }catch(e){try{return read(localStorage.getItem(LIST))}catch(e){return[]}}
+}
+let ALL=[FIRST];
+// The numbers under the ship: this week's puzzle first, then every earlier one. Hidden while there is only one.
+function past(){
+  $('past').hidden=ALL.length<2;
+  $('past').querySelector('div').innerHTML=[...ALL].reverse().map(p=>{let d;try{d=JSON.parse(localStorage.getItem('sort-and-seg-'+p.no+'.'+p.rev))}catch(e){}
+    const won=d?.found?.length===4;return `<button data-no="${p.no}" aria-current="${p===PUZZLE}"${won?` aria-label="No. ${p.no}, solved"`:''}>No. ${p.no}${won?' ✓':''}</button>`}).join('');
+}
+$('past').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;use(ALL.find(p=>p.no===+b.dataset.no));start();$('ship').scrollIntoView({block:'center'})});
+async function boot(){
+  if(Date.now()>=WEEKLY){
+    $('play').style.visibility='hidden';$('board').innerHTML='<div style="background:var(--box)"></div>'.repeat(16);
+    const l=(await out()).filter(p=>p.at<=Date.now()).sort((a,b)=>a.no-b.no);
+    ALL=[FIRST,...l.filter(p=>p.no!==FIRST.no)];use(ALL[ALL.length-1]);
+    $('play').style.visibility='';
+  }
+  start();
+}
+// A tab left open for an hour or more looks for a new puzzle, unless a game is under way.
+const opened=Date.now();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()>=WEEKLY&&Date.now()-opened>36e5&&(over()||!S.tries.length))location.reload()});
+boot();/*PREVIEW*/
 }
 </script>
 <script data-goatcounter="https://landedfreight.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
