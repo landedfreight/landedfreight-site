@@ -8,8 +8,10 @@ The game page reads that block and opens on the newest puzzle whose Monday has s
 playable from the numbers under the ship, and the last one stays up until another is due. Raise "rev" when words in a puzzle change, so that a game saved on a phone starts fresh.
 
 The share button on the results never posts anything. It opens LinkedIn with the post written, in the way that works on each device:
-its computer address on a computer, its share-a-link address with the whole post in place of the link on an iPhone (it worked on a real
-one on Dec 31, 2026), and the phone's share menu on Android. The post is always copied as well, to paste. Each result has a small
+its computer address on a computer, and the phone's own share menu, with the post and the score picture, on a phone. That opens the
+LinkedIn app, already signed in; words without the picture did not work on a real iPhone (Dec 31, 2026). The smaller link under it is
+for people without the app: LinkedIn's share-a-link address with the whole post in place of the link, which also worked on that iPhone.
+It takes the big button's place if the phone can't share a picture. The post is always copied as well, to paste. Each result has a small
 page (RESULTS, below) that gives LinkedIn a preview card with the score and sends people on to the puzzle that was played.
 Those pages say nothing about any one puzzle, so a new puzzle needs no new page or picture.
 """
@@ -89,6 +91,7 @@ background-image:repeating-linear-gradient(90deg,#00000014 0,#00000014 4px,#ffff
 .sns .share{display:block;margin:0 0 12px;padding:15px 12px 14px;border-radius:6px;background:#ffd447;color:#17202b;text-decoration:none;cursor:pointer;touch-action:manipulation;box-shadow:0 5px 0 #b98a00}
 .sns .share b{display:block;font-size:clamp(21px,5.9vw,27px);font-weight:800;line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
 .sns .share span{display:block;margin-top:4px;font-size:15px;font-weight:600}
+.sns .web{display:inline-block;padding:10px 4px;margin:0 0 4px;color:#fff;font-size:15px;font-weight:600;text-underline-offset:3px}
 .sns .share:active{transform:translateY(4px);box-shadow:0 1px 0 #b98a00}
 .sns .share:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .sns #tip{margin:14px 0;font-size:15px;line-height:1.45}.sns #tip:empty{display:none}.sns #tip a{display:inline-block;padding:6px 2px;color:#fff;font-weight:700;text-underline-offset:3px}
@@ -125,6 +128,7 @@ GAME = r"""
 <h2 id="head" tabindex="-1"></h2><p id="sum"></p>
 <div id="squares"></div>
 <a class="share" id="share" target="_blank" rel="noopener"><b></b><span></span></a>
+<a class="web" id="web" target="_blank" rel="noopener" hidden>No LinkedIn app? Use your browser</a>
 <p id="tip" role="status"></p>
 <div class="row"><button id="again">Play again</button><button id="copy">Copy result</button></div>
 <p class="join">Free freight news every Monday. <a href="#signup">Subscribe</a></p>
@@ -150,7 +154,7 @@ const WORDS={
   post:['I sorted 16 freight terms into 4 hidden groups with zero mistakes. Work in freight? I dare you to match that.',
     'I sorted 16 freight terms into 4 hidden groups with {m}. Work in freight? I dare you to beat that.',
     '16 freight terms, 4 hidden groups, and this puzzle beat me. Work in freight? I dare you to do better.']};
-const IPHONE=/iPhone|iPod|iPad/.test(navigator.userAgent),ANDROID=/Android/.test(navigator.userAgent);
+const PHONE=/iPhone|iPod|iPad|Android/.test(navigator.userAgent);
 const SQ=['🟧','🟦','🟥','⬜'],MAX=4;
 const $=i=>document.getElementById(i);
 let PUZZLE,KEY,groupOf;
@@ -193,6 +197,8 @@ function state(){
   $('left').innerHTML='<span>Mistakes left: '+(MAX-m)+'</span>'+[0,1,2,3].map(i=>`<svg viewBox="0 0 22 22" aria-hidden="true"${i<MAX-m?'':' class="gone"'}><circle cx="11" cy="11" r="7.5" fill="none" stroke="#fff" stroke-width="6"/><circle cx="11" cy="11" r="7.5" fill="none" stroke="#f0522f" stroke-width="6" stroke-dasharray="5.89 5.89"/></svg>`).join('');
   $('submit').setAttribute('aria-disabled',S.sel.length!==4);
   $('clear').setAttribute('aria-disabled',!S.sel.length);
+  if(S.found.length>1||m>2)fetchPic(result());
+  if(m>2)fetchPic('refused');
   save();
 }
 
@@ -260,29 +266,46 @@ async function copy(){
   if(!ok)$('sum').textContent="Your browser wouldn't copy. Press and hold the squares to select them.";
 }
 
-const kind=()=>S.found.length<4?2:missed()?1:0;
-const page=()=>{const m=missed();return LINK+['clean',m+(m===1?'-mistake':'-mistakes'),'refused'][kind()]+'/?no='+PUZZLE.no};
+const kind=()=>missed()>=MAX?2:missed()?1:0;
+const result=()=>{const m=missed();return ['clean',m+(m===1?'-mistake':'-mistakes'),'refused'][kind()]};
+const page=()=>LINK+result()+'/?no='+PUZZLE.no;
 const post=(link=page())=>{const m=missed();return WORDS.post[kind()].replace('{m}',m===1?'one mistake':m+' mistakes')+`\n\nPlay Sort & Seg No. ${PUZZLE.no}: ${link}\n\n${squares()}`};
 // Neither address is one LinkedIn documents for a written post, so the button also copies it.
-const linkedin=()=>IPHONE||ANDROID?'https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(post()):'https://www.linkedin.com/feed/?shareActive=true&text='+encodeURIComponent(post());
+const linkedin=()=>PHONE?'https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(post()):'https://www.linkedin.com/feed/?shareActive=true&text='+encodeURIComponent(post());
+// The score pictures, fetched before the game ends, because a phone opens its share menu only straight from a tap.
+const PICS={};
+function fetchPic(key){
+  if(!PHONE||!navigator.canShare||key in PICS)return;
+  PICS[key]=null;
+  fetch('/og/sort-and-seg-'+key+'.png').then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{
+    const f=new File([b],'sort-and-seg.png',{type:'image/png'});
+    if(navigator.canShare({files:[f]})){PICS[key]=f;if(over())labels()}
+  }).catch(()=>{delete PICS[key]});
+}
+function labels(){
+  const menu=!!PICS[result()];
+  $('share').querySelector('span').textContent=menu?'Your post is written. Pick LinkedIn in the menu, or tap More to find it.':PHONE?'Your post is written. If LinkedIn opens empty, just paste it in.':'Your post is already written';
+  $('web').hidden=!menu;
+}
 function dare(){
   $('share').querySelector('b').textContent=WORDS.button[kind()];
-  $('share').querySelector('span').textContent=IPHONE||ANDROID?'Your post is written. If LinkedIn opens empty, just paste it in.':'Your post is already written';
-  $('share').href=linkedin();
+  $('share').href=$('web').href=linkedin();
   $('tip').textContent='';
+  fetchPic(result());labels();
 }
-$('share').onclick=async e=>{
-  const text=post(),sheet=ANDROID&&navigator.share;
-  const copied=put(text);
-  let menu=null;
-  if(sheet){e.preventDefault();try{menu=navigator.share({text})}catch(x){menu=Promise.reject(x)}menu.catch(()=>{})}
-  const paste=await copied?'If LinkedIn opens an empty post, paste. Yours is copied.':'';
-  const show=()=>$('tip').scrollIntoView?.({block:'nearest'});
-  $('tip').textContent=paste;
-  if(!sheet)return show();
-  const other=t=>{$('tip').innerHTML=(paste?paste+'<br>':'')+t+` <a href="${linkedin()}" target="_blank" rel="noopener">Open LinkedIn</a>`;show()};
-  other('LinkedIn not in the list?');
-  menu.catch(x=>{if(x?.name!=='AbortError')other('No share menu here?')});
+async function tip(copied){
+  $('tip').textContent=await copied?'If LinkedIn opens an empty post, paste. Yours is copied.':'';
+  $('tip').scrollIntoView?.({block:'nearest'});
+}
+$('web').onclick=()=>{tip(put(post()))};
+$('share').onclick=e=>{
+  const text=post(),pic=PICS[result()],copied=put(text);
+  if(!pic)return tip(copied);
+  e.preventDefault();
+  navigator.share({text,files:[pic]}).then(()=>tip(copied),x=>{
+    if(x?.name==='AbortError')return tip(copied);
+    PICS[result()]=null;labels();$('tip').textContent="Your phone's menu didn't open. Tap the button again to use your browser.";
+  });
 };
 
 function start(d){
