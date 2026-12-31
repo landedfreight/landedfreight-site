@@ -28,7 +28,7 @@ BODY = f"""
 
 <h2 id="ports">Port volumes and estimates</h2>
 <ul class="list">
-<li><b>Source.</b> Loaded import and export TEUs as each port authority reports them.</li>
+<li><b>Source.</b> Loaded import and export TEUs as each port authority reports them. Where we don't have a month's release, we use the Bureau of Transportation Statistics' count for that port.</li>
 <li><b>Estimates.</b> When a port has not yet reported a month, we estimate it and mark it "(est.)". Once the National Retail Federation publishes its 13-port total for that month, our estimates are scaled so the total matches; every estimate is replaced when the port reports. Where all ports have reported, our 13-port totals land within about 1% of NRF's.</li>
 <li><b>Weight versus containers.</b> Census reports weight and value, not containers, so sections on commodities, countries of origin and inland clearance are in metric tons or dollars.</li>
 </ul>
