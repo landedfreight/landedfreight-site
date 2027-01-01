@@ -7145,17 +7145,21 @@
  {
   "date": "2023-11-28",
   "target": "Fleetworthy Solutions",
-  "buyer": "Bestpass",
-  "seller": "",
-  "type": "Strategic acquisition",
+  "buyer": "Bestpass (backed by Insight Partners and Susquehanna Growth Equity)",
+  "seller": "Argentum",
+  "type": "Add-on",
   "mode": "tech",
   "value": "",
   "summary": "Toll payment platform Bestpass bought a Madison, Wisconsin fleet safety and DOT compliance provider, keeping both brands.",
   "source": "Bestpass (press release via PR Newswire)",
   "url": "https://www.prnewswire.com/news-releases/bestpass-acquires-fleetworthy-solutions-301998513.html",
-  "pe": false,
+  "pe": true,
   "backfill": true,
-  "sponsors": [],
+  "sponsors": [
+   "Insight Partners",
+   "Susquehanna Growth Equity",
+   "Argentum"
+  ],
   "id": "https://www.prnewswire.com/news-releases/bestpass-acquires-fleetworthy-solutions-301998513.html",
   "first_seen": "2027-01-01"
  },
